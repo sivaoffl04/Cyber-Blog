@@ -75,23 +75,7 @@ A clear, exam-focused guide to cloud architecture, the Shared Responsibility Mod
 
 The **NIST SP 800-145** definition of cloud computing highlights five essential characteristics — *on-demand self-service, broad network access, resource pooling, rapid elasticity, and measured service* — delivered across flexible service and deployment models.
 
-```mermaid
-flowchart LR
-    NIST["NIST Cloud Computing"] --> Char["5 Essential Characteristics"]
-    NIST --> Svc["Service Models"]
-    NIST --> Dep["Deployment Models"]
-
-    Svc --> IaaS["IaaS: Raw VMs, storage, networks"]
-    Svc --> PaaS["PaaS: Managed OS and runtime"]
-    Svc --> SaaS["SaaS: Ready-to-use applications"]
-    Svc --> FaaS["FaaS: Event-driven functions"]
-
-    Dep --> Pub["Public"]
-    Dep --> Priv["Private"]
-    Dep --> Hyb["Hybrid"]
-    Dep --> Comm["Community"]
-    Dep --> Multi["Multi-Cloud"]
-```
+![1. Cloud Service & Deployment Models](../images/concepts/m19_d01_1_cloud_service_deployment_model.png)
 
 ### Service Models (IaaS, PaaS, SaaS, FaaS)
 
@@ -178,28 +162,7 @@ Over time, **privilege creep** happens when teams attach broad managed policies 
 
 Cloud VMs query a special **link-local metadata IP (`169.254.169.254`)** to obtain configuration details and temporary IAM role credentials. If a web app on that VM suffers from **Server-Side Request Forgery (SSRF)**, an attacker can trick the app into fetching metadata on their behalf.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Client as External Request
-    participant App as Vulnerable Web App on VM
-    participant IMDS as Metadata Service (169.254.169.254)
-
-    Note over Client,IMDS: IMDSv1 (Single-step GET - Vulnerable to basic SSRF)
-    Client->>App: Sends URL pointing to metadata path
-    App->>IMDS: Plain HTTP GET (no session token)
-    IMDS-->>App: Returns temporary IAM role credentials
-    App-->>Client: Leaks credentials in response
-
-    Note over Client,IMDS: IMDSv2 (Session-oriented PUT - Defends classic SSRF)
-    Client->>App: Attempts plain GET via SSRF
-    App->>IMDS: GET without token header
-    IMDS-->>App: 401 Unauthorized (blocked)
-    App->>IMDS: Valid host issues HTTP PUT with TTL header
-    IMDS-->>App: Returns short-lived session token
-    App->>IMDS: HTTP GET with token header (hop limit = 1)
-    IMDS-->>App: Returns scoped metadata to host only
-```
+![SSRF & Instance Metadata Service (IMDSv1 vs IMDSv2)](../images/concepts/m19_d02_ssrf_instance_metadata_service_i.png)
 
 | Cloud Provider | Metadata Endpoint | Required Header / Protection |
 | :--- | :--- | :--- |
@@ -219,32 +182,7 @@ sequenceDiagram
 
 Unlike virtual machines — which each run a separate guest OS kernel atop a hypervisor — **containers share the host operating system's kernel**, relying on Linux **namespaces** (isolation) and **cgroups** (resource limits). That efficiency makes container misconfigurations far riskier for host compromise.
 
-```mermaid
-flowchart TD
-    subgraph CP["Kubernetes Control Plane"]
-        API["API Server (TCP 6443)"]
-        ETCD["etcd Store (TCP 2379 - Secrets)"]
-        Sched["Scheduler & Controller Manager"]
-        Adm["Admission Controllers (OPA / Kyverno)"]
-    end
-
-    subgraph WN["Worker Node"]
-        Kub["Kubelet API (TCP 10250)"]
-        Sock["Container Runtime / Docker Socket"]
-        Pod1["App Pod (Restricted PSS)"]
-        Pod2["DB Pod (NetworkPolicy Isolated)"]
-    end
-
-    User["Authenticated Admin / CI"] -->|RBAC + TLS| API
-    API --> Adm
-    API <--> ETCD
-    API <--> Sched
-    API -->|Authorized commands| Kub
-    Kub --> Sock
-    Sock --> Pod1
-    Sock --> Pod2
-    Pod1 -.->|Allow only DB port| Pod2
-```
+![Container & Cluster Architecture Overview](../images/concepts/m19_d03_container_cluster_architecture_o.png)
 
 ### Docker Escape & Supply-Chain Risks
 
@@ -281,14 +219,7 @@ Serverless removes OS patching, but **application-layer, identity, and event ris
 
 Modern cloud pipelines eliminate static, long-lived admin access keys stored inside repository variables:
 
-```mermaid
-flowchart LR
-    Repo["CI/CD Runner (e.g., GitHub Actions)"] -->|1. Requests signed JWT| OIDC["OIDC Identity Provider"]
-    OIDC -->|2. Short-lived ID token| Repo
-    Repo -->|3. Presents JWT to trust policy| STS["Cloud STS / Workload Identity"]
-    STS -->|4. Verifies repo, branch & claims| STS
-    STS -->|5. Issues temporary scoped token| Cloud["Target Cloud API"]
-```
+![CI/CD Federation, Short-Lived Tokens & Secret Managers](../images/concepts/m19_d04_ci_cd_federation_short_lived_tok.png)
 
 - **OIDC Federation:** Lets CI/CD runners exchange a cryptographically signed identity token for temporary cloud credentials scoped to a single repository, branch, or environment — zero static keys to rotate or leak.
 - **Short-Lived Credentials:** Use STS session tokens (minutes to hours) rather than permanent IAM user keys.
@@ -327,14 +258,7 @@ Exam questions frequently test whether you can match a scenario to the right clo
 
 ### Encryption, Logging & Zero Trust IAM
 
-```mermaid
-flowchart TD
-    ID["Zero Trust IAM (SSO, FIDO2 MFA, OIDC, CIEM)"] --> Build["Shift-Left CI/CD (Trivy, IaC Scan, Signed Images)"]
-    Build --> Posture["Posture & Policy (CSPM, SCPs, OPA / Kyverno)"]
-    Posture --> Runtime["Runtime Defense (CWPP, KMS, NetworkPolicies, IMDSv2)"]
-    Runtime --> Detect["Telemetry & Detection (CloudTrail, Flow Logs, GuardDuty, Security Hub)"]
-    Detect -.->|Continuous feedback| ID
-```
+![Encryption, Logging & Zero Trust IAM](../images/concepts/m19_d05_encryption_logging_zero_trust_ia.png)
 
 - **KMS & Encryption:** Use a **Key Management Service (KMS)** backed by HSMs for envelope encryption (data encryption keys wrapped by master keys), automatic key rotation, separate key policies from IAM admin policies, and TLS 1.2/1.3 for all data in transit.
 - **Native Telemetry (AWS Example & Equivalents):**

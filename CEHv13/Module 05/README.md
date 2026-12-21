@@ -93,13 +93,7 @@ $$\text{Risk} = \text{Threat} \times \text{Vulnerability} \times \text{Asset Val
 
 A mature program never treats scanning as a one-time event. It runs continuously in **four repeatable phases** (which neatly wrap the broader 6-step Vulnerability Management cycle of *Discover → Prioritize → Assess → Report → Remediate → Verify*):
 
-```mermaid
-flowchart LR
-    P1["1. Pre-Assessment - Scope, Asset Inventory, Rules & Criticality"] --> P2["2. Assessment - Active/Passive & Credentialed Scanning"]
-    P2 --> P3["3. Post-Assessment & Prioritization - Validate, Score & Rank"]
-    P3 --> P4["4. Remediation & Retest - Patch, Mitigate, Verify & Monitor"]
-    P4 --> P1
-```
+![2. The 4-Phase Vulnerability Assessment Lifecycle](../images/concepts/m05_d01_2_the_4_phase_vulnerability_asse.png)
 
 | Phase | Key Activities | Primary Deliverables |
 | :--- | :--- | :--- |
@@ -143,15 +137,7 @@ No single scan catches everything. CEH v13 groups scanners by **how they observe
 | **Deployment** | **Agent-Based:** Lightweight daemon installed on each endpoint | **Agentless:** Remote scanner polls targets over the network | Agents track roaming laptops and short-lived hosts seamlessly; Agentless covers appliances/printers that cannot install agents |
 | **Hosting Model** | **Product-Based:** Installed on-premises inside your network | **Service-Based (SaaS):** Cloud-managed scanner platform | Product keeps data in-house (higher upkeep); SaaS updates automatically (external data governance needed) |
 
-```mermaid
-flowchart TD
-    S["Scanning Strategy"] --> U["Unauthenticated - Banner Inference"]
-    S --> C["Credentialed - Direct OS Inspection"]
-    U --> U1["Tests exposed ports and versions only"]
-    U1 --> U2["Higher false positives and network noise"]
-    C --> C1["Reads installed packages, DLLs & registry via SSH/SMB"]
-    C1 --> C2["Lower noise, high accuracy, catches local misconfigs"]
-```
+![Core Scan Comparisons](../images/concepts/m05_d02_core_scan_comparisons.png)
 
 ### Target Scope Categories
 
@@ -177,16 +163,7 @@ flowchart TD
 
 Standardized IDs let scanners, defenders, vendors, and regulators speak the exact same language.
 
-```mermaid
-flowchart LR
-    CWE["CWE - Weakness Class (e.g., CWE-89 SQLi)"] --> CVE["CVE - Specific Bug ID (e.g., CVE-2021-44228)"]
-    CAPEC["CAPEC - Attack Pattern"] --> CWE
-    CVE --> NVD["NVD - Enriches with CVSS & CPE"]
-    CPE["CPE - Affected Product & Version String"] --> NVD
-    NVD --> KEV["CISA KEV - Actively Exploited in the Wild"]
-    NVD --> EPSS["EPSS - 30-Day Exploitation Probability"]
-    CVE --> EDB["Exploit-DB - Public PoC Archive"]
-```
+![5. Standards & Vulnerability Databases](../images/concepts/m05_d03_5_standards_vulnerability_databa.png)
 
 | Standard / Resource | Maintainer | Role in Plain English | Example / Format |
 | :--- | :--- | :--- | :--- |
@@ -290,16 +267,7 @@ Every vulnerability scanner makes classification trade-offs — understanding th
 
 ### The 4 Risk Response Strategies
 
-```mermaid
-flowchart TD
-    F["Confirmed Vulnerability"] --> Q1{"Can we patch or fix it cleanly?"}
-    Q1 -- "Yes" --> R1["1. Remediate - Apply official patch or fix config"]
-    Q1 -- "No" --> Q2{"Can compensating controls cut risk?"}
-    Q2 -- "Yes" --> R2["2. Mitigate - WAF virtual patch, ACL, segment, disable feature"]
-    Q2 -- "No" --> Q3{"Can financial loss be shared?"}
-    Q3 -- "Yes" --> R3["3. Transfer - Cyber insurance or SLA-backed provider"]
-    Q3 -- "No" --> R4["4. Accept - Formal executive sign-off & documented residual risk"]
-```
+![The 4 Risk Response Strategies](../images/concepts/m05_d04_the_4_risk_response_strategies.png)
 
 ### Typical Risk-Based Patch SLA Framework (Industry Guidance)
 

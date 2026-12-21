@@ -14,7 +14,7 @@
   <b>A cleanly organized, beginner-friendly yet exam-ready CEH v13 knowledge hub. Every module starts with plain-English intuition, follows one uniform study layout, pairs offenses with engineering defenses, maps directly to Exam Blueprint v5.0, and ends with realistic practice questions.</b>
 </p>
 
-[🏠 Cyber-Blog Root](../README.md) • [🎯 Exam Pattern & 50 Practice Qs](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🚀 Start: Module 01](./Module%2001/README.md) • [📚 All 20 Modules](#4-all-20-modules-index-notes-cards--pdfs) • [🤖 AI in CEH v13](#5-ai-powered-ethical-hacking-in-ceh-v13)
+[🏠 Cyber-Blog Root](../README.md) • [📘 Complete Master Lesson](./CEHv13_COMPLETE_MASTER_LESSON.md) • [🎯 Exam Pattern & 50 Practice Qs](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🚀 Start: Module 01](./Module%2001/README.md) • [📚 All 20 Modules](#4-all-20-modules-index-notes-cards--pdfs) • [🤖 AI in CEH v13](#5-ai-powered-ethical-hacking-in-ceh-v13)
 
 </div>
 

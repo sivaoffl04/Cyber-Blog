@@ -102,15 +102,7 @@ Exam questions frequently swap these two terms. Remember **when** the attack hap
 
 At the conceptual level — especially for network-level hijacking, and mirrored in web sessions — CEH breaks session hijacking into three phases:
 
-```mermaid
-flowchart LR
-    P1["Phase 1: Tracking (Monitor active session and predict tokens or SEQ/ACK)"] --> P2["Phase 2: Desynchronization (Drop, stall, or break victim-to-server state)"]
-    P2 --> P3["Phase 3: Injection (Replay stolen token or send forged stream commands)"]
-
-    style P1 fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style P2 fill:#1e1b4b,stroke:#f59e0b,stroke-width:2px,color:#fff
-    style P3 fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff
-```
+![The 3-Phase Hijacking Flow](../images/concepts/m11_d01_the_3_phase_hijacking_flow.png)
 
 1. **Tracking:** The attacker discovers an active session and collects the value that proves identity — a cookie, bearer token, URL session parameter, or TCP Initial Sequence Number (ISN).
 2. **Desynchronization:** In network-level hijacking, the attacker disrupts the victim's side of the connection (for example, via a reset packet, DoS, or sequence drift) so the server listens to the attacker instead of colliding with the victim.
@@ -135,48 +127,13 @@ Application-level hijacking targets Layer-7 session state (`PHPSESSID`, `JSESSIO
 | **Session Sidejacking** | Capturing cleartext cookies on a shared local network (commonly open Wi-Fi) and importing them into the attacker's browser | Mixed HTTP/HTTPS pages or unencrypted subresources | Full-site HTTPS, HSTS with `includeSubDomains` and preload |
 | **Referer / URL Token Leakage** | Session IDs placed in URL query strings leak via browser history, server access logs, bookmarks, proxy logs, and outbound `Referer` headers | Passing tokens in URLs instead of cookies/headers | Never put tokens in URLs; set `Referrer-Policy: strict-origin-when-cross-origin` |
 
-```mermaid
-flowchart TD
-    Start["Victim Uses Authenticated Web App"] --> Path{"Where Is the Weakness?"}
-    Path -->|"Cleartext or mixed HTTP"| Sniff["Session Sniffing / Sidejacking"]
-    Path -->|"Weak token generator"| Predict["Predictable Token Analysis"]
-    Path -->|"Unsafe DOM / reflected input"| XSS["XSS Token Theft (reads cookie or storage)"]
-    Path -->|"Trojan or rogue extension"| MitB["Man-in-the-Browser (edits transaction post-TLS)"]
-    Path -->|"Static pre-login session ID"| Fix["Session Fixation (same ID kept post-login)"]
-    Path -->|"Token placed in URL query"| Leak["Referer / Proxy / Log Leakage"]
-    Path -->|"Endpoint infostealer malware"| Steal["Infostealer Cookie / Token Theft"]
-
-    Sniff --> Takeover["Unauthorized Account Access"]
-    Predict --> Takeover
-    XSS --> Takeover
-    MitB --> Takeover
-    Fix --> Takeover
-    Leak --> Takeover
-    Steal --> Takeover
-
-    style Start fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style Path fill:#1e293b,stroke:#06b6d4,color:#fff
-    style Takeover fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff
-```
+![Classic Web Session Vectors](../images/concepts/m11_d02_classic_web_session_vectors.png)
 
 ### Session Fixation Flow
 
 Notice the key difference from cookie theft: in **Session Fixation**, the attacker does not steal a token *after* login — the attacker **plants** an unauthenticated token *before* login, then waits for the victim to authenticate it.
 
-```mermaid
-sequenceDiagram
-    participant A as Attacker
-    participant S as Web Server
-    participant V as Victim Browser
-
-    A->>S: 1. Visits login page, receives unauthenticated ID "SID-A"
-    A->>V: 2. Sends link or trap carrying "SID-A"
-    V->>S: 3. Submits valid username and password with "SID-A"
-    Note over S: Vulnerability: server does NOT rotate session ID!
-    S-->>V: 4. Promotes "SID-A" to authenticated Victim session
-    A->>S: 5. Sends request using "SID-A"
-    S-->>A: 6. Grants full access as Victim
-```
+![Session Fixation Flow](../images/concepts/m11_d03_session_fixation_flow.png)
 
 **Why password strength cannot stop it:** The victim logs in cleanly with their real password (and even MFA!). Only **regenerating a brand-new session ID immediately after authentication** — and rejecting attacker-supplied session IDs from URLs — breaks the chain.
 
@@ -220,20 +177,7 @@ $$\text{Expected ACK} = \text{Received SEQ} + \text{Payload Length}$$
 
 When an attacker injects a forged packet into a live TCP stream **without** sitting inline to silence the real client, the two legitimate endpoints fall out of sync:
 
-```mermaid
-sequenceDiagram
-    participant C as Victim Client
-    participant A as Attacker (Off-Path)
-    participant S as Target Server
-
-    Note over C,S: Normal sync: Server expects SEQ 1000
-    A->>S: 1. Forged segment with SEQ 1000 (10 bytes payload)
-    Note over S: Server accepts it and now expects SEQ 1010
-    C->>S: 2. Real segment arrives with stale SEQ 1000
-    S-->>C: 3. Unexpected ACK demanding 1010 (mismatch!)
-    C-->>S: 4. Client replies with ACK showing 1000
-    Note over C,S: ACK Storm: rapid ping-pong loop of mismatched ACKs
-```
+![TCP Sequence Mechanics and the ACK Storm](../images/concepts/m11_d04_tcp_sequence_mechanics_and_the_a.png)
 
 That rapid back-and-forth mismatch loop is called an **ACK Storm**. It stalls the session, consumes bandwidth, and leaves an unmistakable spike in network telemetry — which is why attackers try to desynchronize or terminate the victim cleanly instead.
 

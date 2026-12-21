@@ -58,17 +58,7 @@
 
 CEH v13 presents both the simplified **3-layer** model and the detailed **5-layer** reference model for IoT deployments.
 
-```mermaid
-flowchart TD
-    subgraph Five["5-Layer IoT Architecture"]
-        B["5. Business Layer (Analytics, Governance, ROI)"]
-        A["4. Application Layer (Mobile Apps, Dashboards, APIs)"]
-        M["3. Middleware / Processing Layer (Cloud Brokers, Storage)"]
-        N["2. Network / Gateway Layer (Wi-Fi, BLE, Zigbee, LoRaWAN, 5G)"]
-        P["1. Perception / Edge Layer (Sensors, Actuators, MCUs)"]
-        B --> A --> M --> N --> P
-    end
-```
+![1. IoT 3-Layer and 5-Layer Architecture](../images/concepts/m18_d01_1_iot_3_layer_and_5_layer_archit.png)
 
 | 3-Layer Model | 5-Layer Equivalent | Primary Components | Key Security Concern |
 | :--- | :--- | :--- | :--- |
@@ -157,31 +147,7 @@ Operational Technology (**OT**) and Industrial Control Systems (**ICS**) run phy
 
 The **Purdue Enterprise Reference Architecture** segments IT and OT into strict trust zones. The single most tested boundary is **Level 3.5 — the Industrial DMZ (IDMZ)**, which forbids direct routing between corporate IT (Level 4) and plant operations (Level 3).
 
-```mermaid
-flowchart TD
-    subgraph IT["Enterprise Zone (IT)"]
-        L5["Level 5: Enterprise Network, Cloud and WAN"]
-        L4["Level 4: Business Logistics (ERP, Email, Corporate IT)"]
-    end
-
-    subgraph DMZ["Buffer Boundary"]
-        IDMZ["Level 3.5: Industrial DMZ (Jump Hosts, Historian Mirror, Patch Staging)"]
-    end
-
-    subgraph OT["Industrial Operations Zone (OT)"]
-        L3["Level 3: Site Operations (Master Historian, Supervisory SCADA, EWS)"]
-        L2["Level 2: Area Supervisory Control (HMIs, Control Room Consoles)"]
-        L1["Level 1: Basic Control (PLCs, RTUs, IEDs, SIS)"]
-        L0["Level 0: Physical Process (Sensors, Valves, Pumps, Motors)"]
-    end
-
-    L5 --- L4
-    L4 --- IDMZ
-    IDMZ --- L3
-    L3 --- L2
-    L2 --- L1
-    L1 --- L0
-```
+![6. The Purdue Model (Levels 0-5 and Level 3.5 IDMZ)](../images/concepts/m18_d02_6_the_purdue_model_levels_0_5_an.png)
 
 ---
 

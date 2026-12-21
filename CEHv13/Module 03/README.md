@@ -94,32 +94,7 @@
 
 ### Core Objectives & Lifecycle Position
 
-```mermaid
-flowchart TD
-    M02["Module 02: Footprinting (OSINT & IP Ranges)"] --> Scan["Module 03: Network Scanning"]
-    Scan --> H["1. Host Discovery (Live Systems)"]
-    Scan --> P["2. Port Scanning (Open TCP / UDP / SCTP)"]
-    Scan --> B["3. Banner & Version Detection"]
-    Scan --> OS["4. OS Fingerprinting (TTL / Window / DF)"]
-    Scan --> FW["5. Firewall & IDS Mapping"]
-    Scan --> ND["6. Network Topology Diagramming"]
-    H --> M04["Module 04: Enumeration (Users / Shares / Policies)"]
-    P --> M04
-    B --> M04
-    OS --> M04
-    FW --> M04
-    ND --> M04
-
-    style M02 fill:#1e293b,stroke:#64748b,color:#fff
-    style Scan fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style M04 fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
-    style H fill:#1e293b,stroke:#06b6d4,color:#fff
-    style P fill:#1e293b,stroke:#10b981,color:#fff
-    style B fill:#1e293b,stroke:#f59e0b,color:#fff
-    style OS fill:#1e293b,stroke:#a855f7,color:#fff
-    style FW fill:#1e293b,stroke:#ef4444,color:#fff
-    style ND fill:#1e293b,stroke:#38bdf8,color:#fff
-```
+![Core Objectives & Lifecycle Position](../images/concepts/m03_d01_core_objectives_lifecycle_positi.png)
 
 ### Host Discovery (Ping Sweep) Techniques
 
@@ -184,25 +159,7 @@ TCP operates at **Layer 4 (Transport Layer)**, delivering reliable, ordered, con
 
 Establishing a full-duplex TCP session requires synchronizing both sides' sequence numbers through the **3-way handshake** (`SYN → SYN+ACK → ACK`). Closing a session gracefully requires a **4-way teardown** (`FIN → ACK → FIN → ACK`) because each half of the duplex pipe closes independently, whereas `RST` kills the connection immediately and discards buffered data.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant C as Client / Scanner
-    participant S as Target Server (Port 443)
-
-    Note over C,S: Phase A - 3-Way Handshake (Establish)
-    C->>S: SYN (Seq=X)
-    S->>C: SYN+ACK (Seq=Y, Ack=X+1)
-    C->>S: ACK (Seq=X+1, Ack=Y+1)
-    Note over C,S: Session ESTABLISHED (Full-Duplex Data)
-
-    Note over C,S: Phase B - 4-Way Graceful Teardown (FIN)
-    C->>S: FIN (Seq=U, Ack=V)
-    S->>C: ACK (Seq=V, Ack=U+1)
-    S->>C: FIN (Seq=W, Ack=U+1)
-    C->>S: ACK (Seq=U+1, Ack=W+1)
-    Note over C,S: Connection CLOSED Cleanly
-```
+![TCP 3-Way Handshake, Graceful Teardown & Abrupt Reset](../images/concepts/m03_d02_tcp_3_way_handshake_graceful_tea.png)
 
 | Dimension | `FIN` (Finish) | `RST` (Reset) |
 | :--- | :--- | :--- |
@@ -228,19 +185,7 @@ Nmap does **not** report only "open" or "closed." It classifies every scanned po
 
 ### Stimulus-Response Decision Logic
 
-```mermaid
-flowchart TD
-    Probe["Send TCP SYN Probe"] --> Resp{"Response Received?"}
-    Resp -- "SYN+ACK (0x12)" --> Open["OPEN (Service Listening)"]
-    Resp -- "RST or RST+ACK (0x04 / 0x14)" --> Closed["CLOSED (Reachable, Nothing Listening)"]
-    Resp -- "Timeout Drop or ICMP Type 3 (non-Code 3)" --> Filt["FILTERED (Firewall or ACL Blocking)"]
-
-    style Probe fill:#0f172a,stroke:#3b82f6,color:#fff
-    style Resp fill:#1e293b,stroke:#a855f7,color:#fff
-    style Open fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
-    style Closed fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff
-    style Filt fill:#78350f,stroke:#f59e0b,stroke-width:2px,color:#fff
-```
+![Stimulus-Response Decision Logic](../images/concepts/m03_d03_stimulus_response_decision_logic.png)
 
 ### ICMP Type 3 Unreachable Codes
 
@@ -275,18 +220,7 @@ flowchart TD
 
 ### TCP Connect (`-sT`) vs. SYN Stealth (`-sS`)
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant N as Nmap Scanner (-sS)
-    participant T as Target Host (Port 80)
-
-    N->>T: SYN (raw socket)
-    T-->>N: SYN+ACK (Port is OPEN)
-    Note over N: Record port as OPEN
-    N->>T: RST (Abort before ESTABLISHED)
-    Note over T: Handshake incomplete - legacy app logs miss connection
-```
+![TCP Connect (`-sT`) vs. SYN Stealth (`-sS`)](../images/concepts/m03_d04_tcp_connect_st_vs_syn_stealth_ss.png)
 
 | Comparison Factor | TCP SYN Scan (`-sS`) | TCP Connect Scan (`-sT`) |
 | :--- | :--- | :--- |
@@ -321,38 +255,9 @@ To qualify as a **Zombie**, an intermediary host must satisfy two strict require
 
 ### Open vs. Closed/Filtered Target Scenarios
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant A as Attacker
-    participant Z as Zombie (Idle Host)
-    participant T as Target (Port OPEN)
+![Open vs. Closed/Filtered Target Scenarios](../images/concepts/m03_d05_open_vs_closed_filtered_target_s.png)
 
-    A->>Z: 1. Unsolicited SYN+ACK
-    Z-->>A: 2. RST (IP ID = 31337)
-    A->>T: 3. Spoofed SYN (Src IP = Zombie)
-    T->>Z: 4. SYN+ACK (Port is OPEN)
-    Z->>T: 5. Unsolicited SYN+ACK -> sends RST (IP ID = 31338)
-    A->>Z: 6. Follow-up SYN+ACK
-    Z-->>A: 7. RST (IP ID = 31339)
-    Note over A: Delta = 31339 - 31337 = +2 -> Target Port is OPEN
-```
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant A as Attacker
-    participant Z as Zombie (Idle Host)
-    participant T as Target (Port CLOSED or FILTERED)
-
-    A->>Z: 1. Unsolicited SYN+ACK
-    Z-->>A: 2. RST (IP ID = 31337)
-    A->>T: 3. Spoofed SYN (Src IP = Zombie)
-    T-->>Z: 4. RST (if closed) or Drop (if filtered) - Zombie ignores RST
-    A->>Z: 5. Follow-up SYN+ACK
-    Z-->>A: 6. RST (IP ID = 31338)
-    Note over A: Delta = 31338 - 31337 = +1 -> CLOSED or FILTERED
-```
+![Diagram 6](../images/concepts/m03_d06_diagram_6.png)
 
 | Observed Zombie `ΔIPID` | Deduced Port State | Why It Happened |
 | :---: | :---: | :--- |
@@ -392,19 +297,7 @@ The TCP checksum is a **16-bit one's complement sum** calculated over the TCP he
 | **Protocol Number** | 8 bits | `6` for TCP (`17` for UDP) |
 | **TCP Segment Length** | 16 bits | Combined TCP header + payload length in bytes |
 
-```mermaid
-flowchart LR
-    P["Crafted Packet (--badsum)"] --> FW["Inline IDS / IPS / WAF"]
-    FW --> H["Target OS Kernel"]
-    H -- "Invalid Checksum" --> Drop["Target Silently Drops Packet"]
-    FW -- "No Checksum Verification" --> Alert["Proxy / IDS Replies or Alerts"]
-
-    style P fill:#0f172a,stroke:#3b82f6,color:#fff
-    style FW fill:#78350f,stroke:#f59e0b,color:#fff
-    style H fill:#1e293b,stroke:#a855f7,color:#fff
-    style Drop fill:#064e3b,stroke:#10b981,color:#fff
-    style Alert fill:#7f1d1d,stroke:#ef4444,color:#fff
-```
+![TCP Checksum Validation & `--badsum` IDS Detection](../images/concepts/m03_d07_tcp_checksum_validation_badsum_i.png)
 
 Because real OS kernels **silently drop** packets with corrupt checksums, receiving any response or RST to `nmap --badsum` indicates an **inline firewall, IDS/IPS, or WAF** that failed to validate Layer-4 checksum integrity.
 
@@ -519,19 +412,7 @@ Authorized red-team assessments evaluate whether perimeter controls catch evasiv
 
 To protect tester infrastructure or simulate remote adversaries during authorized engagements, traffic can traverse chained intermediaries:
 
-```mermaid
-flowchart LR
-    Scanner["Authorized Scanner"] --> VPN["VPN Tunnel (Encrypted)"]
-    VPN --> P1["Proxy 1 (SOCKS5)"]
-    P1 --> P2["Proxy 2 (HTTP / SOCKS5)"]
-    P2 --> Target["Target Perimeter (Sees Only Proxy 2 IP)"]
-
-    style Scanner fill:#0f172a,stroke:#3b82f6,color:#fff
-    style VPN fill:#1e293b,stroke:#06b6d4,color:#fff
-    style P1 fill:#1e293b,stroke:#a855f7,color:#fff
-    style P2 fill:#1e293b,stroke:#f59e0b,color:#fff
-    style Target fill:#064e3b,stroke:#10b981,color:#fff
-```
+![Proxy Chains, VPNs & Network Diagramming](../images/concepts/m03_d08_proxy_chains_vpns_network_diagra.png)
 
 - **Proxy Chain Trade-offs:** Tools like `proxychains` or Tor typically support **TCP Connect (`-sT`)** only — raw socket scans (`-sS`, `-sU`, `-O`, `-sI`) cannot traverse standard SOCKS/HTTP proxies cleanly, and latency rises with each hop.
 - **Network Diagramming:** Converting raw scan XML/outputs into visual topologies (using **Zenmap Topology**, **SolarWinds Network Topology Mapper**, **LanState**, or **Microsoft Visio**) exposes flat subnets, unintended DMZ bridges, shadow IT servers, and single points of failure.
@@ -540,37 +421,7 @@ flowchart LR
 
 ## 10. Master CEH Scanning Decision Flowchart
 
-```mermaid
-flowchart TD
-    Start["Target IP Range Known"] --> Disc{"Same Local LAN?"}
-    Disc -- "Yes" --> ARP["ARP Ping (-PR) - Fastest & Most Reliable"]
-    Disc -- "No" --> Multi["ICMP Echo/TS + TCP SYN/ACK Ping (-PE/-PP/-PS/-PA)"]
-    ARP --> Live["Live Hosts Identified"]
-    Multi --> Live
-    Live --> Priv{"Have Root / Admin?"}
-    Priv -- "No" --> Conn["TCP Connect (-sT) - Full 3-Way, Logged"]
-    Priv -- "Yes" --> Goal{"Primary Objective?"}
-    Goal -- "Fast Port Discovery" --> Syn["SYN Stealth (-sS) - Half-Open"]
-    Goal -- "Firewall Statefulness" --> Ack["ACK Scan (-sA) - Unfiltered vs Filtered"]
-    Goal -- "Stateless Filter Bypass (Non-Windows)" --> Inv["FIN / NULL / Xmas (-sF / -sN / -sX)"]
-    Goal -- "Blind Third-Party Stealth" --> Idle["Idle / Zombie Scan (-sI) - IP ID Delta"]
-    Goal -- "Connectionless Services" --> Udp["UDP Scan (-sU) - Expect ICMP T3 C3 if Closed"]
-    Syn --> Enum["Banner Grab (-sV) & OS (-O) -> Module 04"]
-    Conn --> Enum
-    Inv --> Enum
-    Idle --> Enum
-    Udp --> Enum
-
-    style Start fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style Live fill:#1e293b,stroke:#06b6d4,color:#fff
-    style Syn fill:#064e3b,stroke:#10b981,color:#fff
-    style Conn fill:#1e293b,stroke:#38bdf8,color:#fff
-    style Ack fill:#1e293b,stroke:#a855f7,color:#fff
-    style Inv fill:#78350f,stroke:#f59e0b,color:#fff
-    style Idle fill:#450a0a,stroke:#ef4444,color:#fff
-    style Udp fill:#1e293b,stroke:#10b981,color:#fff
-    style Enum fill:#064e3b,stroke:#22c55e,stroke-width:2px,color:#fff
-```
+![10. Master CEH Scanning Decision Flowchart](../images/concepts/m03_d09_10_master_ceh_scanning_decision_.png)
 
 ---
 
@@ -586,21 +437,7 @@ In **CEH v13**, AI transforms both offensive scan efficiency and defensive scan 
 
 ## Defense, Hardening & Detection Engineering
 
-```mermaid
-flowchart TD
-    Def["Layered Scanning Defense"] --> FW["Stateful NGFW (Drop Unsolicited Packets & Normalize Fragments)"]
-    Def --> IDS["IDS / IPS & NDR (Flag Flag Anomalies & Slow Fan-Out)"]
-    Def --> RL["ICMP Rate Limiting & Egress Filtering (BCP 38)"]
-    Def --> Hard["Hardening (Disable Source Routing, Strip Banners, Micro-Segment)"]
-    Def --> Dec["Deception (Honeypots, LaBrea Tarpits, Port Knocking)"]
-
-    style Def fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style FW fill:#1e293b,stroke:#10b981,color:#fff
-    style IDS fill:#1e293b,stroke:#ef4444,color:#fff
-    style RL fill:#1e293b,stroke:#06b6d4,color:#fff
-    style Hard fill:#1e293b,stroke:#a855f7,color:#fff
-    style Dec fill:#1e293b,stroke:#f59e0b,color:#fff
-```
+![Defense, Hardening & Detection Engineering](../images/concepts/m03_d10_defense_hardening_detection_engi.png)
 
 | Control Layer | Actionable Hardening Measure | Attack / Scan Mitigated |
 | :--- | :--- | :--- |

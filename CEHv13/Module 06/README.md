@@ -74,12 +74,7 @@
 
 After reconnaissance (Module 02), scanning (Module 03), enumeration (Module 04), and vulnerability analysis (Module 05), EC-Council models direct host compromise in **four sequential stages**:
 
-```mermaid
-flowchart LR
-    S1["1. Gaining Access - Auth Attacks & Flaw Exploitation"] --> S2["2. Escalating Privileges - User to Admin/SYSTEM/root"]
-    S2 --> S3["3. Maintaining Access - Persistence & Concealment"]
-    S3 --> S4["4. Clearing Logs - Anti-Forensics & Timestamp Tampering"]
-```
+![1. The CEH 4-Stage System Hacking Methodology](../images/concepts/m06_d01_1_the_ceh_4_stage_system_hacking.png)
 
 | CEH Stage | Core Objective | Mapped MITRE ATT&CK Tactics | Primary Defender Control |
 | :--- | :--- | :--- | :--- |
@@ -114,20 +109,7 @@ EC-Council organizes password attacks into **four major categories** depending o
 | **NetNTLMv1 / v2** | Challenge-response proof exchanged across the network during login | Vulnerable to relay/offline cracking if signing isn't enforced (v1 is severely weak) | Cannot be replayed as a direct Pass-the-Hash NT hash |
 | **Kerberos (TCP/UDP 88)** | Trusted third-party **KDC** (on the Domain Controller) issues time-limited **encrypted tickets** | Relies on strong service-account passwords and strict pre-authentication | Default, mutual-auth protocol in Active Directory |
 
-```mermaid
-sequenceDiagram
-    actor User as Client / User
-    participant AS as KDC - Authentication Service
-    participant TGS as KDC - Ticket Granting Service
-    participant Svc as Target Server / Service
-
-    User->>AS: AS-REQ (Identity + pre-auth timestamp)
-    AS-->>User: AS-REP (TGT encrypted with KRBTGT key + session key)
-    User->>TGS: TGS-REQ (TGT + target SPN + authenticator)
-    TGS-->>User: TGS-REP (Service Ticket encrypted with service key)
-    User->>Svc: AP-REQ (Service Ticket + authenticator)
-    Svc-->>User: Access Granted (mutual authentication)
-```
+![Windows & Directory Protocols: LM vs. NTLM vs. Kerberos](../images/concepts/m06_d02_windows_directory_protocols_lm_v.png)
 
 ### Where OS Credentials Live (Conceptual)
 
@@ -200,13 +182,7 @@ When software written in memory-unsafe languages (like C or C++) copies untruste
 - **Stack Overflow:** Occurs on the **call stack** (temporary, LIFO per-function memory holding local variables, saved frame pointers, and **return addresses**). Overwriting the saved return address redirects CPU control flow when the function finishes.
 - **Heap Overflow:** Occurs on the **heap** (dynamically allocated long-lived memory) and can corrupt application data structures, object vtables, or allocator metadata.
 
-```mermaid
-flowchart TD
-    H["High Memory - Function Arguments"] --> RET["Return Address / EIP (x86) or RIP (x64) - Next CPU Instruction"]
-    RET --> FP["Saved Frame Pointer / EBP or RBP"]
-    FP --> BUF["Local Fixed-Size Buffer (e.g., input array) - Overflow writes toward Return Address"]
-    BUF --> SP["Low Memory - Stack Pointer / ESP or RSP"]
-```
+![6. Vulnerability Exploitation & Buffer Overflow Anatomy](../images/concepts/m06_d03_6_vulnerability_exploitation_buf.png)
 
 - **Key Conceptual Terms on the Exam:**
   - **Return Address (`EIP`/`RIP`):** Register tracking the *next* instruction the CPU executes; the ultimate target in classic control-flow hijacking.
@@ -268,10 +244,7 @@ Once attackers gain high privilege, they aim to **survive reboots** and **avoid 
 
 ### Stealth & Concealment Techniques (Conceptual)
 
-```mermaid
-flowchart TD
-    R0["Ring 0 - Kernel Mode: OS Kernel & Drivers (Kernel Rootkits, SSDT Hooking, DKOM)"] --> R3["Ring 3 - User Mode: Apps & APIs (User-Mode Rootkits, API Hooking, Spyware & Keyloggers)"]
-```
+![Stealth & Concealment Techniques (Conceptual)](../images/concepts/m06_d04_stealth_concealment_techniques_c.png)
 
 - **Rootkits (User-Mode vs. Kernel-Mode):**
   - *Ring 3 (User-Mode):* Hooks standard APIs so tools display filtered/fake process or file lists. Easier for EDR/integrity scanners to spot.
@@ -286,13 +259,7 @@ flowchart TD
 
 Compromising one laptop is rarely the endgame — attackers **pivot** from a reachable host into segmented internal networks holding databases, backups, and Domain Controllers.
 
-```mermaid
-flowchart LR
-    EXT["External Attacker"] --> DMZ["1. Initial Foothold (Internet-Facing Host / Laptop)"]
-    DMZ --> PIV["2. Pivot / Tunneling Relay (Dual-Homed Host)"]
-    PIV --> INT["3. Lateral Movement via Admin Protocols (SMB/WinRM/SSH/RDP)"]
-    INT --> DC["4. Target Asset (Database / Domain Controller / Backup)"]
-```
+![9. Pivoting & Lateral Movement Concepts](../images/concepts/m06_d05_9_pivoting_lateral_movement_conc.png)
 
 - **Living-off-the-Land Lateral Movement:** Reusing legitimate built-in admin protocols (RDP, SSH, WinRM, WMI, SMB) with stolen or valid credentials blends right into daily IT operations.
 - **Tunneling / Port Forwarding (Concept):** Wrapping internal traffic inside an allowed encrypted outbound channel (e.g., SSH/HTTPS) lets a remote operator reach non-routable internal subnets through a compromised relay.

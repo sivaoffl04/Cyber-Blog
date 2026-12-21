@@ -58,12 +58,7 @@
 
 Modern web applications split responsibilities across decoupled tiers. Every boundary between tiers needs explicit validation and authorization.
 
-```mermaid
-flowchart LR
-    Client["Client Tier (Browser / Mobile / SPA)"] --> Edge["Proxy / WAF Tier (TLS & Filtering)"]
-    Edge --> App["Application Tier (API / Business Logic)"]
-    App --> Data["Data Tier (SQL / NoSQL / Cache / Object Store)"]
-```
+![1. Multi-Tier Web App Model & Stateless HTTP Sessions](../images/concepts/m14_d01_1_multi_tier_web_app_model_state.png)
 
 | Tier | Typical Stack | Common Vulnerability Themes |
 | :--- | :--- | :--- |
@@ -113,15 +108,7 @@ HTTP treats every request independently (**stateless**). Applications maintain i
 
 XSS occurs when untrusted data is rendered into a web page in a way the browser interprets as **active script** instead of **passive text**.
 
-```mermaid
-flowchart TB
-    Input["Untrusted User Input"] --> Stored["Stored XSS: Saved in DB, runs for every viewer"]
-    Input --> Reflected["Reflected XSS: Echoed from request parameter to response"]
-    Input --> DOM["DOM-Based XSS: Client JS reads source into unsafe sink"]
-    Stored --> Fix["Defense: Context-Aware Output Encoding + Strict CSP"]
-    Reflected --> Fix
-    DOM --> Fix
-```
+![3. Cross-Site Scripting (XSS) Deep-Dive](../images/concepts/m14_d02_3_cross_site_scripting_xss_deep_.png)
 
 | XSS Type | Where Input Travels | Delivery Pattern | Risk Level |
 | :--- | :--- | :--- | :--- |
@@ -146,19 +133,7 @@ Never drop raw user text into HTML, attributes, or inline scripts. Encode charac
 
 CSRF abuses the browser's habit of **automatically attaching session cookies** to requests sent toward a domain where the user is already signed in.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Authenticated User
-    participant ThirdParty as Untrusted Third-Party Site
-    participant App as Target Web App
-
-    User->>App: Signs in (browser stores session cookie)
-    User->>ThirdParty: Opens an external page while session is active
-    ThirdParty-->>User: Triggers a hidden cross-site state-changing request
-    User->>App: Sends request (browser attaches cookie automatically)
-    App-->>User: Accepts action if no anti-CSRF token or SameSite check exists
-```
+![4. Cross-Site Request Forgery (CSRF)](../images/concepts/m14_d03_4_cross_site_request_forgery_csr.png)
 
 ### CSRF Defenses
 
@@ -178,12 +153,7 @@ sequenceDiagram
 
 In an SSRF flaw, an app feature that fetches remote resources (URL previews, webhooks, PDF importers) accepts an unvalidated address and makes requests **from inside the server's trusted network**.
 
-```mermaid
-flowchart LR
-    Client["External Requester"] -->|"Supplies untrusted URL"| App["Vulnerable Web App"]
-    App -->|"Server-originated request"| Internal["Internal Admin API / Private Subnet"]
-    App -->|"Link-local request"| Meta["Cloud Metadata (169.254.169.254)"]
-```
+![5. Server-Side Request Forgery (SSRF) & Cloud Metadata](../images/concepts/m14_d04_5_server_side_request_forgery_ss.png)
 
 ### Cloud Metadata Service Exposure (`169.254.169.254`)
 
@@ -250,14 +220,7 @@ Always enforce authorization **on the server**, default to **deny**, and use unp
 
 ### High-Yield Exam Topic: Burp Intruder's 4 Attack Types
 
-```mermaid
-flowchart TB
-    Intruder["Burp Intruder Attack Modes"]
-    Intruder --> S["Sniper: 1 payload set, 1 position at a time"]
-    Intruder --> B["Battering Ram: 1 payload set, same value in ALL positions"]
-    Intruder --> P["Pitchfork: Multiple sets, zipped in lockstep (1+1, 2+2)"]
-    Intruder --> C["Cluster Bomb: Multiple sets, ALL combinations (Cartesian product)"]
-```
+![High-Yield Exam Topic: Burp Intruder's 4 Attack Types](../images/concepts/m14_d05_high_yield_exam_topic_burp_intru.png)
 
 | Attack Mode | Payload Sets | How Positions Are Populated | Request Volume Example (2 positions, 10 items each) | Best Exam Use Case |
 | :--- | :---: | :--- | :---: | :--- |

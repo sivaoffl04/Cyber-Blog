@@ -75,16 +75,7 @@
 
 ### The 8-Phase Ethical Hacking Process
 
-```mermaid
-flowchart LR
-    P1["1. Reconnaissance"] --> P2["2. Scanning"]
-    P2 --> P3["3. Enumeration"]
-    P3 --> P4["4. Vulnerability Analysis"]
-    P4 --> P5["5. Exploitation"]
-    P5 --> P6["6. Post-Exploitation"]
-    P6 --> P7["7. Reporting"]
-    P7 --> P8["8. Remediation"]
-```
+![The 8-Phase Ethical Hacking Process](../images/concepts/m01_d01_the_8_phase_ethical_hacking_proc.png)
 
 | Phase | Core Focus | Typical Output |
 | :--- | :--- | :--- |
@@ -121,11 +112,7 @@ flowchart LR
 - **Data vs. Information:** **Data** consists of raw, uncontextualized facts (e.g., an IP address, timestamp, and username). **Information** is processed, correlated data that carries meaning (e.g., confirming an admin session opened outside approved maintenance hours).
 - **Three Data States:** Controls must follow data across its entire lifecycle, not just inside a database.
 
-```mermaid
-flowchart LR
-    DAR["Data-at-Rest (Disk, DB, Backup)"] <--> DIT["Data-in-Transit (TLS, VPN, LAN)"]
-    DIT <--> DIU["Data-in-Use (RAM, CPU Cache)"]
-```
+![2. Information Security Fundamentals and Data States](../images/concepts/m01_d02_2_information_security_fundament.png)
 
 | Data State | Where It Lives | Typical Protective Controls |
 | :--- | :--- | :--- |
@@ -141,19 +128,7 @@ Common asset classes include files, databases, communications, credentials/keys,
 
 The **CIA Triad** defines what security must preserve for data and services, while the **AAA Model** governs each access transaction.
 
-```mermaid
-sequenceDiagram
-    participant U as "User or Service"
-    participant AN as "Authentication (Who?)"
-    participant AZ as "Authorization (Allowed?)"
-    participant AC as "Accounting (What Happened?)"
-    U->>AN: "Present credentials, key, or MFA"
-    AN-->>U: "Identity verified"
-    U->>AZ: "Request target resource"
-    AZ-->>U: "Policy decision (RBAC / ABAC)"
-    U->>AC: "Perform approved action"
-    AC-->>AC: "Record immutable audit event"
-```
+![3. CIA Triad, AAA Model, Non-Repudiation, and Attack Formula](../images/concepts/m01_d03_3_cia_triad_aaa_model_non_repudi.png)
 
 | Concept | Plain Question | Key Mechanisms | Primary Violation Example |
 | :--- | :--- | :--- | :--- |
@@ -190,16 +165,7 @@ CEH groups cyber attacks into five broad operational categories:
 
 **Information Warfare (IW)** coordinates cyber and information operations to protect friendly decision-making while degrading an adversary's capabilities.
 
-```mermaid
-flowchart LR
-    subgraph Def["Defensive Information Warfare"]
-        D1["Prevention"] --> D2["Deterrence"]
-        D2 --> D3["Detection"]
-        D3 --> D4["Emergency Prep"]
-        D4 --> D5["Response"]
-        D5 --> D6["Recovery"]
-    end
-```
+![4. Cyber Attack Classifications and Information Warfare](../images/concepts/m01_d04_4_cyber_attack_classifications_a.png)
 
 - **Defensive IW** spans six stages: Prevention (hardening), Deterrence (raising attacker cost), Detection (monitoring), Emergency Preparedness (playbooks and backups), Response (containment), and Recovery (clean restoration).
 - **Offensive IW Domains** (military/intelligence or authorized Red Team simulations) target web systems, critical infrastructure/OT, and communication channels.
@@ -247,15 +213,7 @@ flowchart LR
 
 The **Cyber Kill Chain** models linear external intrusions in seven stages. Defenders gain an asymmetric edge because **disrupting any single stage breaks the chain**.
 
-```mermaid
-flowchart LR
-    K1["1. Recon"] --> K2["2. Weaponize"]
-    K2 --> K3["3. Deliver"]
-    K3 --> K4["4. Exploit"]
-    K4 --> K5["5. Install"]
-    K5 --> K6["6. C2"]
-    K6 --> K7["7. Objectives"]
-```
+![Lockheed Martin Cyber Kill Chain and Unified Kill Chain](../images/concepts/m01_d05_lockheed_martin_cyber_kill_chain.png)
 
 Because perimeter-only models miss internal pivoting and assumed-breach scenarios, Paul Pols' **Unified Kill Chain (UKC)** combines Cyber Kill Chain and behavioral tactics into **18 stages across 3 phases**:
 
@@ -267,32 +225,13 @@ Because perimeter-only models miss internal pivoting and assumed-breach scenario
 
 Unlike CSF 1.1 (five functions), **NIST Cybersecurity Framework (CSF) 2.0** places **Govern** at the center to emphasize enterprise strategy, risk appetite, policies, and supply-chain oversight across every technical function.
 
-```mermaid
-flowchart TD
-    GV["Govern (Strategy, Policy, Oversight)"]
-    ID["Identify"] --> PR["Protect"]
-    PR --> DE["Detect"]
-    DE --> RS["Respond"]
-    RS --> RC["Recover"]
-    RC --> ID
-    GV --- ID
-    GV --- PR
-    GV --- DE
-    GV --- RS
-    GV --- RC
-```
+![NIST CSF 2.0 Lifecycle](../images/concepts/m01_d06_nist_csf_2_0_lifecycle.png)
 
 ### Diamond Model of Intrusion Analysis
 
 Every intrusion event maps relationships among four core vertices, contextualized by meta-features (*Timestamp, Phase, Result, Direction, Methodology, Resources*):
 
-```mermaid
-flowchart TD
-    ADV["Adversary (Actor)"] --- CAP["Capability (Tools / TTPs)"]
-    ADV --- INF["Infrastructure (Hosts / Domains)"]
-    CAP --- VIC["Victim (Org / Asset)"]
-    INF --- VIC
-```
+![Diamond Model of Intrusion Analysis](../images/concepts/m01_d07_diamond_model_of_intrusion_analy.png)
 
 Pivoting across any vertex lets analysts cluster related campaigns (for example, tying new infrastructure back to an existing adversary profile).
 
@@ -304,14 +243,7 @@ Continuous security assurance rotates through four complementary pillars: **Prot
 
 **Defense-in-Depth** enforces layered, independent controls so no single failure compromises critical assets:
 
-```mermaid
-flowchart TD
-    L1["1. Governance, Policies & Awareness"] --> L2["2. Physical Security (Locks, Badges, CCTV)"]
-    L2 --> L3["3. Perimeter (Firewalls, WAF, VPN)"]
-    L3 --> L4["4. Internal Network (Segmentation, NAC, IDS)"]
-    L4 --> L5["5. Endpoint & Application (EDR, Patching, Secure Code)"]
-    L5 --> L6["6. Data Layer (Encryption, DLP, Backups)"]
-```
+![7. Security Assurance and Defense-in-Depth](../images/concepts/m01_d08_7_security_assurance_and_defense.png)
 
 Modern enterprises pair Defense-in-Depth with **Zero Trust Architecture (ZTA)** — *"never trust, always verify"* — authenticating and authorizing every request regardless of network location.
 
@@ -350,14 +282,7 @@ Qualitative ratings use tiers (Low/Medium/High/Critical), while **quantitative r
 
 ### Enterprise Risk Management and Treatment Options
 
-```mermaid
-flowchart LR
-    R1["1. Identify"] --> R2["2. Assess"]
-    R2 --> R3["3. Treat"]
-    R3 --> R4["4. Track"]
-    R4 --> R5["5. Review"]
-    R5 --> R1
-```
+![Enterprise Risk Management and Treatment Options](../images/concepts/m01_d09_enterprise_risk_management_and_t.png)
 
 | Risk Treatment | Plain Definition | Typical Example |
 | :--- | :--- | :--- |
@@ -372,15 +297,7 @@ flowchart LR
 
 **Cyber Threat Intelligence (CTI)** transforms raw data into evidence-based context that informs security decisions (`Data → Information → Intelligence → Decision`).
 
-```mermaid
-flowchart LR
-    C1["1. Planning & Direction"] --> C2["2. Collection"]
-    C2 --> C3["3. Processing"]
-    C3 --> C4["4. Analysis"]
-    C4 --> C5["5. Dissemination"]
-    C5 --> C6["6. Feedback"]
-    C6 --> C1
-```
+![9. Cyber Threat Intelligence and Sharing Standards](../images/concepts/m01_d10_9_cyber_threat_intelligence_and_.png)
 
 | CTI Tier | Audience | Focus & Time Horizon |
 | :--- | :--- | :--- |

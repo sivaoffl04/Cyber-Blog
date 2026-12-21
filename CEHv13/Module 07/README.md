@@ -93,14 +93,7 @@ Every malware incident follows a predictable lifecycle from first contact to bus
 
 ### Core Malware Lifecycle
 
-```mermaid
-flowchart LR
-    S1["1. Delivery"] --> S2["2. Execution"]
-    S2 --> S3["3. Persistence"]
-    S3 --> S4["4. Stealth and Evasion"]
-    S4 --> S5["5. C2 and Lateral Spread"]
-    S5 --> S6["6. Objective and Impact"]
-```
+![Core Malware Lifecycle](../images/concepts/m07_d01_core_malware_lifecycle.png)
 
 - **Delivery:** Arrives via phishing email, poisoned website, USB drive, compromised software update, or exposed network service.
 - **Execution:** Runs through user action (opening a document/installer), an automated exploit, or a native OS script interpreter.
@@ -129,16 +122,7 @@ Malware is classified by **how it spreads**, **whether it needs a host**, and **
 
 ### Decision Tree for Classifying Unknown Malware
 
-```mermaid
-flowchart TD
-    Start["Unknown Suspicious Software"] --> Host{"Requires a host file?"}
-    Host -- "Yes" --> Virus["Virus (spreads with user/host execution)"]
-    Host -- "No" --> Replicate{"Self-replicates across network?"}
-    Replicate -- "Yes" --> Worm["Worm (autonomous propagation)"]
-    Replicate -- "No" --> Disguise{"Masquerades as legitimate app?"}
-    Disguise -- "Yes" --> Trojan["Trojan (RAT, banking, wiper, proxy)"]
-    Disguise -- "No" --> Role["Specialized Payload (Ransomware, Rootkit, Spyware, Fileless, Logic Bomb)"]
-```
+![Decision Tree for Classifying Unknown Malware](../images/concepts/m07_d02_decision_tree_for_classifying_un.png)
 
 ### Master Taxonomy Table
 
@@ -167,13 +151,7 @@ flowchart TD
 
 Modern ransomware combines the **speed of symmetric encryption** (e.g., AES/ChaCha20) with the **key-protection strength of asymmetric encryption** (e.g., RSA/ECC). Encrypting thousands of gigabytes with RSA alone would be far too slow, so attackers encrypt files with a fast session key and lock *only that session key* with their public key.
 
-```mermaid
-flowchart TD
-    R1["1. Generate unique local symmetric key in RAM"] --> R2["2. Encrypt user and server files rapidly"]
-    R2 --> R3["3. Wrap symmetric key using attacker public key"]
-    R3 --> R4["4. Erase plaintext symmetric key from memory"]
-    R4 --> R5["5. Present ransom demand (only private key unlocks files)"]
-```
+![Ransomware Encryption & Extortion Models](../images/concepts/m07_d03_ransomware_encryption_extortion_.png)
 
 | Extortion Tier | Tactics Used | Why Attackers Added It |
 | :--- | :--- | :--- |
@@ -210,14 +188,7 @@ flowchart TD
 
 ### The Four-Stage Virus Lifecycle
 
-```mermaid
-stateDiagram-v2
-    [*] --> Dormant
-    Dormant --> Propagation : "Host executed / access event"
-    Propagation --> Triggering : "Copies spread to new hosts"
-    Triggering --> Execution : "Condition met (date, count, action)"
-    Execution --> [*] : "Payload activates"
-```
+![The Four-Stage Virus Lifecycle](../images/concepts/m07_d04_the_four_stage_virus_lifecycle.png)
 
 1. **Dormant:** Sits idle inside the host file until activated (not all viruses use this phase).
 2. **Propagation:** Duplicates itself into additional uninfected programs, documents, or boot records.
@@ -260,16 +231,7 @@ Attackers rarely ship a raw malicious program in one obvious file. Instead, they
 
 Most Trojans use a two-part architecture where the compromised host initiates an **outbound** connection back to the attacker so egress firewalls allow it through more easily.
 
-```mermaid
-sequenceDiagram
-    participant Victim as "Victim Host (Trojan Server)"
-    participant FW as "Egress Firewall"
-    participant Operator as "Operator Console (Trojan Client)"
-    Victim->>FW: "Outbound beacon (allowed port)"
-    FW->>Operator: "Session established"
-    Operator-->>Victim: "Issues remote tasking"
-    Victim->>Operator: "Returns collected telemetry"
-```
+![Client-Server Trojan Model](../images/concepts/m07_d05_client_server_trojan_model.png)
 
 *Common Trojan roles:* **RATs** (interactive control), **Banking Trojans** (browser form injection/credential theft), **Botnet Trojans** (swarm participation), **Proxy Trojans** (routing attacker traffic through victim IP), and **Wipers/Destructive Trojans** (overwriting disk/boot sectors).
 
@@ -318,15 +280,7 @@ An **Advanced Persistent Threat (APT)** is not just clever malware — it is a *
 
 ### Cyber Kill Chain Mapped to Malware Roles
 
-```mermaid
-flowchart LR
-    K1["Recon"] --> K2["Weaponize (Builder/Crypter)"]
-    K2 --> K3["Deliver (Phish/Supply Chain)"]
-    K3 --> K4["Exploit (Vuln/Macro)"]
-    K4 --> K5["Install (Dropper/Rootkit)"]
-    K5 --> K6["C2 (Beacon/RAT)"]
-    K6 --> K7["Actions (Exfil/Ransom/Wipe)"]
-```
+![Cyber Kill Chain Mapped to Malware Roles](../images/concepts/m07_d06_cyber_kill_chain_mapped_to_malwa.png)
 
 - Mapping alerts to the **Cyber Kill Chain** (and **MITRE ATT&CK**) helps defenders break attacks before *Actions on Objectives* — for example, blocking outbound C2 stops data theft even if delivery succeeded.
 
@@ -339,13 +293,7 @@ flowchart LR
 
 ### Analysis Triage Workflow
 
-```mermaid
-flowchart TD
-    Sample["Suspicious Sample"] --> Static["1. Basic Static Analysis (Hashes, Strings, PE Headers, Entropy)"]
-    Static --> Dynamic["2. Dynamic Sandboxing (ProcMon, RegShot, Wireshark, INetSim)"]
-    Dynamic --> Rev["3. Advanced Analysis (Ghidra, x64dbg Unpacking)"]
-    Rev --> Hybrid["4. Hybrid Synthesis (IOCs, Detection Logic, Conceptual YARA)"]
-```
+![Analysis Triage Workflow](../images/concepts/m07_d07_analysis_triage_workflow.png)
 
 ### Static vs. Dynamic vs. Hybrid Comparison
 
@@ -447,13 +395,7 @@ AI reshapes **both sides** of malware threats — accelerating attacker mutation
 
 Backups are the ultimate safety net against ransomware — *only if attackers cannot encrypt or delete them too.*
 
-```mermaid
-flowchart LR
-    B3["3 Copies (1 Primary + 2 Backups)"] --> B2["2 Different Media Types (e.g., Disk + Cloud/Tape)"]
-    B2 --> B1a["1 Off-Site Copy"]
-    B1a --> B1b["1 Immutable or Air-Gapped Copy"]
-    B1b --> B0["0 Errors After Verified Restore Tests"]
-```
+![Ransomware Resilience & the 3-2-1-1-0 Backup Rule](../images/concepts/m07_d08_ransomware_resilience_the_3_2_1_.png)
 
 ### Layered Defensive Controls & SOC Telemetry
 

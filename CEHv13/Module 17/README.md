@@ -57,26 +57,7 @@
 
 Mobile apps face risks desktop software rarely sees: untrusted public Wi-Fi, physical device loss, carrier-level social engineering, side-loaded packages, and mixed personal/work use (BYOD). Both major mobile operating systems isolate apps heavily, but they differ in kernel base, hardware roots of trust, and distribution control.
 
-```mermaid
-flowchart TD
-    subgraph Android["Android OS Stack"]
-        A1["System and User Apps"]
-        A2["Java API Framework (Activities, Providers, Intents)"]
-        A3["Android Runtime (ART) and HAL"]
-        A4["Native C/C++ Libraries (SQLite, BoringSSL)"]
-        A5["Modified Linux Kernel (UID Sandbox, SELinux, Binder IPC)"]
-        A1 --> A2 --> A3 --> A4 --> A5
-    end
-
-    subgraph iOS["iOS Stack"]
-        I1["App Store and Enterprise Apps"]
-        I2["Cocoa Touch and System Frameworks"]
-        I3["Media and Core Services (Keychain, Data Protection)"]
-        I4["Darwin / XNU Kernel (Mandatory Code Signing, Sandbox)"]
-        I5["Hardware BootROM and Secure Enclave Processor (SEP)"]
-        I1 --> I2 --> I3 --> I4 --> I5
-    end
-```
+![1. Mobile Threat Landscape and OS Comparison](../images/concepts/m17_d01_1_mobile_threat_landscape_and_os.png)
 
 | Dimension | Android | iOS |
 | :--- | :--- | :--- |
@@ -111,14 +92,7 @@ The **OWASP Mobile Top 10 (2024)** replaces the 2016 edition and reflects modern
 
 An **Android Package (`.apk`)** is a ZIP archive that bundles executable bytecode, resources, native code, metadata, and cryptographic signatures.
 
-```mermaid
-flowchart LR
-    APK["app.apk (ZIP Archive)"] --> M["AndroidManifest.xml (Permissions and Components)"]
-    APK --> D["classes.dex (ART / Dalvik Bytecode)"]
-    APK --> R["res/ and resources.arsc (Layouts, Strings, Assets)"]
-    APK --> L["lib/ (Native .so by CPU ABI)"]
-    APK --> S["META-INF/ (Signing Metadata and Certs)"]
-```
+![3. Android APK Anatomy and Signing Schemes](../images/concepts/m17_d02_3_android_apk_anatomy_and_signin.png)
 
 | APK Component | Purpose | Security Review Focus |
 | :--- | :--- | :--- |
@@ -187,12 +161,7 @@ flowchart LR
 
 Authorized mobile assessments combine **static review** (inspecting the packaged app at rest) with **dynamic testing** (observing behavior and network traffic while it runs in a controlled lab).
 
-```mermaid
-flowchart LR
-    S["1. Static Analysis (At Rest)"] --> D["2. Dynamic Analysis (In Lab Runtime)"]
-    D --> N["3. API and Network Review"]
-    N --> F["4. Hardening and Retest"]
-```
+![7. Static vs Dynamic Assessment Overview](../images/concepts/m17_d03_7_static_vs_dynamic_assessment_o.png)
 
 | Stage | Representative Tools | Conceptual Purpose |
 | :--- | :--- | :--- |

@@ -91,19 +91,7 @@ A beginner-friendly, exam-grade guide to modern cryptography, covering symmetric
 | **Authentication** | Proves the sender or server is genuinely who they claim | `HMAC`, digital signatures, X.509 certificates, SSH keys | Browser verifying a bank's TLS certificate |
 | **Non-Repudiation** | Sender cannot credibly deny having sent or signed a message | Digital signatures (created with sender's unique private key) + PKI | Digitally signed legal contract or code-signing release |
 
-```mermaid
-flowchart LR
-    Obj["Cryptographic Objective"] --> Conf["Confidentiality"]
-    Obj --> Int["Integrity"]
-    Obj --> Auth["Authentication & Non-Repudiation"]
-
-    Conf --> Sym["Bulk Data: AES-GCM / ChaCha20"]
-    Conf --> KeyEx["Key Exchange: ECDHE / RSA / ML-KEM"]
-    Int --> Hash["Digest: SHA-256 / SHA-3"]
-    Int --> MAC["Keyed Integrity: HMAC"]
-    Auth --> Sig["Signatures: Ed25519 / RSA-PSS / ML-DSA"]
-    Auth --> PKI["Identity Binding: PKI & X.509 Certs"]
-```
+![The Four Goals of Cryptography](../images/concepts/m20_d01_the_four_goals_of_cryptography.png)
 
 ### Essential Vocabulary & Kerckhoffs's Principle
 
@@ -179,20 +167,7 @@ No matter which key size you choose, **AES always operates on a 128-bit block** 
 | **CTR** (Counter) | Encrypts sequential counter values and XORs with plaintext | Yes (unique nonce) | No (needs MAC) | Turns block cipher into parallelizable stream cipher; never reuse nonce |
 | **GCM** (Galois/Counter Mode) | CTR encryption **+** GHASH authentication tag (**AEAD**) | Yes (unique nonce) | **Yes (AEAD!)** | **Gold Standard!** Confidentiality + integrity + authenticity in one pass; default in TLS 1.3 |
 
-```mermaid
-flowchart TD
-    subgraph Bad["ECB Mode (Insecure Pattern Leak)"]
-        P1["Plaintext Block A"] --> E1["Encrypt (Key K)"] --> C1["Ciphertext X"]
-        P2["Plaintext Block A"] --> E2["Encrypt (Key K)"] --> C2["Ciphertext X (Identical!)"]
-    end
-
-    subgraph Good["AES-GCM (AEAD Gold Standard)"]
-        N["Unique Nonce + Counter"] --> Enc["AES Block Cipher"]
-        P3["Plaintext Blocks"] --> XOR["XOR"]
-        Enc --> XOR --> C3["Ciphertext"]
-        C3 --> GH["GHASH + AAD"] --> Tag["Authentication Tag (Tamper Detection)"]
-    end
-```
+![Block Cipher Modes (ECB, CBC, CTR, GCM)](../images/concepts/m20_d02_block_cipher_modes_ecb_cbc_ctr_g.png)
 
 ---
 
@@ -219,19 +194,7 @@ flowchart TD
 
 Real systems never encrypt gigabytes with RSA. Instead, **hybrid encryption** pairs the best of both worlds: **asymmetric** cryptography establishes or exchanges a fresh random session key (solving key distribution), and **symmetric AEAD** (`AES-GCM` or `ChaCha20-Poly1305`) encrypts the bulk data at line speed.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Client as Client Browser
-    participant Server as Web Server
-
-    Server-->>Client: Sends X.509 certificate + ephemeral ECDHE public share
-    Client->>Client: Verifies certificate chain via Root CA trust store
-    Client->>Server: Sends ephemeral ECDHE public share
-    Note over Client,Server: Both derive the SAME temporary Symmetric Session Key (never sent on wire!)
-    Client->>Server: Bulk HTTP data encrypted with AES-GCM / ChaCha20-Poly1305
-    Server-->>Client: Encrypted response (Confidentiality + AEAD Integrity)
-```
+![Hybrid Encryption in Real Protocols](../images/concepts/m20_d03_hybrid_encryption_in_real_protoc.png)
 
 ---
 
@@ -297,13 +260,7 @@ A **Public Key Infrastructure (PKI)** binds an identity (such as `example.com`) 
 | **Extensions** | **Subject Alternative Name (SAN)** (modern domain matching!), Key Usage, CRL Distribution Point, AIA/OCSP URL |
 | **CA Digital Signature** | Proves the certificate wasn't forged or modified |
 
-```mermaid
-flowchart TD
-    Root["Root CA (Offline, self-signed, inside OS/Browser Trust Store)"] -->|Signs| Inter["Intermediate CA (Issues day-to-day certs)"]
-    RA["Registration Authority (RA - verifies requester identity)"] -->|Approves CSR| Inter
-    Inter -->|Issues & signs| Leaf["Leaf Certificate (example.com X.509 v3)"]
-    Leaf -->|TLS handshake + stapled status| Browser["Client Browser verifies full Chain of Trust"]
-```
+![X.509 Certificate Fields & PKI Trust Chains](../images/concepts/m20_d04_x_509_certificate_fields_pki_tru.png)
 
 ### Revocation: CRL vs OCSP vs OCSP Stapling
 

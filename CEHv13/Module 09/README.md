@@ -106,17 +106,7 @@ Most social engineering pretexts weaponize one or more of **Robert Cialdini's si
 
 Structured social engineering campaigns follow a predictable four-phase workflow from early OSINT gathering through exploitation and cleanup.
 
-```mermaid
-flowchart LR
-    P1["1. Research Information (OSINT, LinkedIn, Trash)"] --> P2["2. Select Target (Finance, HR, Helpdesk, Admins)"]
-    P2 --> P3["3. Develop Relationship (Build Trust and Pretext)"]
-    P3 --> P4["4. Exploit Relationship (Steal Creds or Funds)"]
-
-    style P1 fill:#0f172a,stroke:#3b82f6,color:#ffffff
-    style P2 fill:#082f49,stroke:#06b6d4,color:#ffffff
-    style P3 fill:#1e1b4b,stroke:#a855f7,color:#ffffff
-    style P4 fill:#7f1d1d,stroke:#ef4444,color:#ffffff
-```
+![2. The 4-Phase Social Engineering Lifecycle](../images/concepts/m09_d01_2_the_4_phase_social_engineering.png)
 
 | Phase | Attacker Activity | Defender Opportunity to Break the Chain |
 | :--- | :--- | :--- |
@@ -131,30 +121,7 @@ flowchart LR
 
 ### Channel Comparison Overview
 
-```mermaid
-flowchart TD
-    Root["Social Engineering Vectors"] --> Human["Human-Based (In-Person or Phone)"]
-    Root --> Computer["Computer-Based (Email, Web, Chat)"]
-    Root --> Mobile["Mobile-Based (SMS, Voice, QR)"]
-
-    Human --> H1["Pretexting & Impersonation"]
-    Human --> H2["Tailgating & Piggybacking"]
-    Human --> H3["Dumpster Diving & Shoulder Surfing"]
-    Human --> H4["Eavesdropping & Diversion Theft"]
-
-    Computer --> C1["Phishing, Spear Phishing & Whaling"]
-    Computer --> C2["Clone Phishing & BEC"]
-    Computer --> C3["Watering Hole & Scareware"]
-
-    Mobile --> M1["Smishing (SMS Links or APKs)"]
-    Mobile --> M2["Vishing & AI Voice Cloning"]
-    Mobile --> M3["Quishing (Malicious QR Codes)"]
-
-    style Root fill:#0f172a,stroke:#3b82f6,color:#ffffff
-    style Human fill:#082f49,stroke:#06b6d4,color:#ffffff
-    style Computer fill:#1e1b4b,stroke:#a855f7,color:#ffffff
-    style Mobile fill:#3b0764,stroke:#ec4899,color:#ffffff
-```
+![Channel Comparison Overview](../images/concepts/m09_d02_channel_comparison_overview.png)
 
 | Category | Delivery Channel | Scale & Cost | Key Weakness Targeted |
 | :--- | :--- | :--- | :--- |
@@ -177,21 +144,7 @@ Human-based attacks require direct interaction or physical proximity:
 
 Both techniques bypass badge-controlled doors by following an authorized employee — the **sole exam distinction is consent**:
 
-```mermaid
-flowchart LR
-    subgraph TG["Tailgating (NO Consent)"]
-        direction LR
-        E1["Employee Badges In"] --> D1["Door Begins Closing"] --> A1["Attacker Slips In Unnoticed"]
-    end
-
-    subgraph PB["Piggybacking (WITH Consent)"]
-        direction LR
-        A2["Attacker Holds Heavy Boxes"] --> E2["Employee Politely Holds Door"] --> R2["Attacker Enters With Permission"]
-    end
-
-    style TG fill:#450a0a,stroke:#ef4444,color:#ffffff
-    style PB fill:#1e1b4b,stroke:#f59e0b,color:#ffffff
-```
+![Tailgating vs. Piggybacking (Exam Favorite)](../images/concepts/m09_d03_tailgating_vs_piggybacking_exam_.png)
 
 | Dimension | Tailgating | Piggybacking |
 | :--- | :--- | :--- |
@@ -297,22 +250,7 @@ Effective protection pairs **technical controls**, **physical barriers**, **veri
 
 Together, these DNS-backed standards stop attackers from spoofing your organization's domain:
 
-```mermaid
-sequenceDiagram
-    participant S as "Sending Mail Server"
-    participant R as "Receiving Mail Gateway"
-    participant D as "DNS Records (SPF, DKIM, DMARC, BIMI)"
-
-    S->>R: "Deliver email claiming from user@company.com"
-    R->>D: "Query SPF TXT record"
-    D-->>R: "Return authorized sending IP list"
-    R->>D: "Query DKIM public key"
-    D-->>R: "Return key to verify body/header signature"
-    R->>D: "Query _dmarc TXT policy + alignment"
-    D-->>R: "Return p=none | p=quarantine | p=reject"
-    R->>R: "Apply action (Deliver, Quarantine, or Reject)"
-    R->>D: "If DMARC passes (enforced), fetch BIMI logo VMC"
-```
+![Email Authentication Stack: SPF, DKIM, DMARC & BIMI](../images/concepts/m09_d04_email_authentication_stack_spf_d.png)
 
 | Standard | What It Verifies | Exam Key Detail |
 | :--- | :--- | :--- |

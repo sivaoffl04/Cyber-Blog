@@ -77,23 +77,7 @@ Before discussing evasion conceptually, keep the five core perimeter controls cr
 
 ### Core Control Comparison and Placement
 
-```mermaid
-flowchart LR
-    Internet["Internet Traffic"] --> FW["Firewall (Inline, L3-L7 policy)"]
-    FW --> IPS["IPS (Inline, active drop)"]
-    IPS --> WAF["WAF (Inline reverse proxy, HTTP/HTTPS)"]
-    WAF --> Switch["Core Switch"]
-    Switch -->|"Live traffic"| App["Production Servers"]
-    Switch -.->|"SPAN / Mirror copy"| IDS["IDS Sensor (Out-of-band, passive alert)"]
-    Switch -.->|"No real users"| HP["Honeypot / Decoy (Tripwire & research)"]
-
-    style Internet fill:#0f172a,stroke:#64748b,stroke-width:2px,color:#fff
-    style FW fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style IPS fill:#1e1b4b,stroke:#8b5cf6,stroke-width:2px,color:#fff
-    style WAF fill:#0c4a6e,stroke:#06b6d4,stroke-width:2px,color:#fff
-    style IDS fill:#422006,stroke:#f59e0b,stroke-width:2px,color:#fff
-    style HP fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
-```
+![Core Control Comparison and Placement](../images/concepts/m12_d01_core_control_comparison_and_plac.png)
 
 | Control | Placement | Inline vs. SPAN | Active vs. Passive | Primary Purpose |
 | :--- | :--- | :---: | :---: | :--- |
@@ -155,25 +139,7 @@ Every SOC analyst and CEH candidate must memorize this 2×2 confusion matrix:
 
 Exam questions love mapping network diagrams to these three classic designs:
 
-```mermaid
-flowchart TD
-    subgraph A["1. Dual-Homed Host"]
-        A1["Internet"] --> A2["Firewall Host (2 NICs, routing disabled)"] --> A3["Internal LAN"]
-    end
-
-    subgraph B["2. Screened Host"]
-        B1["Internet"] --> B2["Packet-Filtering Router"] --> B3["Bastion Host (on LAN edge)"]
-        B3 --> B4["Internal LAN"]
-    end
-
-    subgraph C["3. Screened Subnet (DMZ)"]
-        C1["Internet"] --> C2["Outer Firewall"] --> C3["DMZ (Web / Mail / DNS)"]
-        C3 --> C4["Inner Firewall"] --> C5["Protected Internal LAN"]
-    end
-
-    style C3 fill:#0c4a6e,stroke:#06b6d4,stroke-width:2px,color:#fff
-    style C5 fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
-```
+![Classic Firewall Deployment Architectures](../images/concepts/m12_d02_classic_firewall_deployment_arch.png)
 
 | Architecture | Key Component | Security Posture | Best Exam Clue |
 | :--- | :--- | :--- | :--- |
@@ -222,23 +188,7 @@ In CEH v13, you are tested on **why** a weakness occurs and **how** defenders cl
 
 ### Core Evasion Taxonomy
 
-```mermaid
-flowchart TD
-    Root["Conceptual IDS / IPS Evasion"] --> Ins["Insertion (Extra packets target drops but IDS reads)"]
-    Root --> Eva["Evasion (Packets target accepts but IDS drops or misreads)"]
-    Root --> DoS["Sensor DoS (Exhaust CPU, RAM, or state table)"]
-    Root --> Obf["Obfuscation (Encoding, case variance, polymorphism)"]
-    Root --> FP["False-Positive Flood (Hide real signal inside alert noise)"]
-    Root --> Time["Timing & Tunneling (Slow pacing, encrypted or covert channels)"]
-
-    style Root fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style Ins fill:#1e293b,stroke:#f59e0b,color:#fff
-    style Eva fill:#1e293b,stroke:#ef4444,color:#fff
-    style DoS fill:#1e293b,stroke:#ec4899,color:#fff
-    style Obf fill:#1e293b,stroke:#8b5cf6,color:#fff
-    style FP fill:#1e293b,stroke:#06b6d4,color:#fff
-    style Time fill:#1e293b,stroke:#10b981,color:#fff
-```
+![Core Evasion Taxonomy](../images/concepts/m12_d03_core_evasion_taxonomy.png)
 
 | Concept | Plain-English Mechanism | How Defenders Close the Gap |
 | :--- | :--- | :--- |

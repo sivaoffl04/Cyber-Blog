@@ -94,13 +94,7 @@ Understanding Wi-Fi generations, frequency bands, and channel planning is founda
 | **5 GHz** | Moderate range, higher attenuation | Lower; DFS channels share radar spectrum | ~20–25 non-overlapping channels (region-dependent) | Preferred legacy enterprise workhorse |
 | **6 GHz** | Shortest range, highest capacity | Cleanest (no legacy 802.11a/b/g/n devices) | Up to 59 non-overlapping 20 MHz channels (US) | **WPA3 + PMF (802.11w) + OWE mandatory** — no open plaintext or WEP/WPA2 allowed |
 
-```mermaid
-xychart-beta
-    title "2.4 GHz Non-Overlapping Channel Spacing (Center Frequency in MHz)"
-    x-axis "2.4 GHz Channel Number" ["Ch 1", "Ch 3", "Ch 6", "Ch 8", "Ch 11"]
-    y-axis "Center Frequency (MHz)" 2400 --> 2475
-    bar [2412, 2422, 2437, 2447, 2462]
-```
+![Spectrum Trade-Offs & Non-Overlapping Channels](../images/concepts/m16_d01_spectrum_trade_offs_non_overlapp.png)
 
 > [!NOTE]
 > **Why Channels 1, 6, and 11?** Each 2.4 GHz channel is spaced only **5 MHz** apart, yet a single Wi-Fi transmission occupies **20–22 MHz**. Channels **1 (2412 MHz)**, **6 (2437 MHz)**, and **11 (2462 MHz)** sit **25 MHz** apart, giving adjacent APs clean separation with zero adjacent-channel interference. (In regions permitting channels 1–13, non-overlapping layouts such as 1/5/9/13 only work for pure 20 MHz OFDM with no 802.11b overlap; globally, **1, 6, 11** remains the exam standard.)
@@ -120,23 +114,7 @@ xychart-beta
 
 ### The 3 IEEE 802.11 Frame Categories
 
-```mermaid
-flowchart TD
-    F["IEEE 802.11 Wireless Frames"] --> M["Management Frames (Type 0)"]
-    F --> C["Control Frames (Type 1)"]
-    F --> D["Data Frames (Type 2)"]
-
-    M --> M1["Beacon (AP advertises network)"]
-    M --> M2["Probe Req / Resp (Client scans)"]
-    M --> M3["Auth / Assoc (Join handshake)"]
-    M --> M4["Deauth / Disassoc (Tear down link)"]
-
-    C --> C1["RTS / CTS (Hidden Node fix)"]
-    C --> C2["ACK / Block ACK (Delivery proof)"]
-
-    D --> D1["Encrypted Payload (IP / TCP / UDP)"]
-    D --> D2["EAPOL Key Frames (4-Way Handshake)"]
-```
+![The 3 IEEE 802.11 Frame Categories](../images/concepts/m16_d02_the_3_ieee_802_11_frame_categori.png)
 
 - **Why Management Frames Matter for Security:** In WEP, WPA, and default WPA2, Management frames such as **Deauthentication** and **Disassociation** are sent **unauthenticated in plaintext**. That allows MAC-spoofed disconnects unless **802.11w Protected Management Frames (PMF)** are enforced.
 
@@ -175,20 +153,7 @@ flowchart TD
 
 WPA2 replaced RC4 with **AES-CCMP**, which is cryptographically strong **provided the Pairwise Master Key (PMK) is unguessable**. Both client and AP derive `PMK = PBKDF2-HMAC-SHA1(Passphrase, SSID, 4096, 256 bits)` locally — the raw passphrase never crosses the air.
 
-```mermaid
-sequenceDiagram
-    participant AP as Access Point (Authenticator)
-    participant STA as Client Device (Supplicant)
-
-    Note over AP,STA: Both derive identical PMK locally from Passphrase + SSID
-    AP->>STA: Message 1 — ANonce (random value from AP)
-    Note over STA: Builds PTK from PMK + ANonce + SNonce + both MACs
-    STA->>AP: Message 2 — SNonce + MIC (proves knowledge of PMK)
-    Note over AP: Builds same PTK and verifies Message 2 MIC
-    AP->>STA: Message 3 — GTK (broadcast key) + MIC
-    STA->>AP: Message 4 — ACK (confirms key installation)
-    Note over AP,STA: AES-CCMP encrypted data traffic begins
-```
+![WPA2-Personal & The 4-Way Handshake](../images/concepts/m16_d03_wpa2_personal_the_4_way_handshak.png)
 
 - **Why WPA2-PSK Handshakes Enable Offline Testing:** An eavesdropper who records Messages 1–2 (or 1–4) obtains `ANonce`, `SNonce`, both MACs, the `SSID`, and the `MIC`. They can then test candidate passphrases **offline at GPU speed** without ever touching the AP again — which is why long, random passphrases (or **WPA3-SAE / Enterprise**) are essential!
 
@@ -277,15 +242,7 @@ During an authorized wireless engagement, assessors combine passive RF discovery
 
 ## 6. Enterprise Wireless Hardening Blueprint
 
-```mermaid
-flowchart LR
-    C["Managed Device (X.509 Cert)"] --> AP["Hardened AP (WPA3-Ent + Mandatory PMF)"]
-    AP --> R["RADIUS / 802.1X Server (EAP-TLS)"]
-    AP --> G["Guest SSID (OWE + Client Isolation)"]
-    G --> V["Isolated Guest VLAN (Internet Only)"]
-    SW["Wired Switch Ports (802.1X NAC)"] --> BL["Blocks Unauthorized Rogue APs"]
-    W["WIDS Sensors + RF Power Tuning"] --> SOC["SIEM / Wireless Alerts"]
-```
+![6. Enterprise Wireless Hardening Blueprint](../images/concepts/m16_d04_6_enterprise_wireless_hardening_.png)
 
 1. **Standardize on WPA3-Enterprise (EAP-TLS):** Issue unique X.509 client certificates via MDM; pin the enterprise RADIUS server CA certificate so clients reject impostor Evil Twins automatically.
 2. **Mandate 802.11w Protected Management Frames (PMF):** Eliminate forged deauthentication and disassociation floods on all corporate SSIDs (and deploy 6 GHz where WPA3 + PMF are mandatory).

@@ -73,17 +73,7 @@
 
 ### Passive vs Active Footprinting
 
-```mermaid
-flowchart TD
-    R["Footprinting and Reconnaissance"] --> P["Passive Recon (Zero Target Packets)"]
-    R --> A["Active Recon (Direct Target Contact)"]
-    P --> P1["Search Indexes, Archives, GHDB"]
-    P --> P2["WHOIS, RIRs, Cert Transparency"]
-    P --> P3["Social Media, Jobs, Filings"]
-    A --> A1["Authoritative DNS & AXFR Checks"]
-    A --> A2["Traceroute & Direct HTTP Requests"]
-    A --> A3["Social Engineering & Pretexting"]
-```
+![Passive vs Active Footprinting](../images/concepts/m02_d01_passive_vs_active_footprinting.png)
 
 | Dimension | Passive Footprinting | Active Footprinting |
 | :--- | :--- | :--- |
@@ -99,15 +89,7 @@ flowchart TD
 
 Footprinting collects intelligence across three domains: **Organizational** (personnel, subsidiaries, addresses, policies, financials), **Network** (domains, subdomains, CIDRs, ASNs, DNS, gateways), and **System** (OS families, web stacks, open service banners, frameworks).
 
-```mermaid
-flowchart LR
-    S1["1. Collect Basic Org Info"] --> S2["2. Map Network & Domains"]
-    S2 --> S3["3. Identify Active Systems"]
-    S3 --> S4["4. Profile Tech & People"]
-    S4 --> S5["5. Correlate DNS & Email"]
-    S5 --> S6["6. Trace Routing Paths"]
-    S6 --> S7["7. Document Blueprint"]
-```
+![Target Intelligence Categories and 7-Step Workflow](../images/concepts/m02_d02_target_intelligence_categories_a.png)
 
 ---
 
@@ -175,11 +157,7 @@ Offline inspection lets assessors examine public web assets quietly without repe
 
 Email headers record every relay hop from sender client (MUA) through intermediate mail servers (MTAs) to the recipient mailbox.
 
-```mermaid
-flowchart BT
-    H1["Hop 1 (Bottom): Originating Client / Internal Relay"] --> H2["Hop 2 (Middle): Outbound Corporate MTA"]
-    H2 --> H3["Hop 3 (Top): Receiving Mail Gateway"]
-```
+![5. Email Header Analysis, Authentication, and Tracking](../images/concepts/m02_d03_5_email_header_analysis_authenti.png)
 
 > [!IMPORTANT]
 > **Read `Received:` headers from bottom to top.** Each receiving MTA prepends its new header at the **top**, so the **bottom-most** trusted `Received:` entry represents the earliest hop in the delivery chain. Note that lower headers generated outside your trust boundary can be forged.
@@ -200,14 +178,7 @@ Key headers include `From`, `Return-Path`, `Reply-To` (mismatches signal spoofin
 
 **WHOIS** (RFC 3912, **TCP port 43**) queries domain registrars and IP registries for registrant organization, registrar details, creation/expiry dates, authoritative nameservers, and abuse contacts. **IANA** delegates global IP/ASN space to five **Regional Internet Registries (RIRs)**:
 
-```mermaid
-flowchart TD
-    IANA["IANA (Global IP and ASN Allocation)"] --> ARIN["ARIN (North America)"]
-    IANA --> RIPE["RIPE NCC (Europe, Middle East, Central Asia)"]
-    IANA --> APNIC["APNIC (Asia-Pacific)"]
-    IANA --> LACNIC["LACNIC (Latin America & Caribbean)"]
-    IANA --> AFRINIC["AFRINIC (Africa)"]
-```
+![6. WHOIS Lookups, Privacy Controls, and Regional Internet Registries](../images/concepts/m02_d04_6_whois_lookups_privacy_controls.png)
 
 - **WHOIS Privacy & GDPR:** Proxy privacy services mask personal contact info, and GDPR redaction removes personal registrant fields from public output across affected registries. Assessors also note domain expiration timelines (abandoned domains risk hijacking) and legitimate historical ownership records where permitted.
 
@@ -254,19 +225,7 @@ A **DNS Zone Transfer (`AXFR`)** synchronizes zone records from a primary author
 
 Network footprinting identifies a target's external IP boundaries (**CIDR** prefixes such as `/24`, `/20`, `/16`), routing paths, and ISP relationships.
 
-```mermaid
-sequenceDiagram
-    participant S as "Sender"
-    participant R1 as "Router 1"
-    participant R2 as "Router 2"
-    participant D as "Destination"
-    S->>R1: "Probe 1 (TTL = 1)"
-    R1-->>S: "ICMP Type 11 (Time Exceeded)"
-    S->>R2: "Probe 2 (TTL = 2)"
-    R2-->>S: "ICMP Type 11 (Time Exceeded)"
-    S->>D: "Probe 3 (TTL = 3)"
-    D-->>S: "Reply (Echo Reply or Port Unreachable)"
-```
+![8. Network Footprinting, Traceroute TTL, and BGP/ASN Mapping](../images/concepts/m02_d05_8_network_footprinting_tracerout.png)
 
 Each router **decrements** the IPv4 **TTL** (IPv6 **Hop Limit**) by 1. When it hits `0`, the router drops the packet and returns **ICMP Type 11 (Time Exceeded)**, revealing that hop's IP.
 

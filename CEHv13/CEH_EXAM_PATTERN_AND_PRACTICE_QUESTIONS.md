@@ -77,16 +77,7 @@ The 20 official CEH v13 courseware modules map onto **9 Blueprint v5.0 exam doma
 
 *\*Individual domain percentages are rounded independently by EC-Council.*
 
-```mermaid
-flowchart LR
-    D4["D4: Network & Perimeter\n24% (30 Qs)"] --> Study["Top 4 Priority Domains\n= 88 of 125 Questions (70%)"]
-    D2["D2: Reconnaissance\n17% (21 Qs)"] --> Study
-    D3["D3: System Hacking\n15% (19 Qs)"] --> Study
-    D5["D5: Web App Hacking\n14% (18 Qs)"] --> Study
-    Study --> Rest["D7 (12) + D1 (7) + D6 (6) + D8 (6) + D9 (6)\n= 37 Quick-Win Questions (30%)"]
-    style Study fill:#1e1b4b,stroke:#6366f1,stroke-width:2px,color:#fff
-    style Rest fill:#064e3b,stroke:#10b981,color:#fff
-```
+![Diagram 1](./images/concepts/exam_d01_diagram_1.png)
 
 ---
 

@@ -86,21 +86,7 @@
 
 **Enumeration** transitions from network discovery (**Layer 3/4**) into **active, point-to-point Layer-7 protocol interrogation**. Testers establish direct sessions with exposed services to extract internal blueprints: valid usernames, group memberships, file shares, password/lockout policies, routing tables, SNMP MIB records, DNS zones, and running daemon configurations.
 
-```mermaid
-flowchart LR
-    M02["Module 02: Footprinting (Public OSINT)"] --> M03["Module 03: Scanning (L3/L4 Open Ports)"]
-    M03 --> M04["Module 04: Enumeration (L7 Active Queries)"]
-    M04 --> Data["Users, Shares, Policies, OIDs, DNS, Routes"]
-    Data --> M05["Module 05: Vulnerability Analysis"]
-    M05 --> M06["Module 06: System Hacking"]
-
-    style M02 fill:#1e293b,stroke:#64748b,color:#fff
-    style M03 fill:#1e293b,stroke:#06b6d4,color:#fff
-    style M04 fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style Data fill:#78350f,stroke:#f59e0b,color:#fff
-    style M05 fill:#1e293b,stroke:#a855f7,color:#fff
-    style M06 fill:#450a0a,stroke:#ef4444,color:#fff
-```
+![1. Enumeration Fundamentals & Port-to-Protocol Master Table](../images/concepts/m04_d01_1_enumeration_fundamentals_port_.png)
 
 ### Scanning vs. Enumeration
 
@@ -201,21 +187,7 @@ nmblookup -A 192.0.2.50
 
 A **Null Session** connects to the hidden **Inter-Process Communication (`IPC$`)** administrative share with an empty username and empty password (`""` / `""`). On legacy Windows NT/2000 or misconfigured modern servers, it grants anonymous access to RPC Named Pipes (like `\PIPE\samr` and `\PIPE\lsarpc`) to query users, groups, shares, and password policies.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant A as Analyst / Auditor
-    participant W as Misconfigured Windows Host
-
-    A->>W: 1. SMB Negotiate Protocol (TCP 445)
-    W-->>A: 2. Negotiate Response (SMB2/3 Dialects)
-    A->>W: 3. Session Setup (User="", Pass="")
-    W-->>A: 4. Anonymous / Null Session Accepted
-    A->>W: 5. Tree Connect \\TARGET\IPC$
-    W-->>A: 6. IPC$ Share Access Granted
-    A->>W: 7. Open \PIPE\samr (Enum Users / RID Lookup)
-    W-->>A: 8. Returns SIDs, Usernames, Groups, Lockout Policy
-```
+![Null Session (`IPC$`) Mechanics & RID Cycling](../images/concepts/m04_d02_null_session_ipc_mechanics_rid_c.png)
 
 Every Windows principal has a **Security Identifier (SID)** shaped like `S-1-5-21-<domain-subauthorities>-<RID>`. The trailing integer is the **Relative Identifier (RID)**:
 
@@ -266,26 +238,7 @@ In **SNMPv1 and SNMPv2c**, access relies solely on plaintext **Community Strings
 
 Every managed parameter lives inside a hierarchical **Management Information Base (MIB)** tree addressed by a dotted numeric **Object Identifier (OID)**:
 
-```mermaid
-flowchart TD
-    ISO["iso (1)"] --> ORG["org (3)"] --> DOD["dod (6)"] --> INT["internet (1)"]
-    INT --> MGMT["mgmt (2)"] --> MIB2["mib-2 (1)"]
-    INT --> PRIV["private (4)"] --> ENT["enterprises (1) - Vendor OIDs"]
-    MIB2 --> SYS["system (1) - OS, Uptime, Contact"]
-    MIB2 --> IF["interfaces (2) - NICs, MACs, Speed"]
-    MIB2 --> IP["ip (4) - Routes, ARP, Local IPs"]
-    MIB2 --> TCP["tcp (6) - Open TCP Connections"]
-    MIB2 --> HOST["host (25) - Processes, Software, Disks"]
-
-    style ISO fill:#0f172a,stroke:#3b82f6,color:#fff
-    style MIB2 fill:#1e293b,stroke:#06b6d4,color:#fff
-    style SYS fill:#1e293b,stroke:#10b981,color:#fff
-    style IF fill:#1e293b,stroke:#10b981,color:#fff
-    style IP fill:#1e293b,stroke:#f59e0b,color:#fff
-    style TCP fill:#1e293b,stroke:#a855f7,color:#fff
-    style HOST fill:#064e3b,stroke:#22c55e,stroke-width:2px,color:#fff
-    style ENT fill:#78350f,stroke:#f59e0b,color:#fff
-```
+![MIB Hierarchy & High-Yield OIDs](../images/concepts/m04_d03_mib_hierarchy_high_yield_oids.png)
 
 | OID Prefix | MIB Branch | Extracted Data |
 | :--- | :--- | :--- |
@@ -335,16 +288,7 @@ snmp-check 192.0.2.50 -c public
 
 ### Directory Naming Hierarchy & Filters
 
-```mermaid
-flowchart LR
-    DC1["DC=corp"] --> DC2["DC=example"] --> OU1["OU=IT"] --> OU2["OU=Security"] --> CN["CN=Alice Smith"]
-
-    style DC1 fill:#0f172a,stroke:#3b82f6,color:#fff
-    style DC2 fill:#1e293b,stroke:#06b6d4,color:#fff
-    style OU1 fill:#1e293b,stroke:#a855f7,color:#fff
-    style OU2 fill:#1e293b,stroke:#f59e0b,color:#fff
-    style CN fill:#064e3b,stroke:#10b981,color:#fff
-```
+![Directory Naming Hierarchy & Filters](../images/concepts/m04_d04_directory_naming_hierarchy_filte.png)
 
 Full **Distinguished Name (DN):** `CN=Alice Smith,OU=Security,OU=IT,DC=example,DC=corp` (`CN` = Common Name, `OU` = Organizational Unit, `DC` = Domain Component).
 
@@ -422,21 +366,7 @@ nmap -p 111,2049 --script nfs-showmount,nfs-ls 192.0.2.50
 - **`EXPN <list>`:** Expands a distribution/mailing list to reveal member addresses.
 - **`RCPT TO:<email>`:** Tests whether the server accepts delivery for a recipient during a mail transaction (even when `VRFY` and `EXPN` are disabled!).
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant A as Auditor (TCP 25)
-    participant M as Misconfigured SMTP Server
-
-    A->>M: VRFY alice
-    M-->>A: 250 2.1.5 alice@example.corp (Exists)
-    A->>M: VRFY fakeuser99
-    M-->>A: 550 5.1.1 User unknown (Does Not Exist)
-    A->>M: EXPN admins
-    M-->>A: 250-alice@example.corp / 250-bob@example.corp (List Exposed)
-    A->>M: MAIL FROM:<test@example.org> then RCPT TO:<finance@example.corp>
-    M-->>A: 250 Recipient OK (Mailbox Confirmed)
-```
+![8. SMTP Enumeration (TCP 25, 465, 587)](../images/concepts/m04_d05_8_smtp_enumeration_tcp_25_465_58.png)
 
 | SMTP Status Code | Meaning | Enumeration Value |
 | :---: | :--- | :--- |
@@ -517,33 +447,7 @@ Once inside an authorized shell (bridging into Module 06 post-exploitation), loc
 
 ## 11. Master CEH Enumeration Decision Flowchart
 
-```mermaid
-flowchart TD
-    Open["Open Service Found (Module 03)"] --> Port{"Which Port?"}
-    Port -- "137-139 / 445 / 135" --> SMB["NetBIOS & SMB (nbtstat, enum4linux-ng, rpcclient, IPC$ / RID)"]
-    Port -- "161 / 162" --> SNMP["SNMP (onesixtyone, snmpwalk OID 1.3.6.1.2.1.25)"]
-    Port -- "389 / 636 / 3268" --> LDAP["LDAP / AD (ldapsearch, AD Explorer, SPNs)"]
-    Port -- "123" --> NTP["NTP (ntpq, monlist check)"]
-    Port -- "111 / 2049" --> NFS["NFS / RPC (rpcinfo -p, showmount -e)"]
-    Port -- "25 / 465 / 587" --> SMTP["SMTP (VRFY / EXPN / RCPT TO)"]
-    Port -- "53 (TCP)" --> DNS["DNS (AXFR, SRV, Cache Snoop RD=0)"]
-    Port -- "500 / 5060 / 179" --> Spec["IPsec ike-scan | SIP svmap | BGP Looking Glass"]
-
-    SMB --> Gold["Blueprint: Users, Groups, Shares, Routes, Policies"]
-    SNMP --> Gold
-    LDAP --> Gold
-    NTP --> Gold
-    NFS --> Gold
-    SMTP --> Gold
-    DNS --> Gold
-    Spec --> Gold
-    Gold --> Next["Pivot to Module 05 (Vuln Analysis) & Module 06 (System Hacking)"]
-
-    style Open fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style Port fill:#1e293b,stroke:#06b6d4,color:#fff
-    style Gold fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
-    style Next fill:#450a0a,stroke:#ef4444,color:#fff
-```
+![11. Master CEH Enumeration Decision Flowchart](../images/concepts/m04_d06_11_master_ceh_enumeration_decisi.png)
 
 ---
 
@@ -557,21 +461,7 @@ flowchart TD
 
 ## Defense, Hardening & Detection Engineering
 
-```mermaid
-flowchart TD
-    D["Per-Protocol Enumeration Hardening"] --> W["Windows / SMB / LDAP (RestrictAnonymous=2, SMB Signing, LDAP Signing)"]
-    D --> N["Network Mgmt (SNMPv3 authPriv, Block 161/162 at Edge)"]
-    D --> U["Unix & Time (NFS root_squash, NTP disable monitor)"]
-    D --> M["Mail & DNS (Disable VRFY/EXPN, Restrict AXFR + TSIG)"]
-    D --> S["Edge (IKEv2 Certs, SIP TLS 5061, BGP RPKI)"]
-
-    style D fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style W fill:#1e293b,stroke:#a855f7,color:#fff
-    style N fill:#1e293b,stroke:#06b6d4,color:#fff
-    style U fill:#1e293b,stroke:#10b981,color:#fff
-    style M fill:#1e293b,stroke:#f59e0b,color:#fff
-    style S fill:#1e293b,stroke:#ef4444,color:#fff
-```
+![Defense, Hardening & Detection Engineering](../images/concepts/m04_d07_defense_hardening_detection_engi.png)
 
 | Protocol | Mandatory Hardening Controls |
 | :--- | :--- |

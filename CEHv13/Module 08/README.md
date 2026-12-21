@@ -91,20 +91,7 @@ A **packet sniffer** (network protocol analyzer) captures and decodes frames tra
 
 ### Hub vs. Switch Forwarding Behavior
 
-```mermaid
-flowchart LR
-    subgraph HubLAN["Legacy Hub (Layer 1 - Passive Sniffing)"]
-        HA["Host A"] --> HUB["Hub (repeats to all ports)"]
-        HUB --> HB["Host B"]
-        HUB --> HS["Observer (hears everything passively)"]
-    end
-
-    subgraph SwitchLAN["Modern Switch (Layer 2 - Active Needed)"]
-        SA["Host A"] --> SW["Switch (CAM table unicast)"]
-        SW --> SB["Host B (intended target)"]
-        SW -. "Isolated" .-> SS["Other Port (sees unicast? No)"]
-    end
-```
+![Hub vs. Switch Forwarding Behavior](../images/concepts/m08_d01_hub_vs_switch_forwarding_behavio.png)
 
 ### Collision Domains vs. Broadcast Domains
 
@@ -118,12 +105,7 @@ flowchart LR
 
 ## 2. Sniffing Types: Hardware vs. Software & Passive vs. Active
 
-```mermaid
-flowchart TD
-    Q{"Connected to a Hub, SPAN port, or TAP?"}
-    Q -- "Yes" --> Passive["Passive Sniffing (listen only, zero injected frames)"]
-    Q -- "No (ordinary switch port)" --> Active["Active Sniffing (must manipulate L2 traffic flow)"]
-```
+![2. Sniffing Types: Hardware vs. Software & Passive vs. Active](../images/concepts/m08_d02_2_sniffing_types_hardware_vs_sof.png)
 
 | Comparison | Option A | Option B |
 | :--- | :--- | :--- |
@@ -162,13 +144,7 @@ Because Layer-2 protocols were designed decades ago for speed and trust rather t
 
 Switches map learned source MAC addresses to physical ports inside a finite hardware memory bank called the **CAM (Content Addressable Memory) table**.
 
-```mermaid
-flowchart TD
-    M1["Flood of forged source MACs sent to switch port"] --> M2["CAM table reaches hardware capacity"]
-    M2 --> M3["Switch enters fail-open behavior"]
-    M3 --> M4["Unknown unicast frames are flooded out all VLAN ports"]
-    M4 --> M5["Observer port captures traffic like a legacy hub"]
-```
+![MAC Attacks: MAC Flooding (CAM Overflow) & MAC Spoofing](../images/concepts/m08_d03_mac_attacks_mac_flooding_cam_ove.png)
 
 | Attack Variant | Mechanism | Goal | Classic Concept Tooling |
 | :--- | :--- | :--- | :--- |
@@ -191,18 +167,7 @@ Normal IP assignment uses the 4-step **DORA** handshake: **`D`iscover → `O`ffe
 
 **ARP (Address Resolution Protocol)** resolves an IPv4 address to a Layer-2 MAC address. Because ARP is **stateless and unauthenticated**, many endpoints accept unsolicited **Gratuitous ARP** updates and overwrite their cache silently.
 
-```mermaid
-sequenceDiagram
-    participant Victim as "Victim Host"
-    participant Interceptor as "Interceptor (IP Forwarding On)"
-    participant Gateway as "Default Gateway"
-    Interceptor-->>Victim: "Forged ARP: Gateway IP maps to Interceptor MAC"
-    Interceptor-->>Gateway: "Forged ARP: Victim IP maps to Interceptor MAC"
-    Victim->>Interceptor: "Outbound traffic meant for Gateway"
-    Interceptor->>Gateway: "Forwards packet so connection stays alive"
-    Gateway->>Interceptor: "Return traffic meant for Victim"
-    Interceptor->>Victim: "Forwards reply (stealth MitM path)"
-```
+![ARP Poisoning (Spoofing) & Man-in-the-Middle Mechanics](../images/concepts/m08_d04_arp_poisoning_spoofing_man_in_th.png)
 
 - **Why forwarding matters:** Without IP forwarding enabled on the intercepting host, packets arrive and drop — causing an obvious outage (DoS) instead of silent interception.
 - **Conceptual tool families tested on CEH:** `arpspoof` (`dsniff`), **Ettercap**, and **Bettercap** automate ARP poisoning and protocol inspection. (On IPv6 LANs, **NDP Spoofing** plays the analogous role.)
@@ -224,19 +189,7 @@ Once a name lookup is tampered with, victims silently navigate to spoofed server
 
 Security teams and network engineers legally mirror traffic to feed IDS/NDR sensors, Zeek monitors, and troubleshooting tools.
 
-```mermaid
-flowchart LR
-    subgraph SPAN["SPAN / Port Mirroring"]
-        S1["Active Switch Ports"] --> SWM["Switch ASIC (copies frames)"]
-        SWM --> MON1["Monitoring Port (IDS / Zeek)"]
-    end
-
-    subgraph TAP["Inline Network TAP"]
-        T1["Router / Core Link"] --> SPL["Passive Optical or Copper TAP"]
-        SPL --> T2["Core Switch"]
-        SPL --> MON2["Rx and Tx Split (Zero Switch Load)"]
-    end
-```
+![5. Legitimate Traffic Capture: SPAN / Port Mirroring vs. Network TAPs](../images/concepts/m08_d05_5_legitimate_traffic_capture_spa.png)
 
 | Criterion | SPAN / Port Mirroring (incl. RSPAN/ERSPAN) | Hardware Network TAP |
 | :--- | :--- | :--- |
@@ -325,13 +278,7 @@ Modern enterprise networks encrypt **85%+ of traffic with TLS 1.3**, which means
 
 Notice the **dependency chain**: **DHCP Snooping** builds the binding table of legal `(MAC, IP, VLAN, Port)` leases that **Dynamic ARP Inspection (DAI)** and **IP Source Guard (IPSG)** depend on!
 
-```mermaid
-flowchart LR
-    PS["1. Port Security (blocks MAC flooding)"] --> DS["2. DHCP Snooping (blocks rogue DHCP + builds binding DB)"]
-    DS --> DAI["3. Dynamic ARP Inspection (blocks ARP poisoning)"]
-    DS --> IPSG["4. IP Source Guard (blocks IP spoofing)"]
-    IPSG --> NAC["5. 802.1X + TLS 1.3 / SSH / DNSSEC"]
-```
+![Switch Hardening Suite Architecture](../images/concepts/m08_d06_switch_hardening_suite_architect.png)
 
 | Layer-2 / Protocol Control | Attack Mitigated | How It Works |
 | :--- | :--- | :--- |

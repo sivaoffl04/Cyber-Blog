@@ -80,30 +80,7 @@ A **Denial-of-Service (DoS)** attack prevents legitimate users from accessing a 
 
 ### Comparing DoS, DDoS, and DRDoS
 
-```mermaid
-flowchart TD
-    subgraph DOS["DoS (One-to-One)"]
-        A1["Single Attacker"] --> V1["Victim Server"]
-    end
-
-    subgraph DDOS["DDoS (Many-to-One)"]
-        BM["Botmaster / C2"] --> Z1["Zombie 1"]
-        BM --> Z2["Zombie 2"]
-        BM --> Z3["Zombie 3"]
-        Z1 --> V2["Victim Server"]
-        Z2 --> V2
-        Z3 --> V2
-    end
-
-    subgraph DRDOS["DRDoS (Reflected + Amplified)"]
-        A3["Attacker (Spoofs Victim IP)"] --> R1["Open DNS / NTP / Memcached"]
-        R1 -->|"Large Reflected Reply"| V3["Victim Server"]
-    end
-
-    style DOS fill:#0f172a,stroke:#3b82f6,color:#ffffff
-    style DDOS fill:#1e1b4b,stroke:#a855f7,color:#ffffff
-    style DRDOS fill:#450a0a,stroke:#ef4444,color:#ffffff
-```
+![Comparing DoS, DDoS, and DRDoS](../images/concepts/m10_d01_comparing_dos_ddos_and_drdos.png)
 
 | Model | Traffic Path | Source IP Spoofing Required? | Ease of Blocking |
 | :--- | :--- | :--- | :--- |
@@ -119,20 +96,7 @@ A **botnet** is a network of compromised hosts (PCs, servers, routers, IoT devic
 - **Command & Control (C2) Server / Handlers:** Intermediary coordination servers (*handlers* or *clients* in classic CEH multi-tier diagrams) that relay commands to hide the botmaster's real IP.
 - **Zombies / Bots (Agents):** Infected devices executing the actual traffic flood — often unnoticed by their owners.
 
-```mermaid
-flowchart LR
-    BM["Botmaster"] --> C2["Handlers / C2 Infrastructure"]
-    C2 --> B1["Zombie / Agent 1 (IoT)"]
-    C2 --> B2["Zombie / Agent 2 (PC)"]
-    C2 --> B3["Zombie / Agent 3 (Server)"]
-    B1 --> T["Target Victim"]
-    B2 --> T
-    B3 --> T
-
-    style BM fill:#7f1d1d,stroke:#ef4444,color:#ffffff
-    style C2 fill:#1e1b4b,stroke:#a855f7,color:#ffffff
-    style T fill:#082f49,stroke:#06b6d4,color:#ffffff
-```
+![Botnet Architecture & C2 Models: IRC, HTTP & P2P](../images/concepts/m10_d02_botnet_architecture_c2_models_ir.png)
 
 | C2 Model | Protocol / Structure | Strengths for Attacker | Weakness / Takedown Point |
 | :--- | :--- | :--- | :--- |
@@ -179,21 +143,7 @@ CEH organizes every DoS/DDoS vector into **three layers** based on *what resourc
 
 During a normal TCP 3-way handshake, receiving a `SYN` causes the server to reserve a **Transmission Control Block (TCB)** in memory, reply with `SYN-ACK`, and wait in the **`SYN-RECEIVED`** state. In a SYN flood, spoofed `SYN` packets arrive continuously without ever completing the final `ACK`, saturating the backlog queue so real users are dropped:
 
-```mermaid
-sequenceDiagram
-    participant Att as "Attacker (Spoofed IPs)"
-    participant Srv as "Victim Server (TCB Queue)"
-    participant Leg as "Legitimate Client"
-
-    Att->>Srv: "SYN (Spoofed Source IP #1)"
-    Srv->>Srv: "Allocates TCB #1 (SYN-RECEIVED)"
-    Att->>Srv: "SYN (Spoofed Source IP #2)"
-    Srv->>Srv: "Allocates TCB #2 (SYN-RECEIVED)"
-    Att->>Srv: "Thousands more spoofed SYNs..."
-    Srv->>Srv: "SYN Backlog Full (100% Capacity)"
-    Leg->>Srv: "Valid SYN Request"
-    Srv--xLeg: "DROPPED (Service Unavailable)"
-```
+![TCP SYN Flood & TCB Starvation](../images/concepts/m10_d03_tcp_syn_flood_tcb_starvation.png)
 
 ### Smurf, Fraggle, Land, Ping of Death & Teardrop
 
@@ -229,18 +179,7 @@ Unlike giant volumetric blasts, **low-and-slow** attacks quietly starve web serv
 - **Slow HTTP POST (RUDY — "R-U-Dead-Yet"):** Targets form/POST endpoints by declaring a huge `Content-Length` header and then transmitting the request body **one byte at a time** at slow intervals, holding server threads open indefinitely.
 - **HTTP Flood (GET/POST):** Triggers thousands of legitimate-looking requests per second against expensive, uncached pages (search queries, login endpoints, report exports) to exhaust backend application workers and database pools.
 
-```mermaid
-flowchart LR
-    C["Slowloris Client"] --> H1["Opens Valid TCP Port 80/443"]
-    H1 --> H2["Sends Partial Headers Only (No Blank Line End)"]
-    H2 --> H3["Sends Keep-Alive Dummy Header Periodically"]
-    H3 --> H4["Server Worker Pool Hits Max Capacity"]
-    H4 --> U["Legitimate Users Wait or Time Out"]
-
-    style C fill:#7f1d1d,stroke:#ef4444,color:#ffffff
-    style H4 fill:#1e1b4b,stroke:#f59e0b,color:#ffffff
-    style U fill:#0f172a,stroke:#64748b,color:#ffffff
-```
+![Application-Layer (L7) & Low-and-Slow Attacks](../images/concepts/m10_d04_application_layer_l7_low_and_slo.png)
 
 ---
 
@@ -285,20 +224,7 @@ No single firewall blocks a terabit DDoS. Production availability relies on **pu
 
 ### Layered DDoS Mitigation Architecture
 
-```mermaid
-flowchart LR
-    T["Mixed Traffic (Clean + DDoS)"] --> A["Anycast CDN / Scrubbing Center"]
-    A -->|"Drop Volumetric & Bad L3/L4"| B["ISP Edge (BCP 38 / RTBH / Flowspec)"]
-    B --> C["WAF & Rate Limiter (L7 Bot Challenges)"]
-    C --> D["Reverse Proxy & Load Balancer (Short Timeouts)"]
-    D --> E["Origin Servers (SYN Cookies + Autoscaling)"]
-
-    style T fill:#7f1d1d,stroke:#ef4444,color:#ffffff
-    style A fill:#1e1b4b,stroke:#a855f7,color:#ffffff
-    style B fill:#082f49,stroke:#06b6d4,color:#ffffff
-    style C fill:#0f172a,stroke:#3b82f6,color:#ffffff
-    style E fill:#064e3b,stroke:#22c55e,color:#ffffff
-```
+![Layered DDoS Mitigation Architecture](../images/concepts/m10_d05_layered_ddos_mitigation_architec.png)
 
 ### SYN Cookies, BCP 38 / uRPF & BGP Controls
 

@@ -81,21 +81,7 @@ SQL Injection occurs when an application violates the **code-data separation bou
 1. **Vulnerable pattern (Dynamic String Assembly):** The app concatenates raw text from HTTP forms, URL parameters, headers, cookies, or API fields directly into the command string *before* sending it to the database parser. Special syntax characters inside the input can **rewrite the AST** — changing the meaning of the query from a simple lookup into an altered filter, combined result set, or unauthorized operation.
 2. **Safe pattern (Compiled Plan + Bound Values):** The app sends a **static SQL template** with typed placeholders first. The database compiles the AST *once*, locks its structure, and binds user input strictly as **literal scalar values** afterwards. Even if input contains quotes, operators, or keywords, it can never create new SQL clauses.
 
-```mermaid
-flowchart LR
-    subgraph Unsafe["Unsafe Flow: String Concatenation"]
-        U1["Untrusted Input"] --> U2["Merged Into Raw Command Text"]
-        U2 --> U3["SQL Parser Rebuilds AST"]
-        U3 --> U4["Data Interpreted as Query Logic"]
-    end
-
-    subgraph Safe["Safe Flow: Parameterized Query"]
-        S1["Static SQL Template"] --> S2["Parser Locks Execution Plan"]
-        S3["Untrusted Input"] --> S4["Bound as Typed Literal Value"]
-        S2 --> S5["Safe Query Execution"]
-        S4 --> S5
-    end
-```
+![1. Why SQL Injection Happens](../images/concepts/m15_d01_1_why_sql_injection_happens.png)
 
 ### Common Untrusted Entry Points
 
@@ -132,24 +118,7 @@ CEH v13 tests your ability to recognize architectural traits and risk profiles a
 
 EC-Council classifies SQL Injection primarily by **how data or behavior flows back to the tester**, plus **when** the injected input is parsed.
 
-```mermaid
-flowchart TD
-    Root["SQL Injection Taxonomy"] --> IB["In-Band (Classic): Same Channel"]
-    Root --> INF["Inferential (Blind): No Direct Data"]
-    Root --> OOB["Out-of-Band (OOB): Alternate Channel"]
-    Root --> SO["Second-Order (Stored): Delayed Trigger"]
-
-    IB --> EB["Error-Based: Parser Leaks Hints"]
-    IB --> UB["UNION-Based: Merged Result Set"]
-
-    INF --> BB["Boolean-Based: True vs False Diff"]
-    INF --> TB["Time-Based: Measurable Latency Diff"]
-
-    OOB --> DNS["DNS Lookup Callback"]
-    OOB --> HTTP["HTTP Callback Request"]
-
-    SO --> STOR["Saved Safely, Concatenated Later"]
-```
+![3. Complete SQL Injection Taxonomy](../images/concepts/m15_d02_3_complete_sql_injection_taxonom.png)
 
 ### In-Band (Classic) SQL Injection
 
@@ -184,20 +153,7 @@ Used when the application responds asynchronously (for example, background job q
 
 One of the hardest flaws for simple automated scanners to catch because **the first request looks completely harmless**.
 
-```mermaid
-sequenceDiagram
-    participant User as Client Request
-    participant App1 as Stage 1: Profile Update (Safe)
-    participant DB as Database Storage
-    participant App2 as Stage 2: Admin Report (Unsafe)
-
-    User->>App1: Submits <second-order stored input>
-    App1->>DB: Parameterized INSERT stores text safely
-    Note over DB: Input sits dormant as ordinary text
-    App2->>DB: Reads stored value for batch report
-    App2->>DB: Re-concatenates value into raw SQL string
-    Note over DB: Parser now treats stored text as query logic
-```
+![Second-Order (Stored) SQL Injection](../images/concepts/m15_d03_second_order_stored_sql_injectio.png)
 
 - **Key CEH Lesson:** Escaping or parameterizing data *at intake* does **not** protect a later workflow that trusts data "because it came from our own database." Every single query must be parameterized independently — treat stored database values as **untrusted** during dynamic query construction.
 
@@ -218,13 +174,7 @@ sequenceDiagram
 
 During an **authorized penetration test**, SQL Injection evaluation follows a disciplined, low-impact workflow designed to **prove risk without modifying, deleting, or exfiltrating production records**.
 
-```mermaid
-flowchart LR
-    A["1. Input Mapping"] --> B["2. Anomaly Detection"]
-    B --> C["3. DBMS Fingerprinting"]
-    C --> D["4. Impact Risk Scoping"]
-    D --> E["5. Remediation Verification"]
-```
+![4. High-Level Assessment Methodology](../images/concepts/m15_d04_4_high_level_assessment_methodol.png)
 
 | Stage | Objective | Safe, Non-Destructive Verification Approach |
 | :--- | :--- | :--- |

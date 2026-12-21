@@ -55,14 +55,7 @@
 
 Modern web delivery separates edge traffic handling, static/dynamic serving, application logic, and data storage so a compromise at one layer does not expose everything behind it.
 
-```mermaid
-flowchart LR
-    Client["Client Browser / API"] --> CDN["CDN & Edge Cache"]
-    CDN --> Proxy["Reverse Proxy / WAF / TLS Edge"]
-    Proxy --> Server["Web Server (Apache / Nginx / IIS)"]
-    Server --> App["App Runtime (PHP-FPM / Node / .NET / Tomcat)"]
-    App --> DB["Database Tier (Private Subnet)"]
-```
+![1. Web Server Architecture & Edge Components](../images/concepts/m13_d01_1_web_server_architecture_edge_c.png)
 
 ### Core Server & Edge Comparison
 
@@ -88,22 +81,7 @@ HTTP is a plain-text (or TLS-wrapped) request/response protocol. Web server asse
 
 ### Message Structure
 
-```mermaid
-flowchart TB
-    subgraph Req["HTTP Request"]
-        RL["Request Line: Method + Path + Version"]
-        RH["Headers: Host, Content-Length, Transfer-Encoding, Cookie"]
-        RB["Optional Body: Form / JSON Payload"]
-        RL --> RH --> RB
-    end
-    subgraph Resp["HTTP Response"]
-        SL["Status Line: Version + Status Code + Reason"]
-        SH["Headers: Server, Set-Cookie, Location, Cache-Control, CSP"]
-        SB["Body: HTML, JSON, Asset, or Error Page"]
-        SL --> SH --> SB
-    end
-    Req --> Resp
-```
+![Message Structure](../images/concepts/m13_d02_message_structure.png)
 
 ### Key HTTP Methods for Module 13
 
@@ -150,14 +128,7 @@ flowchart TB
 
 Request smuggling happens when a proxy and an origin server use **different rules** to measure the length of the same HTTP body over a reused connection.
 
-```mermaid
-flowchart LR
-    Msg["Ambiguous Request (Both CL & TE Present)"] --> FE["Front-End Proxy"]
-    FE -->|"CL.TE: Proxy uses Content-Length"| BE1["Back-End uses Transfer-Encoding"]
-    FE -->|"TE.CL: Proxy uses Transfer-Encoding"| BE2["Back-End uses Content-Length"]
-    BE1 --> Desync["Parser Desynchronization: Leftover bytes prefix the next user's request"]
-    BE2 --> Desync
-```
+![HTTP Request Smuggling: `CL.TE` vs `TE.CL`](../images/concepts/m13_d03_http_request_smuggling_cl_te_vs_.png)
 
 - **`CL.TE`:** The front-end reads `Content-Length`, while the back-end prioritizes `Transfer-Encoding: chunked`.
 - **`TE.CL`:** The front-end reads `Transfer-Encoding: chunked`, while the back-end prioritizes `Content-Length`.
@@ -169,13 +140,7 @@ flowchart LR
 
 Authorized server assessments follow a repeatable sequence from passive discovery through verification and remediation.
 
-```mermaid
-flowchart LR
-    P1["1. Info Gathering & Fingerprinting"] --> P2["2. Mirroring & Content Discovery"]
-    P2 --> P3["3. Banner & Method Grabbing"]
-    P3 --> P4["4. Vulnerability Scanning"]
-    P4 --> P5["5. Hardening Audit & Reporting"]
-```
+![4. Web Server Assessment Methodology](../images/concepts/m13_d04_4_web_server_assessment_methodol.png)
 
 1. **Information Gathering:** Map public hostnames, DNS records, CDN/proxy presence, TLS certificates, and exposed ports within scope.
 2. **Site Mirroring & Discovery:** Review reachable site structure, `robots.txt`, sitemaps, and accidentally exposed static assets or backup directories.
