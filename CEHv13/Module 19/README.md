@@ -13,7 +13,7 @@
 
 A clear, exam-focused guide to cloud architecture, the Shared Responsibility Model, high-impact cloud misconfigurations, container and Kubernetes security, serverless pipelines, and modern cloud defense stacks. Built for beginners and CEH v13 candidates who want practical conceptual mastery without unsafe attack scripts.
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2019%20-%20Cloud%20Computing%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2019%20-%20Cloud%20Computing%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2019%20-%20Cloud%20Computing%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2019%20-%20Cloud%20Computing%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2019%20-%20Cloud%20Computing%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2019%20-%20Cloud%20Computing%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

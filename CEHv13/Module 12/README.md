@@ -14,7 +14,7 @@
   <b>Perimeter security only works when defenders understand both how security controls inspect traffic and where blind spots appear. This guide breaks down IDS/IPS, firewalls, WAFs, honeypots, conceptual evasion categories, decoy detection signals, and modern blue-team normalization and NDR countermeasures.</b>
 </p>
 
-[CEH Hub](../README.md) • [Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [Official PDF](./CEHv13%20-%20Module%2012%20-%20Evading%20IDS,%20Firewalls,%20and%20Honeypots.pdf) • [Repo Root](../../README.md)
+[CEH Hub](../README.md) • [Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [30-Q Practice Exam](./PRACTICE_EXAM.md) • [Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [Official PDF](./CEHv13%20-%20Module%2012%20-%20Evading%20IDS,%20Firewalls,%20and%20Honeypots.pdf) • [Repo Root](../../README.md)
 
 </div>
 

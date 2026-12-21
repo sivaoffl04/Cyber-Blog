@@ -14,7 +14,7 @@
   <b>Beginner-friendly, exam-ready guide to modern multi-tier web application and API security. Covers the OWASP Top 10 (2021), OWASP API Security highlights, XSS, CSRF, SSRF, broken access control, file handling risks, Burp Suite Intruder attack modes, security headers, and SAST/DAST/IAST/RASP testing strategies.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2014%20-%20Hacking%20Web%20Applications%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2014%20-%20Hacking%20Web%20Applications%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2014%20-%20Hacking%20Web%20Applications%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2014%20-%20Hacking%20Web%20Applications%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2014%20-%20Hacking%20Web%20Applications%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2014%20-%20Hacking%20Web%20Applications%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

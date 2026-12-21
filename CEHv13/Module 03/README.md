@@ -15,7 +15,7 @@
   <b>Publication-grade, exam-oriented study guide for CEH v13 Module 03: Scanning Networks. Master host discovery, TCP header flags, all six Nmap port states, stealth and Idle (Zombie) scanning, timing templates, OS fingerprinting, banner grabbing, firewall evasion concepts, AI-enhanced discovery, and blue-team detection engineering.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2003%20-%20Scanning%20Networks.pdf) • [🗺️ Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2003%20-%20Scanning%20Networks.pdf) • [🗺️ Repo Root](../../README.md)
 
 </div>
 

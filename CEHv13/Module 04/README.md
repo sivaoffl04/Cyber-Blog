@@ -15,7 +15,7 @@
   <b>Publication-grade, exam-oriented study guide for CEH v13 Module 04: Enumeration. Master the pivot from port scanning to active Layer-7 interrogation across NetBIOS, SMB/MSRPC, SNMP, LDAP/AD, NTP, NFS, SMTP, DNS, IPsec, VoIP/SIP, BGP, Windows, and Linux — complete with AI-assisted workflows and strict per-protocol hardening.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2004%20-%20Enumeration.pdf) • [🗺️ Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2004%20-%20Enumeration.pdf) • [🗺️ Repo Root](../../README.md)
 
 </div>
 

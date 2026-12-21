@@ -14,7 +14,7 @@
   <b>A beginner-friendly, exam-ready guide to CEH v13 Module 07: Malware Threats — explaining how hostile software enters, hides, spreads, and operates across endpoints and networks. It pairs malware taxonomy and APT kill-chain concepts with safe static, dynamic, and hybrid analysis workflows, AI-era evasion trends, and layered ransomware defenses.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2007%20-%20Malware%20Threats%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2007%20-%20Malware%20Threats%20Part%202.pdf) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2007%20-%20Malware%20Threats%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2007%20-%20Malware%20Threats%20Part%202.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

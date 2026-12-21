@@ -14,7 +14,7 @@
   <b>A beginner-friendly, exam-ready guide to CEH v13 Module 08: Sniffing — explaining how network traffic is observed, why cleartext protocols expose secrets, and how Layer-2 attacks like MAC flooding, DHCP hijacking, ARP poisoning, and DNS spoofing work. It also covers legitimate traffic visibility with SPAN/TAPs, defensive packet analysis using Wireshark, tcpdump, tshark, and Zeek, AI-assisted NDR, and enterprise switch hardening.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2008%20-%20Sniffing.pdf) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2008%20-%20Sniffing.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

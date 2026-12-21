@@ -14,7 +14,7 @@
   <b>Plain-English, exam-focused guide to web server architecture, HTTP protocol mechanics, common server-layer weaknesses, and defense-in-depth hardening for Apache, Nginx, Microsoft IIS, reverse proxies, and CDNs. Learn how misconfigurations and parser mismatches create exposure—and how defenders close those gaps before deployment.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2013%20-%20Hacking%20Web%20Servers.pdf) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2013%20-%20Hacking%20Web%20Servers.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

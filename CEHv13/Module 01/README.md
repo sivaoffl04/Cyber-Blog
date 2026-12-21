@@ -13,7 +13,7 @@
 
 <p align="center"><b>Foundational exam guide for CEH v13 Module 01 covering ethical hacking governance, core InfoSec models, attack taxonomies, kill chains, quantitative risk management, and threat intelligence. Includes practical analogies, modern NIST CSF 2.0 and CVSS v4.0 concepts, and an AI-powered security workflow perspective.</b></p>
 
-[🏠 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2001%20-%20Introduction%20to%20Ethical%20Hacking.pdf) • [🗺️ Repo Root](../../README.md)
+[🏠 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2001%20-%20Introduction%20to%20Ethical%20Hacking.pdf) • [🗺️ Repo Root](../../README.md)
 
 </div>
 

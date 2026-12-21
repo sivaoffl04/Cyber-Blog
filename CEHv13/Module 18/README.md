@@ -14,7 +14,7 @@
   <b>A clear, beginner-friendly study guide for CEH v13 Module 18 covering IoT architectures, the OWASP IoT Top 10, telemetry protocols, hardware and firmware review concepts, Operational Technology (OT/ICS) fundamentals, and the Purdue Model. It also summarizes historic industrial case lessons and safety-first OT defenses including Level 3.5 IDMZ segmentation, unidirectional Data Diodes, and passive monitoring.</b>
 </p>
 
-[🏠 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2018%20-%20IoT%20and%20OT%20Hacking%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2018%20-%20IoT%20and%20OT%20Hacking%20Part%202.pdf) • [🗺️ Repo Root](../../README.md)
+[🏠 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2018%20-%20IoT%20and%20OT%20Hacking%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2018%20-%20IoT%20and%20OT%20Hacking%20Part%202.pdf) • [🗺️ Repo Root](../../README.md)
 
 </div>
 

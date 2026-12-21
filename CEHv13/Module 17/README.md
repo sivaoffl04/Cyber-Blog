@@ -14,7 +14,7 @@
   <b>A clear, beginner-friendly study guide for CEH v13 Module 17 covering Android and iOS security architectures, the OWASP Mobile Top 10 (2024), APK/IPA anatomy, common mobile risk patterns, and authorized static and dynamic assessment workflows. It also maps enterprise defenses including MDM/UEM/MAM, hardware-backed key storage, platform attestation, and containerization.</b>
 </p>
 
-[🏠 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2017%20-%20Hacking%20Mobile%20Platforms.pdf) • [🗺️ Repo Root](../../README.md)
+[🏠 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2017%20-%20Hacking%20Mobile%20Platforms.pdf) • [🗺️ Repo Root](../../README.md)
 
 </div>
 

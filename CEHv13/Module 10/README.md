@@ -13,7 +13,7 @@
 **A plain-English, exam-ready guide to how attackers knock services offline — covering DoS, DDoS, DRDoS, botnet C2 models, volumetric floods, state exhaustion, amplification factors, Layer-7 low-and-slow attacks, PDoS, and Ransom DoS.**
 **Learn how defenders protect availability using BGP Anycast scrubbing, SYN Cookies, BCP 38/uRPF anti-spoofing, rate limiting, RTBH, flow telemetry (sFlow/NetFlow), WAF challenges, and autoscaling playbooks.**
 
-[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📄 Module 10 PDF](./CEHv13%20-%20Module%2010%20-%20Denial-of-Service.pdf) • [🏠 Repo Root](../../README.md)
+[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📄 Module 10 PDF](./CEHv13%20-%20Module%2010%20-%20Denial-of-Service.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

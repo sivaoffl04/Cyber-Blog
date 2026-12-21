@@ -14,7 +14,7 @@
   <b>Session hijacking is about taking over an already authenticated conversation instead of cracking a password from scratch. This guide explains application-layer token theft, network-layer TCP/UDP hijacking, TLS downgrade concepts, cookie and JWT security, and the engineering controls that stop account takeover cold.</b>
 </p>
 
-[CEH Hub](../README.md) • [Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [Official PDF](./CEHv13%20-%20Module%2011%20-%20Session%20Hijacking.pdf) • [Repo Root](../../README.md)
+[CEH Hub](../README.md) • [Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [30-Q Practice Exam](./PRACTICE_EXAM.md) • [Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [Official PDF](./CEHv13%20-%20Module%2011%20-%20Session%20Hijacking.pdf) • [Repo Root](../../README.md)
 
 </div>
 

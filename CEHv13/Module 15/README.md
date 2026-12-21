@@ -14,7 +14,7 @@
   <b>Plain-English, exam-oriented study guide for CEH v13 Module 15: SQL Injection. Covers how mixing untrusted data and query logic breaks database interpreters, compares major RDBMS and NoSQL engines, maps the complete SQLi taxonomy, explains authorized assessment workflows and evasion theory conceptually, and focuses deeply on parameterized queries, secure coding, and detection engineering.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2015%20-%20SQL%20Injection.pdf) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2015%20-%20SQL%20Injection.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

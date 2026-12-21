@@ -13,7 +13,7 @@
 
 A beginner-friendly, exam-grade guide to modern cryptography, covering symmetric and asymmetric ciphers, block cipher modes, secure hashing and password KDFs, PKI and X.509 trust chains, TLS 1.3 and IPSec, cryptanalytic attacks, and post-quantum standards. Designed as the final foundational pillar for mastering CEH v13 312-50 theory and practical analysis.
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2020%20-%20Cryptography%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2020%20-%20Cryptography%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2020%20-%20Cryptography%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2020%20-%20Cryptography%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2020%20-%20Cryptography%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2020%20-%20Cryptography%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

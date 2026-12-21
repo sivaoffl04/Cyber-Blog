@@ -13,7 +13,7 @@
 **A plain-English, exam-ready guide to attacking and defending the human layer of security — from Cialdini's psychological triggers and classic physical tricks to phishing, BEC, quishing, and AI deepfakes.**
 **Learn how organizations pair email authentication (SPF, DKIM, DMARC, BIMI), phishing-resistant FIDO2/WebAuthn MFA, callback verification, and a zero-blame reporting culture to shut down human-targeted breaches.**
 
-[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📄 Module 09 PDF](./CEHv13%20-%20Module%2009%20-%20Social%20Engineering.pdf) • [🏠 Repo Root](../../README.md)
+[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📄 Module 09 PDF](./CEHv13%20-%20Module%2009%20-%20Social%20Engineering.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 

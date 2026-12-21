@@ -14,7 +14,7 @@
   <b>Beginner-clear, exam-ready guide to CEH v13 Module 05: Vulnerability Analysis — how organizations systematically discover, classify, score, validate, and fix security weaknesses before attackers exploit them. Covers the 4-phase assessment lifecycle, scan architectures, industry databases (CVE, CWE, CPE, NVD, Exploit-DB, CISA KEV, EPSS), CVSS v3.1 and v4.0 scoring, false positives vs. false negatives, leading scanners, risk-based patch SLAs, and AI-driven prioritization.</b>
 </p>
 
-[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2005%20-%20Vulnerability%20Analysis.pdf) • [🧰 Nmap Masterclass](../../tools/Nmap/README.md) • [🏠 Repo Root](../../README.md)
+[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2005%20-%20Vulnerability%20Analysis.pdf) • [🧰 Nmap Masterclass](../../tools/Nmap/README.md) • [🏠 Repo Root](../../README.md)
 
 </div>
 

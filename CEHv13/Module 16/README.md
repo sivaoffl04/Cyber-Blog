@@ -14,7 +14,7 @@
   <b>Plain-English, exam-oriented study guide for CEH v13 Module 16: Hacking Wireless Networks. Covers IEEE 802.11 standards (a/b/g/n/ac/ax/be), frame types and adapter modes, the complete security evolution from broken WEP to WPA3-SAE and 802.11w PMF, wireless and Bluetooth threat vectors, authorized auditing toolsets, and enterprise wireless hardening.</b>
 </p>
 
-[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2016%20-%20Hacking%20Wireless%20Networks.pdf) • [📡 Aircrack-ng Masterclass](../../tools/Aircrack-ng/README.md) • [🏠 Repo Root](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2016%20-%20Hacking%20Wireless%20Networks.pdf) • [📡 Aircrack-ng Masterclass](../../tools/Aircrack-ng/README.md) • [🏠 Repo Root](../../README.md)
 
 </div>
 

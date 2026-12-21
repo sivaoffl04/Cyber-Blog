@@ -14,7 +14,7 @@
   <b>Beginner-clear, purely conceptual, exam-ready guide to CEH v13 Module 06: System Hacking — understanding how host compromises progress across Gaining Access, Escalating Privileges, Maintaining Access, and Clearing Tracks so defenders can break the chain at every step. Covers password attack taxonomies, LM/NTLM/Kerberos authentication, Kerberoasting and ticket concepts, memory-safety flaws and modern mitigations (ASLR, DEP/NX, Canaries), Windows/Linux privilege escalation concepts, persistence and stealth techniques, lateral movement, immutable SIEM logging, and AI-era defense.</b>
 </p>
 
-[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2006%20-%20System%20Hacking%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2006%20-%20System%20Hacking%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2006%20-%20System%20Hacking%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
+[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📝 30-Q Practice Exam](./PRACTICE_EXAM.md) • [⭐ Important Qs](./IMPORTANT_AND_COMMON_QUESTIONS.md) • [📋 PDF Part 1](./CEHv13%20-%20Module%2006%20-%20System%20Hacking%20Part%201.pdf) • [Part 2](./CEHv13%20-%20Module%2006%20-%20System%20Hacking%20Part%202.pdf) • [Part 3](./CEHv13%20-%20Module%2006%20-%20System%20Hacking%20Part%203.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 
