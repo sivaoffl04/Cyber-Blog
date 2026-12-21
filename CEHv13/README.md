@@ -14,7 +14,7 @@
   <b>A cleanly organized, beginner-friendly yet exam-ready CEH v13 knowledge hub. Every module starts with plain-English intuition, follows one uniform study layout, pairs offenses with engineering defenses, maps directly to Exam Blueprint v5.0, and ends with realistic practice questions.</b>
 </p>
 
-[🏠 Cyber-Blog Root](../README.md) • [📘 Complete Master Lesson](./CEHv13_COMPLETE_MASTER_LESSON.md) • [🧪 Full 125-Q Mock Exam](./CEHv13_FULL_125Q_MOCK_EXAM.md) • [🎯 Exam Pattern & 50 Practice Qs](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🚀 Start: Module 01](./Module%2001/README.md) • [📚 All 20 Modules](#4-all-20-modules-index-notes-cards--pdfs) • [🤖 AI in CEH v13](#5-ai-powered-ethical-hacking-in-ceh-v13)
+[🏠 Cyber-Blog Root](../README.md) • [📘 Complete Master Lesson](./CEHv13_COMPLETE_MASTER_LESSON.md) • [🧪 Mock Set 1 (125 Qs)](./CEHv13_FULL_125Q_MOCK_EXAM.md) • [🧪 Mock Set 2 (125 Qs)](./CEHv13_MOCK_SET_2_125Q.md) • [🎯 Exam Pattern & 50 Practice Qs](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🚀 Start: Module 01](./Module%2001/README.md) • [📚 All 20 Modules](#4-all-20-modules-index-notes-cards--pdfs) • [🤖 AI in CEH v13](#5-ai-powered-ethical-hacking-in-ceh-v13)
 
 </div>
 
@@ -125,6 +125,8 @@ AI/ML in CEH v13 is integrated across the **entire attack-and-defense lifecycle*
 ```text
 CEHv13/
 ├── README.md                                  # Master blog hub & 20-module index
+├── CEHv13_FULL_125Q_MOCK_EXAM.md              # Full 125-Q weighted Mock Exam (Set 1, upgraded)
+├── CEHv13_MOCK_SET_2_125Q.md                  # Full 125-Q weighted Mock Exam (Set 2, fresh)
 ├── CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md # Blueprint v5.0 + 50 MCQs + Practical drills
 ├── scripts/
 │   └── generate_ceh_images.py                 # Reproducible visual suite generator (Pillow)

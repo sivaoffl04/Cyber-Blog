@@ -10,7 +10,7 @@
 [![Practical](https://img.shields.io/badge/CEH%20Practical-20%20Challenges%20%7C%206%20Hrs-10b981?style=for-the-badge)](https://www.eccouncil.org/)
 [![Questions](https://img.shields.io/badge/Original%20Practice-50%20MCQs%20%2B%205%20Labs-6366f1?style=for-the-badge)](#practice-questions-50-original-312-50-style-mcqs)
 
-[🏠 CEH v13 Hub](./README.md) • [🧪 Full 125-Q Weighted Mock Exam](./CEHv13_FULL_125Q_MOCK_EXAM.md) • [📊 Blueprint Breakdown](#2-official-exam-blueprint-v50-domain-weightage) • [🧪 CEH Practical Pattern](#3-ceh-v13-practical-exam-pattern) • [📝 50 Practice Questions](#5-practice-questions-50-original-312-50-style-mcqs) • [🗺️ Cyber-Blog Root](../README.md)
+[🏠 CEH v13 Hub](./README.md) • [🧪 Mock Set 1 (125 Qs)](./CEHv13_FULL_125Q_MOCK_EXAM.md) • [🧪 Mock Set 2 (125 Qs)](./CEHv13_MOCK_SET_2_125Q.md) • [📊 Blueprint Breakdown](#2-official-exam-blueprint-v50-domain-weightage) • [🧪 CEH Practical Pattern](#3-ceh-v13-practical-exam-pattern) • [📝 50 Practice Questions](#5-practice-questions-50-original-312-50-style-mcqs) • [🗺️ Cyber-Blog Root](../README.md)
 
 </div>
 

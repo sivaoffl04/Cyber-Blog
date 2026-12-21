@@ -2,22 +2,22 @@
 
 ![CEH v13 Official Exam Blueprint v5.0 & Pattern](./images/diagrams/cehv13_exam_blueprint.png)
 
-# 🧪 CEH v13 — Full-Length 125-Question Weighted Mock Exam
-### Exact EC-Council Transcript Distribution • 4-Hour Simulation • Log, Nmap, Email Header, HTTP & Cloud IAM Artifacts
+# 🧪 CEH v13 — Full-Length 125-Question Weighted Mock Exam (Set 1)
+### Balanced Blueprint v5.0 Weights • AI/LLM/UEBA Integrated • Multi-Select & Artifact Scenarios • 4-Hour Simulation
 
 [![Questions](https://img.shields.io/badge/Total-125%20Questions-ef4444?style=for-the-badge&logo=target)](#exam-section-blueprint)
 [![Duration](https://img.shields.io/badge/Timer-4%20Hours%20(240%20Min)-6366f1?style=for-the-badge)](#pacing-guide)
-[![Artifacts](https://img.shields.io/badge/Focus-Logs%20%7C%20Nmap%20%7C%20Headers%20%7C%20IAM-06b6d4?style=for-the-badge)](#section-1--network-and-perimeter-hacking-q1q30--30-questions)
+[![CEH v13](https://img.shields.io/badge/Style-Scenario%20%7C%20AI%2FLLM%20%7C%20Multi--Select-06b6d4?style=for-the-badge)](#section-1--network-and-perimeter-hacking-q1q30--30-questions)
 [![Scope](https://img.shields.io/badge/Original-Educational%20%26%20RFC%205737-10b981?style=for-the-badge)](#exam-section-blueprint)
 
-[🏠 CEH Hub](./README.md) • [📘 Master Lesson](./CEHv13_COMPLETE_MASTER_LESSON.md) • [🎯 Exam Guide](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🗺️ Repo Root](../README.md)
+[🏠 CEH Hub](./README.md) • [📘 Master Lesson](./CEHv13_COMPLETE_MASTER_LESSON.md) • [🧪 Mock Exam Set 2 (125 Qs)](./CEHv13_MOCK_SET_2_125Q.md) • [🎯 Exam Guide](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🗺️ Repo Root](../README.md)
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Original Educational Simulation Notice:** All **125 questions** below are **100% original**, written for defensive and exam-preparation practice using reserved **RFC 5737** addresses (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`). No copyrighted/leaked EC-Council exam items or offensive payloads appear here.
+> **Original Educational Simulation Notice:** All **125 questions** below are **100% original**, written for defensive and exam-preparation practice using reserved **RFC 5737** addresses (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`). No copyrighted/leaked EC-Council exam items or offensive payloads appear here. Choice positions are evenly shuffled with zero bold formatting inside options.
 
 ## Exam Section Blueprint
 
@@ -35,8 +35,9 @@
 | **Total** | **9 Official Domains** | **`Q1`–`Q125`** | **125** | **`100.0%`** |
 
 ## Pacing Guide
-- **Target Pace:** ~`90–100` seconds per question (finish Pass 1 at `~190 min`, reserve `50 min` for flagged artifacts).
-- **End-of-Exam Section:** Review conceptual mechanisms at the very end **after** completing all 125 items.
+- **Target Pace:** ~`90–100` seconds per question (finish Pass 1 at `~190 min`, reserve `50 min` for flagged scenarios and artifacts).
+- **Question Mix:** Combines single-choice scenarios, log/command/config artifacts, multi-control pair prompts (`Which TWO`), and AI/LLM/deepfake/UEBA items integrated across existing domains.
+- **Inline Reviews:** Expand **`🔍 View Answer`** beneath each question to check the concise underlying security mechanism after attempting the item.
 
 ---
 
@@ -50,15 +51,15 @@
   src 192.0.2.1 -> aa:bb:cc:00:99:11
 ```
 What is occurring on port `Gi1/0/22`, and which prerequisite must already be active for Dynamic ARP Inspection (DAI) to validate these frames?
-- A) Normal Spanning Tree convergence — disable PortFast
-- B) Layer 2 Address Resolution Protocol (ARP) poisoning attempt — requires **DHCP Snooping** binding table
-- C) Wireless channel overlap — change to channel `6`
-- D) HTTP cookie expiration — enable `HttpOnly`
+- A) Spanning Tree topology change; requires BPDU Guard disabled on trunks
+- B) MAC table exhaustion event; requires disabling VLAN trunk tagging
+- C) Unicast flooding storm; requires replacing access ports with hubs
+- D) ARP spoofing attempt; requires an active DHCP Snooping binding table
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Dynamic ARP Inspection validates Layer 2 bindings against the trusted database built by DHCP Snooping.
+**Concept Review:** Dynamic ARP Inspection validates IP-to-MAC mappings against the trusted binding database populated by DHCP Snooping.
 
 </details>
 
@@ -72,15 +73,15 @@ Authentication-Results: mx.target.example;
 From: "CFO Office" <cfo@corp.example>
 ```
 Which interpretation is most accurate?
-- A) Originating relay `203.0.113.19` failed Sender Policy Framework (SPF) and Domain-based Message Authentication, Reporting & Conformance (DMARC), indicating likely sender spoofing
-- B) The email passed DomainKeys Identified Mail (DKIM) cleanly and should be trusted
-- C) Always ignore `Authentication-Results` and trust the `From:` display name
-- D) `203.0.113.19` must be ignored because headers are read top to bottom only
+- A) Relay 198.51.100.5 passed DKIM alignment, confirming authentic executive mail
+- B) Headers must be parsed top to bottom only, so 203.0.113.19 is ignored
+- C) The From display name overrides Authentication-Results during mail delivery
+- D) Relay 203.0.113.19 failed SPF and DMARC checks, indicating likely spoofing
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Failing SPF and DMARC alignment on an unauthorized relay signals probable sender spoofing.
+**Concept Review:** Reading Received headers bottom to top identifies the originating relay; failing SPF and DMARC indicates unauthorized spoofing.
 
 </details>
 
@@ -91,326 +92,324 @@ Which interpretation is most accurate?
 10:12:01.201 PASS Winter2026!
 ```
 Which protocol risk and primary remediation apply?
-- A) Plaintext File Transfer Protocol (FTP) credential exposure — migrate to SSH File Transfer Protocol (SFTP) or FTPS
-- B) DNS zone transfer failure — add a PTR record
-- C) MAC flooding — disable switch trunks
-- D) Session fixation — lengthen cookie lifetime
+- A) Unencrypted Telnet session hijack; enforce SSH key authentication only
+- B) Cleartext FTP credential exposure; migrate transfers to SFTP or FTPS
+- C) Weak LDAP simple bind traffic; migrate directory queries to port 389
+- D) Cleartext SNMP community leak; upgrade polling agents to SNMPv3 authPriv
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Cleartext FTP exposes credentials on the wire; replace it with encrypted SFTP or FTPS.
+**Concept Review:** TCP port 21 carries FTP credentials in plaintext; replacing legacy FTP with SFTP or FTPS protects transit confidentiality.
 
 </details>
 
 **Q4.** A switch port `Fa0/9` suddenly records `4,500` distinct source MAC addresses in `8` seconds and begins flooding unicast traffic to every port. Which feature stops this?
-- A) `switchport port-security` limiting allowed MACs per port
-- B) Disabling TLS 1.3
-- C) Increasing DHCP lease time
-- D) Enabling Telnet
+- A) Extending DHCP lease durations across all client access VLANs
+- B) Enabling Spanning Tree PortFast on every uplink trunk interface
+- C) Disabling IEEE 802.1X authentication on managed access switches
+- D) Configuring switchport port-security with a low maximum MAC limit
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Port Security caps learned MAC addresses per port to prevent CAM overflow and fail-open flooding.
+**Concept Review:** CAM table flooding overflows switch MAC memory and triggers fail-open flooding; port-security caps learned MAC addresses per port.
 
 </details>
 
-**Q5.** Users on VLAN `20` lose connectivity after thousands of randomized DHCP Discover messages deplete the address pool, followed by a workstation advertising itself as default gateway. Which control prevents the rogue server?
-- A) DHCP Snooping marking only real server uplinks as trusted
-- B) Changing HTTP ports to `8080`
-- C) Disabling DNSSEC
-- D) Enabling ICMP redirects
+**Q5.** Users on VLAN `20` lose connectivity after thousands of randomized DHCP Discover messages deplete the address pool. Which **TWO** switch protections work best together to stop this attack?
+- A) Static ARP entries paired with open SNMPv2c write communities
+- B) DHCP Snooping rate-limiting paired with port-security MAC caps
+- C) Spanning Tree root guard paired with disabled VLAN pruning
+- D) Telnet management access paired with doubled subnet lease times
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** DHCP Snooping trusts only real DHCP uplinks, blocking rogue server offers on user ports.
+**Concept Review:** Combining DHCP Snooping rate-limiting with port-security restricts both spoofed MAC churn and excessive Discover floods.
 
 </details>
 
 **Q6.** Which Wireshark display filter isolates suspected duplicate IP-to-MAC ARP conflicts cleanly?
-- A) `arp.duplicate-address-detected`
-- B) `http.request.method == "POST"`
-- C) `udp.port == 123`
-- D) `tcp.flags.fin == 1`
+- A) arp.duplicate-address-detected
+- B) bootp.option.dhcp == 5
+- C) tcp.analysis.duplicate_ack
+- D) icmp.type == 11 && icmp.code == 0
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Duplicate ARP display filters isolate conflicting IP-to-MAC claims on local segments quickly.
+**Concept Review:** Wireshark flags conflicting IP-to-MAC bindings directly with the arp.duplicate-address-detected display filter.
 
 </details>
 
-**Q7.** A network administrator needs **lossless passive capture** on a saturated `10 Gbps` core trunk link without adding switch CPU load. Which hardware option fits best?
-- A) Passive fiber Test Access Point (`TAP`)
-- B) Software sniffer on a shared hub
-- C) Oversubscribed SPAN mirror port
-- D) Enabling SNMPv1 polling
+**Q7.** A network administrator needs lossless passive capture on a saturated `10 Gbps` core trunk link without dropping frames or injecting latency. Which hardware option fits best?
+- A) Local endpoint packet capture over remote desktop
+- B) Shared multi-port Ethernet repeater hub in line
+- C) Oversubscribed switch SPAN mirror port on the trunk
+- D) Dedicated passive fiber Test Access Point (TAP)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Passive optical or copper TAPs copy full line-rate frames without taxing switch CPU resources.
+**Concept Review:** Passive optical TAPs split link light without switch CPU buffering limits, avoiding the drops common on oversubscribed SPAN ports.
 
 </details>
 
-**Q8.** A finance clerk receives a phone call with spoofed caller ID mimicking the CEO, demanding an immediate wire transfer using a voice that sounds authentic. What defense stops this Artificial Intelligence (AI)-enabled attack?
-- A) Checking the caller ID display name
-- B) Out-of-band callback to a pre-approved directory number plus dual-person finance approval
-- C) Changing corporate Wi-Fi channels
-- D) Reviewing email font styling
+**Q8.** A finance clerk receives a live phone call replicating the CEO's exact voice cadence and urging an immediate wire transfer using confidential deal terminology. What attack class and best verification step apply?
+- A) DNS cache poisoning; flush local workstation resolver records first
+- B) Email header spoofing; check SMTP banner timestamps in mail relays
+- C) Session sidejacking; clear cached browser cookies and restart TLS
+- D) AI deepfake vishing; verify via out-of-band callback to a directory number
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Out-of-band callbacks via trusted directories plus dual approval counter AI voice/video clones.
+**Concept Review:** Synthetic voice cloning defeats caller-ID trust and voice recognition; out-of-band verification plus dual approval blocks unauthorized transfers.
 
 </details>
 
-**Q9.** An authorized employee politely holds a restricted server-room door open for an unbadged courier carrying heavy boxes. How does CEH classify this?
-- A) Tailgating (without consent)
-- B) Piggybacking (unwitting employee consent)
-- C) Watering hole
-- D) Dumpster diving
+**Q9.** An authorized employee politely holds a restricted server-room door open for an unbadged courier carrying heavy boxes. How is this physical intrusion classified?
+- A) Tailgating (unauthorized entry slipped in without consent)
+- B) Piggybacking (entry facilitated by unwitting staff consent)
+- C) Dumpster diving (extraction of discarded physical records)
+- D) Pretexting (fabricated scenario delivered over live audio)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Unwitting employee assistance holding open restricted doors defines piggybacking.
+**Concept Review:** Piggybacking exploits employee courtesy to gain entry with unwitting permission, whereas tailgating bypasses access without consent.
 
 </details>
 
-**Q10.** An email embeds a QR code pointing to a credential-harvesting site so text-only URL scanners miss the link. What social engineering label fits?
-- A) Quishing (QR phishing)
-- B) Baiting
-- C) Pretexting
-- D) Diversion theft
+**Q10.** An email embeds a QR code pointing to a credential-harvesting site so text-only URL scanners miss the link. Which social engineering variant is used?
+- A) Quishing (QR-code phishing bypassing text scanners)
+- B) Watering hole (compromise of a trusted industry portal)
+- C) Baiting (malicious removable media left in common areas)
+- D) Shoulder surfing (direct visual observation of keystrokes)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** QR codes shift malicious URLs out of desktop email scanners onto mobile cameras (quishing).
+**Concept Review:** Quishing conceals malicious destinations inside images so legacy text-based email gateways miss the embedded URL.
 
 </details>
 
-**Q11.** Attackers clone a real past vendor email thread, swap the attachment, and resend it to the accounting team. Which technique is this?
-- A) Clone phishing
-- B) Honey trap
-- C) Vishing
-- D) Shoulder surfing
+**Q11.** Attackers compromise a finance vendor's mailbox, deploy an LLM to match the vendor's phrasing across archived threads, and send tailored invoice revisions. Which **TWO** controls best reduce this AI-driven BEC risk?
+- A) DMARC enforcement paired with out-of-band payment verification
+- B) Manual grammar checking paired with larger mailbox storage quotas
+- C) Hidden SSID broadcasting paired with renamed local accounts
+- D) Complex email footer disclaimers paired with longer subject lines
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Clone phishing duplicates legitimate past threads while replacing links or attachments.
+**Concept Review:** LLM-generated lures erase traditional spelling clues, shifting defense to cryptographic mail authentication and out-of-band payment checks.
 
 </details>
 
-**Q12.** Which DNS record allows receiving mail servers to instruct senders on enforcing quarantine/reject policy when SPF and DKIM fail alignment?
-- A) `DMARC`
-- B) `PTR`
-- C) `CNAME`
-- D) `AAAA`
+**Q12.** Which DNS record allows receiving mail servers to publish quarantine or reject enforcement policies when SPF and DKIM alignment fail?
+- A) CAA certificate issuer policy record
+- B) DMARC TXT record (_dmarc.domain)
+- C) SRV service discovery priority record
+- D) PTR reverse lookup mapping record
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** DMARC publishes alignment policy (`none`, `quarantine`, `reject`) and reporting instructions in DNS.
+**Concept Review:** DMARC builds on SPF and DKIM alignment to direct receivers on quarantining, rejecting, and reporting spoofed messages.
 
 </details>
 
-**Q13.** Which phishing-resistant Multi-Factor Authentication (MFA) standard binds authentication cryptographically to the legitimate site origin?
-- A) `FIDO2 / WebAuthn`
-- B) SMS one-time codes
-- C) Static security questions
-- D) Reused four-digit PINs
+**Q13.** Which phishing-resistant Multi-Factor Authentication (MFA) standard binds login assertions cryptographically to the exact website origin?
+- A) Email magic links redirected through corporate proxies
+- B) Time-based 6-digit codes copied manually into forms
+- C) FIDO2 / WebAuthn hardware or passkey authenticators
+- D) SMS one-time passcodes delivered over cellular lines
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Origin-bound FIDO2/WebAuthn hardware keys resist phishing proxies and credential replay.
+**Concept Review:** FIDO2/WebAuthn ties cryptographic signatures directly to the legitimate domain origin, defeating reverse-proxy phishing relays.
 
 </details>
 
 **Q14.** Review this NetFlow alert snippet:
 ```text
-src=198.51.100.88:53  -> dst=203.0.113.10:49102  proto=UDP  bytes=3950
-src=192.0.2.71:123    -> dst=203.0.113.10:49105  proto=UDP  bytes=42100
-src=198.51.100.44:11211 -> dst=203.0.113.10:49108 proto=UDP bytes=184000
+src=198.51.100.88:53  -> dst=203.0.113.10:49102  proto=UDP  bytes=3,840  (rate: 410k pps)
+src=198.51.100.22:123 -> dst=203.0.113.10:49102  proto=UDP  bytes=4,600  (rate: 390k pps)
 ```
-Which attack pattern and ISP-level anti-spoofing standard match this traffic?
-- A) Distributed Reflected DoS (DRDoS) amplification (DNS, NTP, Memcached) — stopped upstream by **BCP 38 / uRPF**
-- B) Internal SQL injection — fix with `HttpOnly`
-- C) Session fixation — regenerate IDs
-- D) Passive Wi-Fi monitoring — enable `802.11w`
+Which attack pattern and upstream anti-spoofing standard apply?
+- A) TLS downgrade negotiation; mitigated on proxies via strict HSTS headers
+- B) Internal TCP SYN flood; mitigated on edge routers via ARP snooping
+- C) Layer 7 Slowloris exhaustion; mitigated locally via shorter HTTP timeouts
+- D) Reflected UDP amplification (DRDoS); mitigated upstream via BCP 38 / uRPF
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** UDP DNS/NTP/Memcached spikes indicate reflected amplification mitigated upstream by BCP 38/uRPF.
+**Concept Review:** Tiny spoofed UDP queries provoke oversized DNS/NTP replies to the victim; BCP 38 egress filtering stops forged source addresses upstream.
 
 </details>
 
-**Q15.** A web server log shows `800` simultaneous connections slowly transmitting incomplete HTTP header lines every `12` seconds using minimal bandwidth until worker slots hit `100%`. Which attack is this?
-- A) Slowloris (Layer 7 exhaustion)
-- B) Smurf attack
-- C) Fraggle attack
-- D) Ping of Death
+**Q15.** A web server log shows `800` simultaneous connections slowly transmitting incomplete HTTP header lines every `12` seconds until worker threads saturate. Which attack is occurring?
+- A) Slowloris Layer 7 connection exhaustion
+- B) Fraggle UDP echo amplification flood
+- C) Teardrop overlapping fragment crash
+- D) Smurf ICMP broadcast reflection storm
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Slow incomplete HTTP headers exhaust worker slots at tiny bandwidth (Slowloris).
+**Concept Review:** Slowloris holds server sockets open with minimal bandwidth by dribbling incomplete headers; reverse-proxy buffering and header timeouts counter it.
 
 </details>
 
-**Q16.** A Linux edge firewall displays `60,000` half-open entries in `SYN-RECEIVED` state with unreachable spoofed source IPs. Which OS-level setting relieves queue exhaustion immediately?
-- A) TCP **SYN Cookies**
-- B) Disabling firewall rules
-- C) Enabling Telnet access
-- D) Removing reverse DNS
+**Q16.** A Linux edge firewall displays `60,000` half-open entries in `SYN-RECEIVED` state with unreachable spoofed sources. Which kernel defense maintains service without reserving full state table slots?
+- A) Enabling stateless TCP SYN Cookies
+- B) Expanding DNS recursive cache lifetimes
+- C) Disabling stateful egress ACL rules
+- D) Lowering ICMP Time-Exceeded TTL values
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Stateless SYN Cookies protect half-open backlog queues without early memory allocation.
+**Concept Review:** SYN Cookies encode handshake parameters in the initial sequence number, avoiding memory exhaustion until the client completes the handshake.
 
 </details>
 
-**Q17.** Which packet-level attack sends spoofed **UDP** broadcast traffic to provoke massive replies toward a victim?
-- A) Fraggle attack
-- B) Smurf attack
-- C) Land attack
-- D) Teardrop attack
+**Q17.** Which packet-level flood sends spoofed UDP traffic toward a network broadcast address to provoke amplified replies toward the victim host?
+- A) Ping of Death oversize packet
+- B) Fraggle amplification attack
+- C) Land same-source loop attack
+- D) Smurf ICMP reflection attack
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Fraggle uses spoofed UDP broadcast traffic rather than ICMP echo (Smurf).
+**Concept Review:** Fraggle mirrors the broadcast amplification concept of Smurf but uses UDP echo/chargen ports instead of ICMP requests.
 
 </details>
 
-**Q18.** Which attack sets **source IP equal to destination IP** and **source port equal to destination port** inside a forged SYN packet?
-- A) Land attack
-- B) Slowloris
-- C) ARP poisoning
-- D) DHCP starvation
+**Q18.** During a sustained Layer 3/4 DDoS event, which **TWO** upstream mitigations work together to preserve reachability for critical enterprise services?
+- A) Disabling ingress ACLs paired with unlimited anonymous FTP threads
+- B) Open SNMPv1 traps paired with longer ARP cache timeouts on LANs
+- C) Anycast scrubbing centers paired with BGP RTBH for targeted prefixes
+- D) Removing TLS certificates paired with internal DNS zone transfers
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Land crafts matching source and destination IP/port fields to loop legacy stacks.
+**Concept Review:** Anycast scrubbing absorbs and filters malicious volume globally, while BGP RTBH drops saturation traffic upstream before transit links collapse.
 
 </details>
 
-**Q19.** During an imminent volumetric flood threatening all corporate transit links, which last-resort ISP routing action drops traffic aimed at the single targeted IP upstream?
-- A) Border Gateway Protocol (BGP) Remotely Triggered Black Hole (`RTBH`)
-- B) Changing local desktop DNS
-- C) Disabling HTTPS certificates
-- D) Enabling `monlist` on NTP
+**Q19.** Which Border Gateway Protocol (BGP) mechanism lets an operator signal an upstream ISP to discard traffic bound for an overwhelmed destination prefix before it crosses transit links?
+- A) Reverse DNS PTR delegation updates
+- B) Dynamic ARP Inspection (DAI) table lookups
+- C) Remotely Triggered Black Hole (RTBH) routing
+- D) ICMP Redirect gateway reassignment messages
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** BGP RTBH drops traffic aimed at one victim IP upstream to protect shared transit links.
+**Concept Review:** BGP RTBH announces a tagged route causing upstream routers to null-route targeted flood traffic before local links saturate.
 
 </details>
 
-**Q20.** Which botnet Command and Control (C2) architecture eliminates a single central takedown server by relaying instructions across infected peers?
-- A) Peer-to-Peer (`P2P`) C2
-- B) Single IRC channel
-- C) Single static web page
-- D) Local flat hosts file
+**Q20.** An AI-assisted botnet rotates randomized HTTPS beacon intervals and mimics normal CDN API payloads to blend into baseline egress traffic. Which defensive capability detects this C2 pattern best?
+- A) Manual antivirus hash scans across desktop startup folders
+- B) Fixed port-number ACLs permitting only outbound TCP 443
+- C) UEBA and ML behavioral flow analysis over long time windows
+- D) Static IP blocklists updated once every calendar quarter
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Peer-to-peer botnet C2 removes single central servers to hinder takedown efforts.
+**Concept Review:** Behavioral analytics (UEBA) detect subtle periodicity, rare destinations, and session anomalies that evade static lists and port rules.
 
 </details>
 
 **Q21.** Review this HTTP response header:
 ```http
 HTTP/1.1 200 OK
-Set-Cookie: sid=8f92a31c; Path=/; HttpOnly; Secure; SameSite=Lax
-Strict-Transport-Security: max-age=31536000; includeSubDomains
+Set-Cookie: sid=8f92a31c; Path=/; HttpOnly; Secure; SameSite=Strict
 ```
-What specific protection does **`HttpOnly`** add here that **`Secure`** alone does not?
-- A) Blocks client-side JavaScript (`document.cookie`) from reading `sid`
-- B) Compresses HTML images automatically
-- C) Prevents DNS spoofing
-- D) Enables session reuse across plaintext HTTP
+What specific risk does the `HttpOnly` attribute mitigate?
+- A) Prevents client-side JavaScript from reading the session cookie
+- B) Forces browsers to compress HTTP response bodies automatically
+- C) Stops cross-site form requests from carrying ambient cookies
+- D) Restricts cookie transmission exclusively to encrypted HTTPS links
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `HttpOnly` hides session cookies from client-side JavaScript (`document.cookie`) access.
+**Concept Review:** HttpOnly hides cookies from document.cookie scripts to curb XSS session theft, while Secure enforces TLS and SameSite mitigates CSRF.
 
 </details>
 
-**Q22.** A security tester visits a login page, notes pre-login cookie `sid=TEST123`, signs in, and observes the server still keeps `sid=TEST123` active post-login. What vulnerability and fix apply?
-- A) Session Fixation — rotate to a fresh CSPRNG session identifier immediately upon authentication
-- B) Clickjacking — add `X-Frame-Options`
-- C) Buffer overflow — enable ASLR
-- D) Weak Wi-Fi — migrate to WPA3
+**Q22.** A security tester visits a login page, notes pre-login cookie `sid=TEST123`, signs in, and observes the server keeps `sid=TEST123` unchanged. Which vulnerability and primary fix apply?
+- A) HTTP smuggling; enforce strict Content-Length header parsing
+- B) Session sidejacking; switch wireless links from WPA2 to WPA3
+- C) Session fixation; regenerate a fresh CSPRNG session ID at login
+- D) Cross-site scripting; append X-Content-Type-Options nosniff
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Session fixation is resolved by issuing a fresh CSPRNG identifier right after authentication.
+**Concept Review:** Reusing a pre-authentication token enables session fixation; rotating to a fresh unpredictable ID on privilege change breaks the reuse.
 
 </details>
 
-**Q23.** An infostealer exfiltrates an employee's signed-in browser cookies (`203.0.113.15`), bypassing both password and MFA. Which immediate containment step ends misuse?
-- A) Revoke server-side sessions and refresh tokens immediately (and evaluate DPoP/CAE)
-- B) Rename the user's Wi-Fi network
-- C) Clear only local image cache on the laptop
-- D) Disable IdP sign-in audit logs
+**Q23.** An infostealer exfiltrates an employee's signed-in browser cookies (`203.0.113.15`), bypassing both password and MFA prompts. Which **TWO** controls best limit post-theft reuse?
+- A) Clearing local DNS caches paired with hiding server version banners
+- B) Renaming browser bookmarks paired with shorter password expiration cycles
+- C) Client-side Base64 cookie encoding paired with static IP whitelisting
+- D) Immediate server-side token revocation paired with DPoP/device binding
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Immediate server-side session and refresh-token revocation closes stolen bearer-cookie misuse.
+**Concept Review:** Server-side revocation invalidates stolen tokens immediately, while device-bound proofs (DPoP) and CAE block replay from unauthorized endpoints.
 
 </details>
 
-**Q24.** Which JWT defect allows an untrusted client to alter role claims without knowing a valid private signing key?
-- A) Parser accepting unsigned `alg: none` tokens or weak guessable HMAC secrets
-- B) Short `exp` lifetime values
-- C) Validated asymmetric RS256 public keys
-- D) Strict `iss`/`aud` verification
+**Q24.** Which JSON Web Token (JWT) defect allows an untrusted client to forge role claims without knowing the server's signing secret?
+- A) Validating asymmetric RS256 signatures against pinned public keys
+- B) Accepting unsigned alg:none headers or guessable HMAC signing secrets
+- C) Checking strict iss and aud claim values on every API request
+- D) Enforcing short exp lifetimes with synchronized NTP clocks
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Unsigned `alg: none` acceptance or weak HMAC secrets let forged JWT claims pass validation.
+**Concept Review:** Honoring alg:none or weak shared secrets lets callers tamper with payload claims and bypass server signature verification.
 
 </details>
 
-**Q25.** Malware residing *inside* the browser modifies a bank transfer amount right after TLS decryption completes. Which attack type is this?
-- A) Man-in-the-Browser (`MitB`)
-- B) Session sidejacking on open Wi-Fi
-- C) ICMP Smurf flood
-- D) MAC address spoofing
+**Q25.** An AI-driven UEBA platform flags a service account authenticating from an anomalous ASN at 03:00 and downloading 10× its normal database volume, then automatically suspends its session. What defensive strategy is demonstrated?
+- A) Behavioral anomaly detection paired with automated response
+- B) Physical network segmentation using unmanaged Layer 2 hubs
+- C) Signature-based perimeter filtering against known packet hashes
+- D) Manual offline log archival reviewed during annual compliance
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Man-in-the-Browser tampers inside the endpoint browser after TLS decryption completes.
+**Concept Review:** UEBA models normal entity behavior to detect compromised credentials and trigger automated containment, shrinking attacker dwell time.
 
 </details>
 
-**Q26.** Which network control sits **inline** and **actively drops** packets violating detection rules rather than merely alerting passively?
-- A) Intrusion Prevention System (`IPS`)
-- B) Passive mirror-port NIDS
-- C) Offline log archive
-- D) Read-only DNS resolver
+**Q26.** Which network control sits inline on the traffic path and actively drops frames violating policy rather than merely raising passive alerts?
+- A) Intrusion Prevention System (IPS)
+- B) Passive SPAN-connected NIDS sensor
+- C) Offline syslog retention collector
+- D) Read-only recursive DNS forwarder
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Inline IPS placement enables real-time dropping, whereas passive NIDS only alerts.
+**Concept Review:** An IPS operates inline to block policy-violating packets in real time, whereas a passive IDS only observes copied traffic and alerts.
 
 </details>
 
@@ -418,55 +417,55 @@ What specific protection does **`HttpOnly`** add here that **`Secure`** alone do
 ```text
 [Internet] -> [Outer Firewall] -> [DMZ: Web, Mail] -> [Inner Firewall] -> [Internal LAN]
 ```
-Which classic perimeter topology is depicted?
-- A) Screened Subnet (DMZ)
-- B) Dual-homed hub
-- C) Flat unmanaged bridge
-- D) Single public workstation
+Which perimeter architecture is illustrated?
+- A) Transparent Layer 2 bridge with no ACLs
+- B) Screened subnet (three-tier DMZ architecture)
+- C) Unsegmented dual-homed consumer gateway
+- D) Single-homed bastion host on a flat subnet
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Two screening layers buffering public services define a Screened Subnet (DMZ) topology.
+**Concept Review:** Placing public-facing services between outer and inner firewalls isolates compromises in a screened subnet (DMZ) away from internal assets.
 
 </details>
 
-**Q28.** An IPS produces *zero alerts* while real unauthorized data transfer occurs across an uninspected encrypted tunnel. How is this classified?
-- A) False Negative (`FN`) — missed real attack
-- B) False Positive (`FP`) — noisy benign alert
-- C) True Positive (`TP`) — accurate catch
-- D) True Negative (`TN`) — clean baseline
+**Q28.** An IPS produces zero alerts while real unauthorized data exfiltration traverses an uninspected encrypted tunnel. How is that outcome classified?
+- A) True negative (benign traffic passed silently)
+- B) True positive (genuine threat accurately flagged)
+- C) False positive (benign activity flagged wrongly)
+- D) False negative (missed genuine threat activity)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** A silent missed intrusion is a False Negative—leaving real threats undetected.
+**Concept Review:** A false negative occurs when a real malicious event goes undetected, often caused by encrypted blind spots or evasion.
 
 </details>
 
 **Q29.** How do blue teams defend reliably against fragmentation-based IDS evasion?
-- A) Stateful packet reassembly and protocol normalization before detection inspection
-- B) Turning off firewall logging during peak hours
-- C) Permitting arbitrary outbound IPv6 traffic
-- D) Ignoring fragmented frames unconditionally
+- A) Dropping all TCP sessions using port numbers above 1024 globally
+- B) Stateful packet reassembly and normalization before signature inspection
+- C) Disabling firewall connection-tracking timers during busy hours
+- D) Logging only packet headers while ignoring reassembled payloads
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Stateful reassembly and protocol normalization align sensor inspection with destination parsing.
+**Concept Review:** Reassembling and normalizing fragmented packets inline ensures sensors inspect the exact stream the destination host processes.
 
 </details>
 
-**Q30.** Why is an isolated **low-interaction honeypot** safer than a high-interaction real-OS decoy on an enterprise VLAN?
-- A) Emulates limited service banners only, lowering escape and pivot risk
-- B) Hosts real corporate payroll databases
-- C) Replaces software patching entirely
-- D) Disables all outbound firewall rules
+**Q30.** Why is an isolated low-interaction honeypot safer than a high-interaction real-OS decoy on an enterprise VLAN?
+- A) Allows unrestricted outbound lateral connections to core domain hosts
+- B) Replaces host patching schedules across adjacent production servers
+- C) Emulates limited service banners, curbing full-OS compromise and pivot risk
+- D) Stores live production databases to attract higher-value adversaries
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Low-interaction decoys emulate minimal services safely with reduced escape risk.
+**Concept Review:** Low-interaction honeypots simulate protocol responses without exposing a full OS kernel, reducing the risk of attacker pivoting.
 
 </details>
 
@@ -477,73 +476,73 @@ Which classic perimeter topology is depicted?
 **Q31.** Review this Nmap scan output:
 ```text
 $ nmap -Pn -sS -sV -p 22,80,445 192.0.2.40
-PORT    STATE    SERVICE       VERSION
-22/tcp  open     ssh           OpenSSH 9.6p1
-80/tcp  open     http          nginx 1.24.0
+PORT    STATE    SERVICE      VERSION
+22/tcp  open     ssh          OpenSSH 9.6
+80/tcp  closed   http
 445/tcp filtered microsoft-ds
 ```
-What does `445/tcp filtered` specifically mean?
-- A) A firewall or filter dropped probes silently, so Nmap cannot confirm open vs. closed
-- B) SMB actively accepted connections and returned a `SYN-ACK`
-- C) The port replied with `RST` indicating no service listens
-- D) The host is definitely powered off
+What does `filtered` on port `445` indicate?
+- A) Packet filtering dropped probes silently, hiding open vs. closed status
+- B) The SMB service actively completed a full three-way TCP handshake
+- C) The host kernel returned a TCP RST confirming no listening process
+- D) The remote server is completely powered off and unreachable on L3
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `filtered` indicates silent probe drops or blocks leaving port state undetermined.
+**Concept Review:** Filtered indicates silent drops or blocking ICMP errors from a firewall prevent Nmap from determining whether a service listens.
 
 </details>
 
-**Q32.** An analyst runs `nmap -sF 198.51.100.12` against a Linux server compliant with RFC 793. Port `22` gives **no response**, and port `23` returns **`RST`**. How does Nmap classify them?
-- A) `22` `open|filtered`, `23` `closed`
-- B) `22` `closed`, `23` `open`
-- C) Both `open`
-- D) `22` `unfiltered`, `23` `filtered`
+**Q32.** An analyst runs `nmap -sF 198.51.100.12` against a Linux server compliant with RFC 793. Port `22` gives no response and port `23` returns `RST`. How does Nmap classify both ports?
+- A) 22 unfiltered, 23 open|filtered
+- B) 22 open|filtered, 23 closed
+- C) 22 open, 23 filtered
+- D) 22 closed, 23 open
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Under RFC 793, FIN probes yield no reply (`open|filtered`) on open ports and `RST` on closed ports.
+**Concept Review:** Under RFC 793, closed ports answer unexpected FIN probes with RST, while open or firewall-dropped ports send no reply (open|filtered).
 
 </details>
 
-**Q33.** Why does an RFC 793 `FIN`/`NULL`/`XMAS` scan fail to distinguish open from closed ports on default **Microsoft Windows** hosts?
-- A) Windows replies with **`RST` to both open and closed ports**, causing all reachable ports to look `closed`
-- B) Windows blocks all TCP traffic natively
-- C) Windows only runs UDP services
-- D) Windows replies with ICMP Echo Reply to FIN packets
+**Q33.** Why does an RFC 793 `FIN`/`NULL`/`XMAS` scan fail to distinguish open from closed ports on default Microsoft Windows hosts?
+- A) Windows responds with SYN-ACK packets whenever unexpected FIN flags arrive
+- B) Windows networking stacks expose application services exclusively over UDP
+- C) Windows kernels reject every inbound TCP flag except ICMP Echo Requests
+- D) Windows sends RST for both open and closed ports, reporting reachable ports closed
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Default Windows stacks reply `RST` to unexpected FIN/NULL/XMAS flags regardless of state.
+**Concept Review:** Windows deviates from RFC 793 by replying RST to unexpected FIN/NULL/XMAS probes regardless of port state, skewing results to closed.
 
 </details>
 
-**Q34.** Which Nmap scan flag maps **firewall rulesets** (`filtered` vs. `unfiltered`) rather than determining `open` vs. `closed` ports?
-- A) `-sA` (TCP ACK scan)
-- B) `-sT` (TCP Connect scan)
-- C) `-sU` (UDP scan)
-- D) `-sn` (Ping sweep only)
+**Q34.** Which Nmap scan flag maps firewall rulesets (`filtered` vs. `unfiltered`) rather than determining `open` vs. `closed` ports?
+- A) -sT (TCP Connect scan)
+- B) -sn (Host discovery sweep)
+- C) -sU (UDP service scan)
+- D) -sA (TCP ACK scan)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** TCP ACK scans test firewall statefulness (`filtered` vs. `unfiltered`), not listening services.
+**Concept Review:** ACK probes elicit RST on unfiltered ports and silence on stateful firewalls, mapping filtering policies instead of listening services.
 
 </details>
 
-**Q35.** Which Nmap port state is **unique to the Idle/Zombie scan (`-sI`)**?
-- A) `closed|filtered`
-- B) `open`
-- C) `closed`
-- D) `unfiltered`
+**Q35.** Which Nmap port state is unique to the Idle/Zombie scan (`-sI`)?
+- A) open|filtered
+- B) syn-received
+- C) closed|filtered
+- D) unfiltered
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** The `closed|filtered` state is unique to Idle/Zombie scanning (`-sI`).
+**Concept Review:** When a zombie host's IP ID fails to increment cleanly, Nmap cannot distinguish a closed target port from a filtered one.
 
 </details>
 
@@ -551,55 +550,55 @@ What does `445/tcp filtered` specifically mean?
 ```text
 64 bytes from 203.0.113.20: icmp_seq=1 ttl=57 time=14.2 ms
 ```
-Assuming a normal path of `< 15` router hops, which OS family is `203.0.113.20` *most likely* running?
-- A) Linux / Unix / macOS (default initial TTL **`64`**)
-- B) Microsoft Windows (default initial TTL `128`)
-- C) Cisco IOS (default initial TTL `255`)
-- D) Solaris SPARC (default initial TTL `254`)
+Assuming standard defaults and ~7 router hops, which OS family is most likely?
+- A) Legacy Solaris host (initial TTL 254)
+- B) Linux / Unix / macOS (initial TTL 64)
+- C) Network router OS (initial TTL 255)
+- D) Microsoft Windows (initial TTL 128)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** An observed TTL of `57` sits just under Linux/Unix's default initial TTL of `64`.
+**Concept Review:** Subtracting roughly 7 hops from an initial TTL of 64 lands at 57, consistent with Linux, Unix, and macOS defaults.
 
 </details>
 
 **Q37.** Which Nmap timing template balances fast scanning on reliable internal lab links without the severe packet-drop risk of `-T5`?
-- A) `-T4` (Aggressive)
-- B) `-T0` (Paranoid)
-- C) `-T1` (Sneaky)
-- D) `-T2` (Polite)
+- A) -T1 (Sneaky)
+- B) -T0 (Paranoid)
+- C) -T4 (Aggressive)
+- D) -T2 (Polite)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `-T4` accelerates reliable LAN scans without the packet-loss risk of `-T5`.
+**Concept Review:** Aggressive (-T4) assumes a fast reliable network while retaining safer congestion safeguards than Insane (-T5).
 
 </details>
 
 **Q38.** Why does `nmap -sT` leave noisier traces in application logs than `-sS`?
-- A) `-sT` completes the **full 3-way TCP handshake**, establishing a real connection before closing
-- B) `-sT` encrypts all packets using TLS 1.3
-- C) `-sT` sends zero packets to the target
-- D) `-sT` operates strictly over Layer 2 ARP
+- A) -sT wraps every discovery probe inside verbose TLS negotiation frames
+- B) -sT finishes the full TCP 3-way handshake, creating logged connections
+- C) -sT disables source-port randomization across the operating system
+- D) -sT broadcasts ARP packets across every routed subnet simultaneously
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** TCP Connect (`-sT`) completes full three-way handshakes, creating clearer logs.
+**Concept Review:** TCP Connect (-sT) completes full handshakes accepted by applications, whereas half-open SYN scans (-sS) tear down before establishment.
 
 </details>
 
-**Q39.** Which passive reconnaissance source reveals subdomains issued TLS certificates **without sending a single packet to target servers**?
-- A) Certificate Transparency logs (`crt.sh`)
-- B) Direct Nmap `-sV` scan
-- C) Active SMB share probing
-- D) SMTP `VRFY` interrogation
+**Q39.** Which passive reconnaissance source reveals subdomains issued TLS certificates without sending a single packet to the target?
+- A) Certificate Transparency logs (e.g., crt.sh)
+- B) SMTP VRFY mail-relay interrogation
+- C) Active SMB anonymous share enumeration
+- D) Direct Nmap -sV banner-grabbing scans
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Certificate Transparency logs discover issued subdomains passively without hitting targets.
+**Concept Review:** Public Certificate Transparency logs archive issued TLS certificates, exposing subdomains purely through third-party passive lookups.
 
 </details>
 
@@ -608,42 +607,42 @@ Assuming a normal path of `< 15` router hops, which OS family is `203.0.113.20` 
 example.com.   3600  IN  TXT  "v=spf1 ip4:198.51.100.0/24 -all"
 example.com.   3600  IN  CAA  0 issue "letsencrypt.org"
 ```
-What does the **`CAA`** record enforce?
-- A) Restricts which Certificate Authorities may issue TLS certificates for `example.com`
-- B) Redirects web traffic over FTP
-- C) Maps IPv4 addresses to hostnames
-- D) Disables SPF email filtering
+What does the `CAA` record enforce?
+- A) Maps public IPv4 blocks back to authoritative reverse DNS hostnames
+- B) Publishes DNSSEC signing keys used to verify zone integrity records
+- C) Directs receiving mail servers to quarantine unaligned SPF messages
+- D) Limits which Certificate Authorities may issue TLS certificates for the domain
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** DNS `CAA` records restrict which Certificate Authorities may issue TLS certificates.
+**Concept Review:** Certification Authority Authorization (CAA) restricts authorized certificate issuers for a domain, reducing mis-issuance risk.
 
 </details>
 
-**Q41.** Which DNS record type handles **reverse lookups** mapping an IP address back to a hostname?
-- A) `PTR`
-- B) `MX`
-- C) `SRV`
-- D) `SOA`
+**Q41.** Which DNS record type handles reverse lookups mapping an IP address back to a hostname?
+- A) PTR
+- B) SOA
+- C) SRV
+- D) MX
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `PTR` records perform reverse lookups mapping IP addresses back to hostnames.
+**Concept Review:** Pointer (PTR) records reside in in-addr.arpa and ip6.arpa zones to resolve IP addresses back to domain names.
 
 </details>
 
 **Q42.** Which Google Dork query limits search hits exclusively to PDF documents hosted under `example.org`?
-- A) `site:example.org filetype:pdf`
-- B) `domain:example.org ext:txt`
-- C) `cache:example.org type:doc`
-- D) `link:example.org inurl:pdf`
+- A) site:example.org filetype:pdf
+- B) cache:example.org type:pdf
+- C) domain:example.org ext:txt
+- D) link:example.org inurl:doc
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `site:` and `filetype:` narrow search-engine discovery cleanly to domain-scoped PDFs.
+**Concept Review:** Combining site: with filetype: narrows search-engine indexing strictly to PDF files on the specified domain.
 
 </details>
 
@@ -651,114 +650,114 @@ What does the **`CAA`** record enforce?
 ```text
 1  192.0.2.1      1.2 ms
 2  198.51.100.1   8.4 ms
-3  203.0.113.10  19.1 ms
+3  203.0.113.10  19.7 ms
 ```
-Which ICMP message do intermediate hops return when a probe's TTL reaches `0`?
-- A) **ICMP Type 11** (`Time Exceeded`)
-- B) ICMP Type 0 (`Echo Reply`)
-- C) ICMP Type 8 (`Echo Request`)
-- D) TCP `SYN-ACK`
+Which message do intermediate routers return when an incrementing probe's TTL reaches `0`?
+- A) TCP RST/ACK reset segment
+- B) ICMP Type 0 (Echo Reply)
+- C) ICMP Type 8 (Echo Request)
+- D) ICMP Type 11 (Time Exceeded)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Routers decrementing TTL to zero emit ICMP Type 11 (`Time Exceeded`) replies.
+**Concept Review:** Routers decrement TTL per hop and drop packets hitting zero while sending back ICMP Type 11, revealing each hop along the path.
 
 </details>
 
-**Q44.** Which WHOIS port and registry function map IP block ownership and Autonomous System Numbers (`ASNs`)?
-- A) TCP **`43`** queried via Regional Internet Registries (`ARIN`, `RIPE NCC`, `APNIC`, `LACNIC`, `AFRINIC`)
-- B) UDP `161` via local SNMP traps
-- C) TCP `445` via Windows shares
-- D) UDP `67` via DHCP relays
+**Q44.** An analyst uses an AI-assisted OSINT platform to correlate job postings, public code repos, and WHOIS ASN data to map a target's cloud tech stack passively. Which **TWO** governance/technical rules still apply?
+- A) Send active SNMP walks automatically and post raw drafts publicly
+- B) Upload confidential client findings into public consumer chat models
+- C) Ignore source attribution completely and trust unverified inferences
+- D) Verify AI summaries for hallucinations and keep collection within scope
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** WHOIS queries (`TCP 43`) consult Regional Internet Registries for IP blocks and ASNs.
+**Concept Review:** AI accelerates OSINT synthesis but can hallucinate assets or leak data; analysts must verify outputs and stay strictly within authorized scope.
 
 </details>
 
 **Q45.** Why should public `robots.txt` files never list sensitive administrative URLs?
-- A) Search crawlers may skip them, yet human reviewers and OSINT scanners read `robots.txt` immediately
-- B) `robots.txt` encrypts admin passwords poorly
-- C) `robots.txt` disables firewall ACLs
-- D) Browsers refuse to open pages listed there
+- A) Listed entries automatically disable role-based access control checks
+- B) Browsers bypass TLS certificate validation for disallowed directories
+- C) Search bots skip listed paths, yet OSINT scanners read robots.txt directly
+- D) Web servers publish listed credentials inside HTTP response headers
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `robots.txt` is publicly readable and discloses paths rather than enforcing access control.
+**Concept Review:** robots.txt is only a polite crawler hint; sensitive endpoints require proper authentication rather than public path listing.
 
 </details>
 
 **Q46.** Review this SNMP audit finding:
 ```text
 Host: 192.0.2.33  Port: 161/udp  Version: SNMPv2c  Community: "public"
-sysDescr.0 = STRING: "Core-Switch-HQ v15.2"
+Result: Full interface list, routing table, and OS uptime enumerated
 ```
-What is the exact remediation?
-- A) Upgrade to **SNMPv3 (`authPriv`)** with SHA authentication and AES encryption, and restrict management ACLs
-- B) Rename `"public"` to `"public1"` on SNMPv1
-- C) Open UDP `161` globally to the Internet
-- D) Disable switch SSH management
+Which remediation resolves both credential weakness and cleartext exposure?
+- A) Change transport polling to HTTP while retaining default read strings
+- B) Migrate to SNMPv3 authPriv with AES encryption and restrict source ACLs
+- C) Disable SSH management interfaces and keep legacy SNMPv1 polling active
+- D) Rename the SNMPv2c community string while leaving UDP 161 open widely
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Legacy SNMPv1/v2c community strings lack security; upgrade to SNMPv3 `authPriv` with ACLs.
+**Concept Review:** SNMPv1/v2c transmit weak community strings in plaintext; SNMPv3 authPriv enforces authentication and encrypted telemetry.
 
 </details>
 
-**Q47.** Which protocol and port combination is exposed when an external host permits unauthenticated **DNS zone transfers (`AXFR`)**?
-- A) **TCP `53`** — restrict `allow-transfer` strictly to authorized secondary IPs signed with TSIG
-- B) UDP `123` — enable `monlist`
-- C) TCP `25` — enable `VRFY`
-- D) UDP `137` — enable NetBIOS broadcasts
+**Q47.** Which protocol and port combination is exposed when an external host permits unauthenticated DNS zone transfers (`AXFR`), and what is the primary fix?
+- A) UDP 161; rotate public community strings quarterly on all routers
+- B) UDP 123; disable client synchronization using monlist query filters
+- C) TCP 53; restrict allow-transfer to authorized secondaries signed with TSIG
+- D) TCP 25; disable relay banners and require TLS client certificates
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** DNS zone transfers (`AXFR`) run over `TCP 53`; restrict secondaries and enforce TSIG.
+**Concept Review:** Zone transfers run over TCP port 53; allow-transfer IP restrictions combined with TSIG authentication stop full-zone disclosure.
 
 </details>
 
-**Q48.** Which SMB hardening suite defends Windows file-sharing endpoints (`TCP 445`) against anonymous enumeration and tampering?
-- A) Disable SMBv1, restrict null/anonymous sessions, enforce **SMB signing**, and block `445` at perimeter
-- B) Enable anonymous `IPC$` shares globally
-- C) Forward TCP `445` through the public firewall
-- D) Switch to NetBIOS over TCP `139` only
+**Q48.** Which **TWO** SMB hardening measures defend Windows file-sharing endpoints (`TCP 445`) against legacy enumeration and downgrade risks?
+- A) Permit guest read access and remove local workstation firewall rules
+- B) Enable anonymous IPC$ shares and open NetBIOS port 139 publicly
+- C) Disable SMBv1 and enforce SMB signing with blocked perimeter port 445
+- D) Downgrade Kerberos authentication to unencrypted LAN Manager hashes
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Disabling SMBv1, null sessions, and perimeter `445` plus enforcing signing hardens SMB.
+**Concept Review:** Removing SMBv1, blocking anonymous sessions, requiring SMB signing, and filtering TCP 445 at the edge eliminate core SMB exposures.
 
 </details>
 
-**Q49.** Which **NTP** query (`UDP 123`) leaks up to `600` recent client IPs and creates severe amplification DDoS risk?
-- A) Legacy `monlist` (disable via `disable monitor`)
-- B) Standard stratum clock sync reply
-- C) `DNSSEC` key rotation
-- D) `LDAP` global catalog search
+**Q49.** Which legacy NTP query (`UDP 123`) leaks hundreds of recent client IPs and enables severe amplification risk?
+- A) Standard stratum time sync request packet
+- B) Legacy monlist (disabled via disable monitor)
+- C) Symmetric key NTP authentication exchange
+- D) DNSSEC automated trust-anchor rollover
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Legacy NTP `monlist` leaks client lists and creates high amplification risk.
+**Concept Review:** Disabling the deprecated monlist command stops both client-IP enumeration and massive UDP reflection ratios on NTP servers.
 
 </details>
 
-**Q50.** Which **SMTP** commands allow user-account enumeration when left enabled on mail relays (`TCP 25`)?
-- A) `VRFY` and `EXPN` (plus differential `RCPT TO` messages)
-- B) `HELO` encryption headers
-- C) `TRACE` and `OPTIONS`
-- D) `SHOWMOUNT` and `RPCINFO`
+**Q50.** Which legacy SMTP commands permit direct account enumeration when left enabled on mail relays (`TCP 25`)?
+- A) VRFY and EXPN (plus verbose RCPT TO replies)
+- B) STARTTLS and AUTH negotiation extensions
+- C) SHOWMOUNT and RPCINFO directory queries
+- D) TRACE and OPTIONS web server verbs
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** SMTP `VRFY`, `EXPN`, and verbose `RCPT TO` responses enable user enumeration.
+**Concept Review:** VRFY and EXPN expose mailbox existence directly; hardening disables them and standardizes RCPT TO error handling.
 
 </details>
 
@@ -767,16 +766,16 @@ What is the exact remediation?
 Export list for 198.51.100.45:
 /srv/shared  *
 ```
-What risk exists and how is it fixed?
-- A) Wildcard `*` permits any reachable host to mount `/srv/shared` — restrict exports by trusted IP/subnet and enable **`root_squash`**
-- B) Wildcard accelerates encryption safely
-- C) NFS requires UDP `161` to enforce ACLs
-- D) Nothing is exposed unless HTTPS runs too
+What risk exists and how should `/etc/exports` be hardened?
+- A) Wildcard * allows any host to mount; scope IPs and enforce root_squash
+- B) Shares remain hidden over IPv4; add anonymous read access for guests
+- C) Wildcard * blocks authorized users; grant rw with no_root_squash widely
+- D) NFS exports ignore firewall ACLs; bind traffic to UDP 161 instead
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Wildcard NFS exports grant broad mount access; scope by IP and enforce `root_squash`.
+**Concept Review:** Wildcard exports expose data to any reachable host; restricting allowed subnets and enabling root_squash enforce least privilege.
 
 </details>
 
@@ -786,255 +785,254 @@ What risk exists and how is it fixed?
 
 **Q52.** Review this vulnerability scanner summary for an internal web host (`192.0.2.60`):
 ```text
-Scan Type:   Unauthenticated (External)
-Findings:    0 Critical, 1 Medium (Banner Exposed)
-Follow-Up:   Credentialed (Authenticated) Local Package Audit
-Result:      2 Critical, 5 High (Outdated OpenSSL & Kernel)
+Scan Type:   Unauthenticated external probe
+Findings:    1 banner issue (Low)
+Local Check: 14 outdated OS libraries missed
 ```
-Why did the second scan uncover seven additional severe findings?
-- A) Unauthenticated network scans cannot inspect exact installed local package versions, causing **False Negatives**
-- B) Credentialed scans run faster because they skip TCP entirely
-- C) External scans automatically patch outdated kernels
-- D) Banner exposure is always more critical than outdated libraries
+Why did the scan miss `14` vulnerable packages?
+- A) Unauthenticated probes cannot read local package lists, causing false negatives
+- B) Banner checks replace the need for inspecting installed kernel versions
+- C) Credentialed scans disable port discovery and skip patch evaluation
+- D) External TCP scans automatically suppress high-severity library findings
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Credentialed scans inspect local package levels directly, cutting unauthenticated false negatives.
+**Concept Review:** Authenticated scanning inspects exact installed package versions via least-privilege read access, sharply reducing false negatives.
 
 </details>
 
-**Q53.** Which metric group inside **CVSS** captures intrinsic properties of a flaw that remain **unchanged across time and organizations**?
-- A) **Base** metrics
-- B) Temporal / Threat metrics
-- C) Environmental metrics
-- D) Supplemental billing tags
+**Q53.** Which metric group inside CVSS captures intrinsic properties of a flaw that remain unchanged across time and environments?
+- A) Base metrics
+- B) Environmental metrics
+- C) Threat / Temporal metrics
+- D) Asset inventory tags
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** CVSS Base metrics stay constant across time and organizational context.
+**Concept Review:** Base metrics describe inherent flaw characteristics such as access complexity and CIA impact, independent of time or local controls.
 
 </details>
 
-**Q54.** Which scoring combination gives the strongest **risk-based patch prioritization** instead of raw CVSS severity alone?
-- A) `CVSS` + **`EPSS`** (exploit probability) + **`CISA KEV`** (actively exploited) + **Asset Criticality**
-- B) Alphabetical CVE sorting
-- C) Server rack color + hostname length
-- D) Patching only Low-severity issues first
+**Q54.** Which scoring combination delivers the strongest risk-based patch prioritization instead of sorting solely by raw CVSS severity?
+- A) CVSS paired with EPSS probability, CISA KEV status, and asset criticality
+- B) Patching only low-impact cosmetic bugs before internet-facing flaws
+- C) Alphabetical CVE identifiers sorted by initial disclosure calendar year
+- D) Host naming conventions paired with physical datacenter rack locations
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Combining CVSS, EPSS probability, CISA KEV status, and asset criticality prioritizes real risk.
+**Concept Review:** Combining technical severity with exploit probability (EPSS), active-exploitation lists (KEV), and business criticality focuses remediation.
 
 </details>
 
-**Q55.** Which standard uniquely names a specific **category of software weakness** (such as SQL injection or cross-site scripting) rather than one vendor CVE?
-- A) `CWE` (Common Weakness Enumeration)
-- B) `CVE` (individual flaw ID)
-- C) `DNS`
-- D) `DHCP`
+**Q55.** An AI-assisted triage platform clusters thousands of scanner alerts, deduplicates redundant findings, and ranks internet-exposed services with active exploits first. Which **TWO** checks remain essential?
+- A) Assume zero false negatives and turn off credentialed baseline scans
+- B) Validate critical AI rankings manually and confirm compensating controls
+- C) Disable SIEM correlation and rely exclusively on raw vendor severity
+- D) Auto-delete unresolved alerts and bypass change-management windows
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** CWE classifies underlying weakness families; CVE numbers individual product flaws.
+**Concept Review:** AI accelerates alert prioritization, but human validation and compensating-control checks guard against mis-ranked or hallucinated guidance.
 
 </details>
 
-**Q56.** What is the key difference between a **Vulnerability Assessment (VA)** and a **Penetration Test (PT)**?
-- A) VA broadly identifies and prioritizes flaws *without* exploiting them; PT actively validates exploitability and attack paths under written scope
-- B) PT skips authorization contracts
-- C) VA exploits production databases aggressively
-- D) Both mean identical passive log backups
+**Q56.** What is the key difference between a Vulnerability Assessment (VA) and a Penetration Test (PT)?
+- A) VA catalogs and ranks flaws without exploiting; PT validates impact under scope
+- B) VA requires signed authorization contracts; PT runs informally without scope
+- C) VA targets live production uptime actively; PT inspects static backup tapes
+- D) VA checks cryptographic keys exclusively; PT scans wireless channels only
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** VA ranks broad weaknesses without exploiting them; PT validates exploit paths under scope.
+**Concept Review:** Vulnerability assessments measure breadth of exposure safely, whereas penetration tests validate real exploitability and attack paths within agreed scope.
 
 </details>
 
-**Q57.** Which CVSS numeric range corresponds to **Critical** severity?
-- A) `9.0 – 10.0`
-- B) `0.1 – 3.9`
-- C) `4.0 – 6.9`
-- D) `7.0 – 8.9`
+**Q57.** Which CVSS numeric range corresponds to Critical severity?
+- A) 7.0 – 8.9
+- B) 0.1 – 3.9
+- C) 4.0 – 6.9
+- D) 9.0 – 10.0
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** CVSS Critical severity spans `9.0` through `10.0`.
+**Concept Review:** CVSS maps 9.0–10.0 to Critical, 7.0–8.9 to High, 4.0–6.9 to Medium, and 0.1–3.9 to Low.
 
 </details>
 
-**Q58.** What is the **correct order** of the four classic CEH System Hacking phases?
-- A) Gaining Access -> Escalating Privileges -> Maintaining Access -> Clearing Logs
-- B) Clearing Logs -> Gaining Access -> Reporting -> Scanning
-- C) Maintaining Access -> Gaining Access -> Reconnaissance -> Escalating Privileges
-- D) Patching -> Escalating Privileges -> Gaining Access -> DNS Setup
+**Q58.** What is the correct order of the four classic CEH System Hacking phases?
+- A) Escalating Privileges -> Clearing Logs -> Maintaining Access -> Gaining Access
+- B) Maintaining Access -> Gaining Access -> Escalating Privileges -> Clearing Logs
+- C) Gaining Access -> Escalating Privileges -> Maintaining Access -> Clearing Logs
+- D) Clearing Logs -> Gaining Access -> Escalating Privileges -> Maintaining Access
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** System hacking progresses from Gaining Access through Privilege Escalation, Persistence, and Log Clearing.
+**Concept Review:** System hacking progresses sequentially from initial entry to privilege elevation, persistence, and anti-forensics.
 
 </details>
 
-**Q59.** A defender reviews login telemetry showing **one single common password** attempted across `1,200` distinct usernames over `20` minutes (staying below lockout thresholds). Which attack is this?
-- A) **Password Spraying**
-- B) Rainbow table lookup
-- C) Credential stuffing
-- D) Physical tailgating
+**Q59.** A defender reviews login telemetry showing one common password attempted across `1,200` distinct usernames over two hours. Which attack is this?
+- A) Online dictionary burst
+- B) Credential stuffing
+- C) Rainbow table lookup
+- D) Password spraying
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Trying one common password across many accounts under lockout limits is password spraying.
+**Concept Review:** Password spraying tries one or two common passwords across many accounts to stay below per-account lockout thresholds.
 
 </details>
 
-**Q60.** Which attack replays **already-leaked `email:password` pairs** obtained from unrelated third-party data breaches?
-- A) **Credential Stuffing**
-- B) Password spraying
-- C) ARP poisoning
-- D) SYN flooding
+**Q60.** Which attack replays already-leaked `email:password` pairs gathered from unrelated third-party breaches against a target portal?
+- A) Kerberoasting sweep
+- B) Credential stuffing
+- C) Password spraying
+- D) Hybrid brute forcing
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Replaying breached credential pairs from unrelated leaks defines credential stuffing.
+**Concept Review:** Credential stuffing exploits password reuse across websites by testing breached username-password pairs automatically.
 
 </details>
 
-**Q61.** Why do **unique per-user random cryptographic salts** neutralize precomputed rainbow tables?
-- A) Identical passwords hash to completely different outputs, invalidating precomputed chains
-- B) Salts compress hashes to 4 bytes
-- C) Salts convert hashes into reversible Base64
-- D) Salts remove the need for HTTPS
+**Q61.** Why do unique per-user random cryptographic salts neutralize precomputed rainbow tables?
+- A) Salts convert one-way hashes into reversible Base64 encoding formats
+- B) Identical passwords produce distinct digests, breaking shared lookup chains
+- C) Salts allow servers to skip TLS encryption during credential transport
+- D) Salts compress variable passwords into short four-byte checksum strings
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Per-user random salts force unique hashes per account, defeating precomputed rainbow tables.
+**Concept Review:** Per-user random salts force separate computation per account, invalidating precomputed hash chains across databases.
 
 </details>
 
-**Q62.** Which Active Directory service account type rotates long complex passwords automatically to eliminate offline **Kerberoasting** risk?
-- A) **gMSA** (Group Managed Service Account)
-- B) Shared domain account with password never expiring
-- C) Disabled pre-authentication user account
-- D) Local default guest account
+**Q62.** Which Active Directory service account type rotates long complex passwords automatically to neutralize offline Kerberoasting cracking?
+- A) Shared domain account with non-expiring secret
+- B) Group Managed Service Account (gMSA)
+- C) Disabled pre-authentication standard user
+- D) Default built-in local guest profile
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** gMSAs rotate long complex passwords automatically to mitigate offline Kerberoasting.
+**Concept Review:** gMSAs automate long random password generation and rotation, making offline service-ticket cracking infeasible.
 
 </details>
 
-**Q63.** Which trio of modern memory protections directly mitigates classic **stack-based buffer overflows**?
-- A) **Stack Canaries**, **DEP/NX** (non-executable memory), and **ASLR** (randomized layout)
-- B) Plaintext FTP, Telnet, and WEP
-- C) Unsalted MD5, Base64, and ECB mode
-- D) Open directory listing and disabled firewalls
+**Q63.** Which **THREE** modern memory protections work together to mitigate classic stack-based buffer overflows?
+- A) Open directory listings, wildcard CORS rules, and disabled firewalls
+- B) Plaintext FTP banners, Telnet terminals, and static WEP keys
+- C) Stack Canaries, DEP/NX non-executable memory, and ASLR randomization
+- D) Unsalted MD5 hashes, Base64 text encoding, and AES-ECB mode
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Stack canaries, DEP/NX, and ASLR layer defenses against classic memory corruption.
+**Concept Review:** Canaries detect stack tampering, DEP/NX blocks execution of injected data pages, and ASLR randomizes predictable memory addresses.
 
 </details>
 
-**Q64.** A standard user discovers a misconfigured privilege check allowing them to become local **Administrator**. What escalation class is this?
-- A) **Vertical** privilege escalation
+**Q64.** A standard user abuses a misconfigured privilege check to gain local Administrator rights on a workstation. Which escalation type occurred?
+- A) Vertical privilege escalation
 - B) Horizontal privilege escalation
-- C) Passive footprinting
-- D) DNS caching
+- C) External DNS zone enumeration
+- D) Passive metadata reconnaissance
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Gaining higher privilege roles on the same system constitutes vertical escalation.
+**Concept Review:** Moving from a lower-privileged role to a higher-privileged role on the same host defines vertical privilege escalation.
 
 </details>
 
-**Q65.** Why do blue teams immediately forward OS security logs off-host to **immutable WORM SIEM storage**?
-- A) Prevents local tampering or log-clearing from erasing forensic evidence
-- B) Increases endpoint RAM speed
-- C) Removes the need for authentication
-- D) Replaces software updates
+**Q65.** Why do blue teams immediately forward OS security logs off-host to immutable WORM SIEM storage?
+- A) Reduces disk encryption overhead on legacy branch office workstations
+- B) Eliminates the requirement for multi-factor authentication on endpoints
+- C) Prevents local tampering or log clearing from erasing forensic timelines
+- D) Replaces scheduled vulnerability patching across critical application tiers
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Off-host WORM SIEM storage preserves audit integrity even if endpoints are cleared.
+**Concept Review:** Off-host immutable retention preserves audit integrity even if an attacker acquires administrator control and alters local logs.
 
 </details>
 
-**Q66.** What is the defining trait separating a **worm** from a **virus** and a **Trojan**?
-- A) A worm **self-propagates autonomously** across networks without needing a host file or user click
-- B) A Trojan self-replicates across LANs automatically
-- C) A virus never requires any host file or execution
-- D) All three mean identical browser extensions
+**Q66.** What is the defining trait separating a worm from a virus and a Trojan?
+- A) A virus runs natively in hardware firmware without attaching to files
+- B) A Trojan self-replicates automatically across disconnected LAN switches
+- C) A worm disguises itself strictly as a signed operating-system updater
+- D) A worm self-propagates over networks without a host file or user click
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Autonomous network self-propagation without host files separates worms from viruses and Trojans.
+**Concept Review:** Worms spread autonomously over network services, viruses require host files/triggers, and Trojans rely on user deception.
 
 </details>
 
-**Q67.** An analyst examines a suspicious binary's hashes, PE headers, imports, strings, and **Shannon entropy (`7.92 / 8.0`)** *without executing it*. What method is this, and what does the high entropy suggest?
-- A) **Static analysis** — entropy near `8.0` indicates likely **packing or encryption**
-- B) Dynamic sandboxing — confirms harmless documentation
-- C) Network sniffing — confirms ARP poisoning
-- D) Fuzzing — confirms DNS misconfiguration
+**Q67.** An analyst examines a suspicious binary's hashes, PE headers, imports, strings, and Shannon entropy (`7.92 / 8.0`) without executing it. Which phase and entropy signal apply?
+- A) Network sniffing; high entropy indicates duplicate Layer 2 ARP frames
+- B) Static analysis; near-8.0 entropy signals probable packing or encryption
+- C) Dynamic sandboxing; high entropy confirms uncompressed plain text strings
+- D) Behavioral monitoring; entropy measures outbound C2 beacon frequency
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Offline binary inspection defines static analysis; entropy near `8.0` signals packing/encryption.
+**Concept Review:** Static triage inspects file metadata without running code; Shannon entropy near 8.0 commonly indicates packed or encrypted sections.
 
 </details>
 
-**Q68.** How does **metamorphic** malware differ from **polymorphic** malware?
-- A) Metamorphic **rewrites its internal code structure** each generation; polymorphic keeps core code intact inside a newly encrypted wrapper/decryptor
-- B) Polymorphic lives only on USB drives
-- C) Metamorphic cannot run on Windows
-- D) Both are harmless system utilities
+**Q68.** How does metamorphic malware differ from polymorphic malware?
+- A) Polymorphic uses static signatures forever; metamorphic skips memory execution
+- B) Metamorphic executes solely inside browser caches; polymorphic targets BIOS
+- C) Polymorphic modifies source code compilers; metamorphic alters DNS headers
+- D) Metamorphic rewrites internal logic per generation; polymorphic wraps stable code
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Metamorphic malware rewrites code structure; polymorphic wraps intact logic with changing stubs.
+**Concept Review:** Polymorphic variants keep the core body encrypted under shifting stubs, whereas metamorphic engines rewrite the actual instruction structure.
 
 </details>
 
-**Q69.** Why is **fileless malware** harder for legacy signature-based antivirus scanners to catch?
-- A) Executes primarily in memory abusing legitimate built-in OS tools (`LOLBins`), leaving minimal disk binary hashes
-- B) Requires floppy disks to boot
-- C) Only affects unpowered switches
-- D) Uses plaintext HTTP `GET` headers exclusively
+**Q69.** A sample mutates binary feature vectors using an adversarial ML loop to bypass static signature scanners, while running in memory via legitimate OS binaries (`LOLBins`). Which **TWO** defenses detect it best?
+- A) Longer desktop passwords paired with weekly wallpaper rotation checks
+- B) Renaming system utilities paired with relaxed outbound egress rules
+- C) Behavioral EDR telemetry paired with strict application allowlisting
+- D) Static file-hash blocklists paired with disabled command-line logging
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** In-memory execution via legitimate OS binaries (`LOLBins`) leaves minimal disk hashes.
+**Concept Review:** Adversarial evasion and fileless LOLBin execution defeat static hashes; behavioral monitoring and allowlisting catch abnormal process lineage.
 
 </details>
 
-**Q70.** Which backup strategy protects best against modern double-extortion **ransomware**?
-- A) **`3-2-1-1-0`** including at least one **immutable / offline air-gapped** copy verified with zero restore errors
-- B) Copying nightly backups to an always-mounted writable `Z:` drive
-- C) Keeping only one local disk copy
-- D) Renaming the backup folder without changing permissions
+**Q70.** Which backup strategy protects best against modern double-extortion ransomware?
+- A) 3-2-1-1-0 with an immutable air-gapped copy tested for zero errors
+- B) Single local mirror drive attached permanently to the domain server
+- C) Nightly backups synced to an always-mounted writable network share
+- D) Renaming backup folders periodically while sharing admin credentials
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `3-2-1-1-0` backups add immutable/offline recovery copies verified with zero restore errors.
+**Concept Review:** Immutable or offline air-gapped copies validated through restore drills stop ransomware from encrypting recovery points alongside live data.
 
 </details>
 
@@ -1045,21 +1043,20 @@ Why did the second scan uncover seven additional severe findings?
 **Q71.** Review this HTTP exchange from an authorized audit:
 ```http
 GET /api/v2/invoices/1042 HTTP/1.1
-Host: app.example.com
+Host: app.example
 Authorization: Bearer <user_A_token>
-
-Response: 200 OK  {"owner":"user_B","total":4800.00}
+-> 200 OK { "owner": "user_B", "amount": 9420.00 }
 ```
-Which OWASP Top 10 / API Top 10 defect is confirmed?
-- A) **Broken Access Control / IDOR (API BOLA)** — missing server-side ownership validation
-- B) Missing CSS theme
-- C) DNS TTL misconfiguration
-- D) Wireless channel collision
+Which vulnerability class is demonstrated?
+- A) Server-Side Request Forgery against cloud metadata
+- B) Broken Object Level Authorization (IDOR / BOLA)
+- C) Cross-Site Request Forgery on form submissions
+- D) HTTP Request Smuggling across reverse proxies
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Reading another user's object ID reveals missing server-side ownership checks (IDOR/BOLA).
+**Concept Review:** Returning another customer's invoice by changing an identifier without checking ownership reflects Broken Object Level Authorization (IDOR/BOLA).
 
 </details>
 
@@ -1067,109 +1064,109 @@ Which OWASP Top 10 / API Top 10 defect is confirmed?
 ```http
 HTTP/1.1 200 OK
 Server: Apache/2.4.49 (Ubuntu)
-X-Powered-By: PHP/7.4
+X-Powered-By: PHP/8.1.2
 ```
-What hygiene risk exists?
-- A) Verbose version banners assist passive fingerprinting; strip headers *and* patch supported software versions
-- B) Responses must never include HTTP status codes
-- C) TLS is automatically broken by `200 OK`
-- D) Cookies cannot load with Apache
+What is the balanced hardening approach?
+- A) Disable HTTP status codes on public responses to hide app health
+- B) Minimize verbose version banners and keep underlying software patched
+- C) Append custom debug headers exposing exact internal build paths
+- D) Mask server banners while deferring supported security updates
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Minimal headers limit casual fingerprinting, while timely patching removes real software flaws.
+**Concept Review:** Suppressing version banners reduces passive fingerprinting, but timely patching remains the primary control eliminating real flaws.
 
 </details>
 
-**Q73.** What does **HTTP `403 Forbidden`** mean compared to **HTTP `401 Unauthorized`**?
-- A) `403` = identity authenticated yet **permission denied**; `401` = authentication **missing or invalid**
-- B) `403` = page moved permanently
-- C) `401` = server crashed internally
-- D) Both mean identical success
+**Q73.** What does HTTP `403 Forbidden` mean compared to HTTP `401 Unauthorized`?
+- A) 401 denies valid admin privileges; 403 requests fresh DNS resolution
+- B) 403 indicates missing server RAM; 401 denotes permanent page redirects
+- C) 403 denies an authenticated caller; 401 signals missing or invalid auth
+- D) 403 signals expired TLS certs; 401 confirms successful token refresh
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `401` indicates missing/invalid authentication; `403` denies an authenticated user permission.
+**Concept Review:** HTTP 401 covers failed or absent authentication, while 403 refuses access even after identity has been established.
 
 </details>
 
-**Q74.** A reverse proxy parses `Content-Length` while the backend server parses `Transfer-Encoding: chunked` on the same HTTP/1.1 connection. What vulnerability results, and what is the cleanest fix?
-- A) **HTTP Request Smuggling (`CL.TE`)** — enforce end-to-end **HTTP/2** and reject ambiguous dual framing headers
-- B) Slowloris — disable HTTPS
-- C) Cache sizing — rename `robots.txt`
-- D) MAC spoofing — enable Port Security
+**Q74.** A reverse proxy parses `Content-Length` while the backend server parses `Transfer-Encoding: chunked` on the same request stream. Which vulnerability and primary fix apply?
+- A) Stored XSS injection; add HttpOnly attributes to response cookies
+- B) HTTP Request Smuggling (CL.TE); normalize framing or use end-to-end HTTP/2
+- C) Cache poisoning; extend public CDN object expiration times widely
+- D) Clickjacking framing; enforce X-Frame-Options DENY on public pages
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Mismatched `CL`/`TE` framing creates request smuggling; end-to-end HTTP/2 eliminates ambiguity.
+**Concept Review:** Disagreement over request length boundaries enables smuggling; uniform parsing and end-to-end HTTP/2 remove framing ambiguity.
 
 </details>
 
-**Q75.** An Apache document root inadvertently contains `.git/` and `config.php.bak`. What is the immediate risk?
-- A) Exposure of source history, repo metadata, and readable configuration secrets via direct HTTP download
-- B) Automatic browser font substitution
-- C) Stronger TLS cipher negotiation
-- D) Improved error handling
+**Q75.** An Apache document root inadvertently contains `.git/` and `config.php.bak`. What is the primary exposure risk?
+- A) Silent redirection of outbound DNS queries to external resolvers
+- B) Automatic downgrade of production TLS cipher suites to legacy SSLv3
+- C) Direct HTTP download of source history and stored configuration secrets
+- D) Unintended browser blocking of legitimate stylesheet rendering
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Exposed `.git/` folders and `.bak` files leak source history and readable secrets.
+**Concept Review:** Exposing VCS metadata or backup files in web roots lets callers retrieve application code, commit history, and hardcoded credentials.
 
 </details>
 
-**Q76.** Why should unused **WebDAV** methods (`PUT`, `DELETE`) and **`TRACE`** be disabled on hardened web servers?
-- A) Reduces unauthorized file upload, tampering, and diagnostic reflection surface
-- B) Speeds up DNS cache propagation
-- C) Enables directory auto-indexing safely
-- D) Replaces Web Application Firewalls
+**Q76.** An enterprise customer-support chatbot wraps untrusted webpage text directly into its system context, and hidden instructions redirect the assistant to reveal backend API details. Which OWASP LLM risk applies?
+- A) Unencrypted SMTP relay spoofing
+- B) Model weight quantization drift
+- C) Static buffer boundary corruption
+- D) Indirect prompt injection
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Disabling unused WebDAV write methods and `TRACE` trims unnecessary web server surface.
+**Concept Review:** Indirect prompt injection embeds untrusted instructions inside external data processed by an LLM, overriding developer system boundaries.
 
 </details>
 
-**Q77.** A user submits untrusted text into a public review comment that is persisted in the database and executes JavaScript inside *every* visitor's browser. Which XSS class is this?
-- A) **Stored (Persistent) XSS**
-- B) Reflected XSS
-- C) Self-XSS
-- D) SSRF
+**Q77.** A user submits untrusted text into a public review comment that is persisted in the database and executes script code inside every visitor's browser. Which XSS variant is this?
+- A) Reflected (non-persistent) XSS
+- B) DOM-only URL fragment reflection
+- C) Self-XSS social engineering lure
+- D) Stored (persistent) XSS
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Persisting untrusted scripts server-side affects every future visitor (Stored XSS).
+**Concept Review:** Stored XSS persists untrusted content server-side so it executes repeatedly in the browsers of subsequent viewers.
 
 </details>
 
-**Q78.** Which combination serves as the primary defense against Cross-Site Scripting (**XSS**)?
-- A) **Context-aware output encoding** + strict **Content Security Policy (CSP)** + `HttpOnly` cookies
-- B) Disabling HTTPS globally
-- C) Switching database engines
-- D) Removing `SameSite` attributes
+**Q78.** Which **TWO** controls form the strongest primary defense against Cross-Site Scripting (XSS)?
+- A) Client-side length checks paired with disabled TLS compression flags
+- B) Switching relational DB engines paired with hiding server port numbers
+- C) Context-aware output encoding paired with a strict Content Security Policy
+- D) Removing SameSite attributes paired with verbose stack-trace pages
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Context-aware output encoding plus strict CSP and `HttpOnly` counter XSS systematically.
+**Concept Review:** Context-aware output encoding neutralizes interpreted markup, while strict CSP limits script execution sources as defense in depth.
 
 </details>
 
-**Q79.** A logged-in victim visits an unrelated website whose hidden form automatically submits a transfer request to the victim's bank, carrying session cookies automatically. Which flaw and defense apply?
-- A) **CSRF** — unpredictable **anti-CSRF synchronizer token** + **`SameSite=Lax/Strict`** cookies
-- B) SSRF — disable DNSSEC
-- C) LFI — remove CSS files
-- D) ARP spoofing — enable DHCP Snooping
+**Q79.** A logged-in victim visits an unrelated website whose hidden form automatically submits a transfer request using ambient session cookies. Which vulnerability and defense apply?
+- A) CSRF; enforce unpredictable synchronizer tokens plus SameSite cookies
+- B) LFI; canonicalize file paths against an explicit allowlist
+- C) SSRF; configure egress allowlists plus IMDSv2 hop limits
+- D) IDOR; check record ownership strictly on every REST endpoint
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Unpredictable anti-CSRF tokens paired with `SameSite` cookies halt cross-site forged forms.
+**Concept Review:** CSRF abuses ambient browser credentials across origins; anti-CSRF tokens and SameSite cookies prevent unauthorized forged submissions.
 
 </details>
 
@@ -1178,122 +1175,122 @@ What hygiene risk exists?
 POST /api/fetch-preview HTTP/1.1
 Content-Type: application/json
 
-{"imageUrl": "http://169.254.169.254/latest/meta-data/iam/"}
+{"url": "http://169.254.169.254/latest/meta-data/"}
 ```
-What flaw is being tested, and which AWS feature directly neutralizes simple GET-based metadata reads?
-- A) **SSRF (OWASP A10)** — enforce outbound allowlists + **IMDSv2** (`PUT` session token + hop limit)
-- B) Clickjacking — `X-Frame-Options: DENY`
-- C) XSS — Base64 encode images
-- D) Brute force — lengthen Wi-Fi keys
+Which vulnerability class and cloud defense pair apply?
+- A) Clickjacking; emit CSP frame-ancestors none on portal responses
+- B) CSRF; add random form tokens and enforce SameSite Strict cookies
+- C) XSS; HTML-encode query strings prior to rendering error banners
+- D) SSRF; enforce outbound allowlists and require IMDSv2 session tokens
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Internal link-local fetching indicates SSRF; outbound allowlists and IMDSv2 close credential access.
+**Concept Review:** Server-side fetching of internal metadata endpoints defines SSRF; egress allowlists and IMDSv2 block unauthenticated metadata reads.
 
 </details>
 
-**Q81.** Which HTTP header blocks unauthorized third-party pages from framing a banking portal inside a transparent overlay (**Clickjacking**)?
-- A) `X-Frame-Options: DENY` (or CSP `frame-ancestors 'none'`)
-- B) `X-Powered-By`
-- C) `Server`
-- D) `Content-Length`
+**Q81.** Which HTTP header blocks unauthorized third-party sites from embedding a banking portal inside a transparent overlay frame?
+- A) X-Content-Type-Options: nosniff
+- B) Access-Control-Allow-Origin: https://app.example
+- C) X-Frame-Options: DENY (or CSP frame-ancestors 'none')
+- D) Strict-Transport-Security: max-age=31536000
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `X-Frame-Options: DENY` or CSP `frame-ancestors 'none'` blocks Clickjacking overlays.
+**Concept Review:** frame-ancestors and X-Frame-Options prevent unauthorized cross-origin framing used in clickjacking attacks.
 
 </details>
 
-**Q82.** Which HTTP response header instructs browsers **not** to MIME-sniff uploaded files into executable scripts?
-- A) `X-Content-Type-Options: nosniff`
-- B) `Cache-Control: public`
-- C) `Access-Control-Allow-Origin: *`
-- D) `Retry-After`
+**Q82.** A web app passes unvalidated LLM output directly into an HTML DOM renderer and backend shell helper. Which OWASP LLM risk and fix apply?
+- A) Insecure output handling; encode, validate, and parameterize model outputs
+- B) Model denial of service; increase GPU memory limits indefinitely
+- C) Supply-chain drift; disable HTTPS certificate validation on workers
+- D) Training data leakage; encrypt static training archives with AES-ECB
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `X-Content-Type-Options: nosniff` prevents browsers from misinterpreting uploaded content types.
+**Concept Review:** LLM output must be treated as untrusted input—sanitized, encoded, and parameterized before reaching browsers, databases, or OS interpreters.
 
 </details>
 
-**Q83.** In **Burp Suite Intruder**, you load a list of `50` usernames and a separate list of `200` common passwords, expecting **`10,000`** total combinations. Which mode was selected?
-- A) **Cluster Bomb**
-- B) Sniper
-- C) Battering Ram
-- D) Pitchfork
+**Q83.** During a knowledge-base poisoning audit, an attacker uploads subtly corrupted public wiki articles to skew a RAG chatbot's answers toward malicious links. Which **TWO** safeguards mitigate this risk?
+- A) Source provenance verification paired with human curation before indexing
+- B) Skipping authentication on uploads paired with anonymous admin portals
+- C) Removing output encoding paired with expanding context-window lengths
+- D) Enabling unrestricted write APIs paired with disabling audit logging
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Multiplicative testing across separate username and password lists defines Cluster Bomb.
+**Concept Review:** Verifying document provenance, access controls, and moderation prior to RAG ingestion mitigates data poisoning and misinformation injection.
 
 </details>
 
-**Q84.** Which security testing approach inspects **live running web endpoints externally** (black-box) rather than reading source files statically?
-- A) **DAST** (Dynamic Application Security Testing)
-- B) SAST (Static AST)
-- C) Physical dumpster diving
-- D) Offline BIOS inspection
+**Q84.** Which security testing approach inspects live running web endpoints externally (black-box) rather than parsing static source code?
+- A) SAST (Static Application Security Testing)
+- B) SBOM (Software Bill of Materials audit)
+- C) SCA (Software Composition Analysis)
+- D) DAST (Dynamic Application Security Testing)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** DAST evaluates live running web endpoints externally without reading source code.
+**Concept Review:** DAST evaluates running applications over HTTP to expose runtime misconfigurations, while SAST inspects static source code.
 
 </details>
 
-**Q85.** During an authorized conceptual SQLi audit, **zero error text** and **identical page HTML** return, yet one conditional check consistently adds a `5-second` delay. Which class is indicated?
-- A) **Time-based blind (inferential) SQLi**
-- B) Error-based in-band SQLi
-- C) UNION-based in-band SQLi
-- D) Clickjacking
+**Q85.** During an authorized conceptual SQLi audit, zero error text and identical page HTML return, yet response timing shifts measurably under conditional database checks. Which category is described?
+- A) Error-based in-band SQLi
+- B) Time-based blind (inferential) SQLi
+- C) Out-of-band DNS callback SQLi
+- D) UNION-based in-band SQLi
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Consistent latency shifts with no visible errors point to time-based blind inference.
+**Concept Review:** Time-based inferential SQLi reveals boolean conditions solely through observable response delays when visible output stays identical.
 
 </details>
 
-**Q86.** What is the **single #1 primary remediation** for SQL Injection across all relational database stacks?
-- A) **Parameterized queries (prepared statements)** separating SQL grammar from bound data literals
-- B) Stripping single quotes with client-side JavaScript
-- C) Hiding error pages behind HTTP `200 OK`
-- D) Changing the DB port from `3306` to `3307`
+**Q86.** What is the single primary remediation for SQL Injection across relational database stacks?
+- A) Client-side JavaScript filters stripping punctuation before submission
+- B) Rebinding the database service listener from default port 3306 to 3307
+- C) Suppressing database exception banners behind generic HTTP 200 pages
+- D) Parameterized queries separating SQL structure from bound data values
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Prepared statements bind data separately from SQL syntax, eliminating concatenation root causes.
+**Concept Review:** Prepared statements bind inputs strictly as literal parameters so user-supplied data cannot alter executable SQL syntax.
 
 </details>
 
-**Q87.** A developer needs user-selected **dynamic `ORDER BY` column sorting**. Since placeholders cannot bind SQL identifiers, which approach is safe?
-- A) Validate requested column names strictly against an **immutable server-side allowlist**
-- B) Concatenate raw query parameter text into `ORDER BY`
-- C) Base64-encode the column string client-side
-- D) Grant the web DB user `root`/`sa` privileges
+**Q87.** A developer needs user-selected dynamic `ORDER BY` column sorting. Since placeholders cannot bind SQL identifiers, which approach is safest?
+- A) Escape single quotes client-side before sending the sort parameter
+- B) Validate requested column names strictly against a server-side allowlist
+- C) Encode column names in Base64 and decode inside concatenated queries
+- D) Elevate the web database account to read-write administrator scope
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Dynamic SQL identifiers cannot be bound as literals; map them through immutable allowlists.
+**Concept Review:** Mapping user selections through a fixed server-side allowlist guarantees only pre-approved column identifiers enter the query.
 
 </details>
 
-**Q88.** Which defense directly breaks **out-of-band (OOB) DNS/HTTP SQLi callbacks** originating from a database host?
-- A) Block unnecessary **outbound internet egress** from the database tier
-- B) Disable TLS between web and DB servers
-- C) Turn off database audit logging
-- D) Allow anonymous public access
+**Q88.** Which defense directly breaks out-of-band (OOB) DNS or HTTP SQLi callbacks originating from a database server?
+- A) Rotate web server session cookie names every fifteen minutes
+- B) Enable verbose query error pages for internal QA staff only
+- C) Encrypt web-to-browser traffic with TLS 1.3 and long HSTS headers
+- D) Block unnecessary outbound internet egress from the database subnet
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Restricting outbound DB egress blocks secondary out-of-band callback channels.
+**Concept Review:** Database tiers rarely require outbound internet connectivity; restrictive egress rules prevent external callback channels.
 
 </details>
 
@@ -1304,163 +1301,163 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 **Q89.** Inspect this excerpt from an Android `AndroidManifest.xml`:
 ```xml
 <provider
-    android:name=".PatientRecordsProvider"
+    android:name=".PatientRecords"
     android:authorities="com.clinic.records"
     android:exported="true" />
 ```
-What security issue is present and how is it fixed?
-- A) Unnecessary `android:exported="true"` exposes the provider to co-installed apps — set `false` or enforce signature-level permissions
-- B) Missing dark-mode colors — update stylesheet
-- C) Invalid TCP port — bind to port `443`
-- D) Nothing matters inside `AndroidManifest.xml`
+What exposure exists without a permission check?
+- A) External DNS resolvers gain read access to clinic domain zone records
+- B) TLS certificate pinning fails silently on all modern Android builds
+- C) Co-installed apps can query PatientRecords; set exported false or add permissions
+- D) The app cannot render user interface layouts in dark-mode themes
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Marking internal providers non-exported (or permission-guarded) stops cross-app exposure.
+**Concept Review:** Leaving a content provider exported without signature or explicit permissions lets other apps on the device read or alter its data.
 
 </details>
 
-**Q90.** Which dedicated Apple chip isolates cryptographic keys and biometrics on modern iPhones?
-- A) **Secure Enclave Processor (`SEP`)**
-- B) Public DNS cache
-- C) Plaintext SD card
-- D) Ethernet trunk port
+**Q90.** Which dedicated Apple chip isolates cryptographic keys and biometric templates on modern iOS devices?
+- A) Secure Enclave Processor (SEP)
+- B) Application sandbox container daemon
+- C) Baseband cellular modem controller
+- D) Encrypted iCloud backup key escrow
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Apple's Secure Enclave Processor isolates cryptographic keys and biometrics in hardware.
+**Concept Review:** Apple's Secure Enclave keeps sensitive keys and biometrics isolated in dedicated hardware separated from the main OS processor.
 
 </details>
 
 **Q91.** Why is storing a cloud secret key inside an Android APK's `strings.xml` (even Base64-encoded) unsafe?
-- A) Client binaries can be decompiled easily (`JADX-GUI`/`MobSF`); privileged keys belong strictly on backend servers
-- B) Android cannot read Base64
-- C) TLS strips XML strings during updates
-- D) App stores automatically encrypt everything in `strings.xml`
+- A) HTTPS proxies decrypt and broadcast strings.xml files on every launch
+- B) Client binaries decompile cleanly; privileged secrets belong on backends
+- C) App-store signing strips XML resources automatically at download time
+- D) Android runtimes reject Base64 characters during package installation
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Packaged client secrets remain recoverable via decompilation; keep privileged keys server-side.
+**Concept Review:** Reversing tools recover hardcoded client secrets trivially regardless of encoding; sensitive credentials must stay server-side.
 
 </details>
 
-**Q92.** Which control protects employee-owned **BYOD** phones by wiping *only* corporate email and work containers during offboarding?
-- A) **MAM** (Mobile Application Management) + **selective corporate wipe**
-- B) Full factory erase of personal family photos
-- C) Disabling device lock screens
-- D) Sharing admin credentials
+**Q92.** Which control protects employee-owned BYOD phones by wiping only corporate email and work containers during offboarding?
+- A) Disabling biometric screen locks on work apps
+- B) MAM (Mobile Application Management) selective wipe
+- C) Shared corporate Apple or Google account sign-in
+- D) Full factory-reset erase across personal storage
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Containerized MAM with selective wipe protects work data while respecting personal BYOD privacy.
+**Concept Review:** MAM containerizes corporate data so offboarding revokes work assets cleanly without touching an employee's personal files.
 
 </details>
 
-**Q93.** Which mobile attestation APIs verify that requests originate from genuine, untampered apps/devices?
-- A) **Google Play Integrity API** & **Apple App Attest**
-- B) Public WHOIS lookups
-- C) Plaintext `SharedPreferences`
-- D) Legacy WEP keys
+**Q93.** An attacker feeds synthesized deepfake video into a mobile banking app's selfie-onboarding KYC check to impersonate a customer. Which **TWO** defenses counter this best?
+- A) Static screenshot comparison paired with disabled TLS pinning
+- B) Extended session timeouts paired with verbose debug logging
+- C) Active liveness detection paired with device attestation APIs
+- D) Client-side resolution caps paired with SMS verification alone
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Play Integrity and App Attest confirm genuine, untampered mobile app and device state.
+**Concept Review:** Liveness checks catch replayed or synthetic faces, while Play Integrity / App Attest verify requests originate from untampered hardware.
 
 </details>
 
-**Q94.** Which hardware-backed Android mechanism replaces plaintext `SharedPreferences` for storing sensitive keys?
-- A) **Android Keystore / StrongBox (`TEE`)**
-- B) World-readable SD card files
-- C) Unfiltered `logcat` output
-- D) Static code comments
+**Q94.** Which hardware-backed Android mechanism replaces plaintext `SharedPreferences` for storing sensitive encryption keys?
+- A) Android Keystore / StrongBox (TEE)
+- B) Unfiltered system logcat buffers
+- C) World-readable external SD storage
+- D) Hardcoded BuildConfig string constants
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Android Keystore/StrongBox provides hardware-isolated key storage over plaintext XML files.
+**Concept Review:** Android Keystore (backed by TEE/StrongBox) protects cryptographic keys against direct extraction from app data files.
 
 </details>
 
-**Q95.** Which IoT messaging protocol defaults to **TCP `1883` unencrypted** and **TCP `8883` with TLS (`MQTTS`)**?
-- A) **`MQTT`**
-- B) `Modbus TCP`
-- C) `BACnet`
-- D) `DNP3`
+**Q95.** Which IoT messaging protocol defaults to `TCP 1883` unencrypted and `TCP 8883` over TLS?
+- A) DNP3
+- B) BACnet/IP
+- C) Modbus TCP
+- D) MQTT
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** MQTT defaults to plaintext `TCP 1883` and TLS-protected `MQTTS` on `TCP 8883`.
+**Concept Review:** MQTT runs unencrypted on TCP 1883 by default and requires TLS on TCP 8883 (MQTTS) plus authentication to protect telemetry.
 
 </details>
 
-**Q96.** Which tool unpacks embedded IoT firmware images to inspect bundled filesystems and outdated components during authorized audits?
-- A) **`Binwalk`**
-- B) `whois`
-- C) `dig`
-- D) `nbtstat`
+**Q96.** An operator deploys edge-AI anomaly detection directly onto a factory passive SPAN feed to detect abnormal PLC command sequences without polling controllers actively. What core OT advantage does this preserve?
+- A) Elimination of physical segmentation between IT and OT switches
+- B) Direct cloud internet browsing enabled inside Level 0 sensors
+- C) Zero active probe disruption while maintaining Availability and Safety
+- D) Automatic firmware patching of legacy PLCs during live production
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Binwalk extracts embedded filesystems and firmware layers for authorized review.
+**Concept Review:** Passive OT monitoring identifies anomalous industrial traffic without risking controller hangs caused by active network scans.
 
 </details>
 
-**Q97.** Which embedded hardware debug interfaces (`TX/RX/GND` serial and chip-level stepping) should be disabled/fused in production devices?
-- A) **`UART`** and **`JTAG` / `SWD`**
-- B) `HTTPS` and `SSH`
-- C) `TLS 1.3` and `HSTS`
-- D) `DNSSEC` and `DMARC`
+**Q97.** Which embedded hardware debug interfaces should be disabled or fused off on production IoT circuit boards?
+- A) DNSSEC validation keys and DMARC TXT records
+- B) TLS 1.3 cipher negotiation and HSTS preloading
+- C) Encrypted SSH key logins and WPA3 SAE radios
+- D) UART serial consoles and JTAG / SWD debug headers
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Production IoT boards should lock down UART and JTAG/SWD debug interfaces.
+**Concept Review:** Unprotected UART, JTAG, and SWD pins allow direct console access, firmware dumping, and runtime debugging on physical devices.
 
 </details>
 
-**Q98.** In the **Purdue Model**, what sits specifically at **Level 3.5** between Corporate IT (`Level 4`) and Site Operations (`Level 3`)?
-- A) **Industrial DMZ (`IDMZ`)** — jump hosts, patch relay, historian mirror
-- B) Physical motors and valves (`Level 0`)
-- C) Public cloud blog servers (`Level 5`)
-- D) Basic PLC logic (`Level 1`)
+**Q98.** In the Purdue Model, what resides at Level `3.5` separating Enterprise IT (`Level 4`) from Site Operations (`Level 3`)?
+- A) Physical actuators, valves, and motor drives (Level 0)
+- B) Public SaaS marketing portals and customer wikis (Level 5)
+- C) Industrial DMZ (IDMZ) with jump hosts and patch relays
+- D) Basic programmable logic controllers and relays (Level 1)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Purdue Level 3.5 IDMZ buffers enterprise IT from site operations without direct links.
+**Concept Review:** Level 3.5 forms the Industrial DMZ mediating controlled data exchanges so enterprise IT cannot reach operational controllers directly.
 
 </details>
 
-**Q99.** Which industrial protocol (`TCP 502`) carries **zero built-in authentication or encryption**, versus which modern protocol (`TCP 4840`) builds security in?
-- A) **`Modbus TCP` (`502`)** vs. **`OPC UA` (`4840`)**
-- B) `MQTT` vs. `Telnet`
-- C) `FTP` vs. `SNMPv1`
-- D) `BACnet` vs. `TFTP`
+**Q99.** Which industrial protocol (`TCP 502`) lacks built-in authentication or encryption, compared to which modern authenticated replacement (`TCP 4840`)?
+- A) BACnet (47808) vs. TFTP (69)
+- B) Modbus TCP (502) vs. OPC UA (4840)
+- C) FTP (21) vs. SNMPv1 (161)
+- D) MQTT (1883) vs. Telnet (23)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Legacy Modbus TCP (`502`) lacks native security; OPC UA (`4840`) builds security in.
+**Concept Review:** Legacy Modbus TCP carries unauthenticated plaintext commands, whereas OPC UA supports authentication, signing, and encryption.
 
 </details>
 
-**Q100.** Why must OT engineers choose **passive network monitoring** and **unidirectional data diodes** instead of aggressive active port scans on live Level 1 PLCs?
-- A) OT prioritizes **Availability & physical Safety (`AIC`)** first; legacy controllers can freeze under active probes, and diodes enforce one-way export physically
-- B) PLCs run solely on cellular Bluetooth
-- C) OT ignores uptime completely
-- D) Data diodes allow full two-way internet browsing
+**Q100.** Why must OT engineers pair passive monitoring with unidirectional data diodes instead of aggressive active vulnerability scanning?
+- A) Safety controllers disregard uptime and tolerate frequent reboots
+- B) Data diodes provide unrestricted bidirectional internet browsing
+- C) OT favors Availability and Safety; active probes stall legacy PLCs
+- D) Industrial PLCs operate exclusively on unencrypted 60 GHz Wi-Fi
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** OT favors availability/safety via passive monitoring and hardware-enforced one-way data diodes.
+**Concept Review:** Cyber-physical safety prioritizes uptime (AIC); active scans can disrupt sensitive controllers, while diodes enforce one-way export physically.
 
 </details>
 
@@ -1468,94 +1465,94 @@ What security issue is present and how is it fixed?
 
 ## Section 6 — Information Security & Ethical Hacking Overview (`Q101`–`Q107` | 7 Questions)
 
-**Q101.** A penetration tester holding a signed Statement of Work strictly for `203.0.113.10–203.0.113.40` spots an internal HR host at `198.51.100.5` via a forgotten route. What must the tester do **FIRST**?
-- A) Stop touching `198.51.100.5` immediately and report the scope boundary to the sponsor in writing
-- B) Run a quick SYN scan to see what ports are open
-- C) Pull one directory listing as proof of high risk
-- D) Publish the internal IP on a public forum
+**Q101.** A tester holding a signed Statement of Work strictly for `203.0.113.10–203.0.113.40` notices an intriguing host at `198.51.100.5`. What is the correct next action?
+- A) Share the unlisted IP on a public research board for peer help
+- B) Collect one directory listing solely to document exposure proof
+- C) Stop touching 198.51.100.5 and notify the sponsor in writing
+- D) Run a low-rate SYN scan to verify risk before filing a report
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Out-of-scope discoveries require stopping immediately and obtaining written sponsor direction.
+**Concept Review:** Written authorization defines exact testing boundaries; probing out-of-scope assets violates Rules of Engagement and legal protections.
 
 </details>
 
-**Q102.** Which security property guarantees a signer **cannot falsely deny** authorizing a digitally signed contract later?
-- A) **Non-repudiation**
-- B) Availability
-- C) Confidentiality
-- D) Compression
+**Q102.** Which security property ensures a signer cannot falsely deny authorizing a digitally signed contract later?
+- A) Data minimization
+- B) Confidentiality
+- C) Availability
+- D) Non-repudiation
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Non-repudiation ties digital signatures to identity so senders cannot falsely deny signing.
+**Concept Review:** Non-repudiation binds identity cryptographically to an action via digital signatures so origin cannot be credibly denied.
 
 </details>
 
-**Q103.** Under the **AAA** model, checking *which rooms an authenticated employee's badge may enter* represents which pillar?
-- A) **Authorization**
-- B) Authentication
-- C) Accounting
-- D) Encryption
+**Q103.** Under the AAA model, checking which rooms an authenticated employee's badge may enter represents which pillar?
+- A) Authentication
+- B) Accounting
+- C) Attestation
+- D) Authorization
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Checking permitted areas after identity verification falls under Authorization.
+**Concept Review:** Authentication verifies identity, authorization enforces permitted actions, and accounting records auditable activity logs.
 
 </details>
 
-**Q104.** Which team model unites **Red Team** emulation and **Blue Team** monitoring in a live collaborative feedback loop to close detection gaps?
-- A) **Purple Team**
-- B) Black-Hat team
-- C) Unscoped Gray-Hat tester
-- D) Shadow IT team
+**Q104.** An organization authorizes its security team to feed internal pentest notes into an AI drafting tool. Which **TWO** governance guardrails are essential before adoption?
+- A) Removing peer review paired with trusting invented CVE references
+- B) Data-minimization/redaction rules paired with human accuracy verification
+- C) Disabling client NDAs paired with sharing unredacted credential logs
+- D) Using public free consumer tiers paired with auto-publishing drafts
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Purple Teaming merges Red emulation and Blue detection into a continuous feedback loop.
+**Concept Review:** AI drafting introduces confidentiality leakage and hallucination risks; minimizing sensitive inputs and verifying facts protect engagements.
 
 </details>
 
-**Q105.** Calculate the **Annualized Loss Expectancy (`ALE`)** for a server worth **`$100,000`** (`AV`), where a single incident causes **`25%`** damage (`EF`), occurring **`2`** times per year (`ARO`):
-- A) **`$50,000`** (`SLE = $25,000`; `ALE = $25,000 × 2`)
-- B) `$25,000`
-- C) `$200,000`
-- D) `$100,000`
+**Q105.** Calculate the Annualized Loss Expectancy (`ALE`) for a server worth `$100,000` (`AV`), where one incident damages `25%` (`EF = 0.25`) and occurs twice per year (`ARO = 2`).
+- A) $50,000 (SLE $25,000 x ARO 2)
+- B) $200,000 (AV $100,000 x ARO 2)
+- C) $25,000 (SLE $25,000 x ARO 1)
+- D) $100,000 (AV $100,000 x EF 1.0)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `SLE = $100,000 × 0.25 = $25,000`; `ALE = $25,000 × 2 = $50,000`.
+**Concept Review:** SLE equals AV × EF ($25,000), and ALE multiplies SLE by ARO (2) to estimate $50,000 in expected annual loss.
 
 </details>
 
-**Q106.** Which **NIST Cybersecurity Framework (CSF) 2.0** function was elevated as an overarching top-level pillar overseeing strategy, roles, and risk appetite?
-- A) **Govern**
-- B) Forget
-- C) Exploit
-- D) Obfuscate
+**Q106.** Which NIST Cybersecurity Framework (CSF) 2.0 function was elevated as an overarching top-level pillar guiding strategy, policy, and supply-chain oversight?
+- A) Protect
+- B) Respond
+- C) Govern
+- D) Recover
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** NIST CSF 2.0 added **Govern** as the overarching pillar guiding risk strategy and roles.
+**Concept Review:** CSF 2.0 added Govern as a sixth overarching function uniting cybersecurity strategy, policy, and third-party risk management.
 
 </details>
 
-**Q107.** Which intelligence sharing standard pair represents the **structured format language** and **transport protocol** for Cyber Threat Intelligence (`CTI`)?
-- A) **`STIX`** (format) and **`TAXII`** (transport)
-- B) `FTP` and `Telnet`
-- C) `WEP` and `TKIP`
-- D) `ARP` and `ICMP`
+**Q107.** Which intelligence-sharing standard pair represents the structured format language and transport protocol respectively?
+- A) Syslog (format) and NetFlow (transport)
+- B) STIX (format) and TAXII (transport)
+- C) SNMP (format) and RADIUS (transport)
+- D) SAML (format) and OAuth (transport)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** STIX structures threat intelligence content while TAXII transports feeds across platforms.
+**Concept Review:** STIX structures machine-readable threat intelligence objects, while TAXII handles standardized encrypted exchange over HTTPS.
 
 </details>
 
@@ -1574,16 +1571,16 @@ What security issue is present and how is it fixed?
   }]
 }
 ```
-What critical defect appears, and which cloud security category specializes in uncovering excessive entitlements?
-- A) Wildcard full-admin privilege violating least privilege — detected and right-sized via **`CIEM`**
-- B) Valid zero-trust baseline — keep unchanged
-- C) Missing `HttpOnly` cookie flag — add HSTS
-- D) Overlapping Wi-Fi channel — change to channel `11`
+Which risk and remediation capability apply?
+- A) Excessive wildcard admin privilege; right-size least privilege via CIEM
+- B) Unencrypted TLS session negotiation; force HTTP/2 ALPN fallback
+- C) Missing DNSSEC zone signing; enable automated key rollover
+- D) Cross-origin framing exposure; add X-Frame-Options DENY headers
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Wildcard admin IAM roles breach least privilege; CIEM surfaces excessive entitlements.
+**Concept Review:** Wildcard Action and Resource permissions grant full administrative control; CIEM detects unused entitlements to enforce least privilege.
 
 </details>
 
@@ -1592,75 +1589,72 @@ What critical defect appears, and which cloud security category specializes in u
 spec:
   containers:
     - name: web-worker
-      image: nginx:1.24
+      image: nginx:1.27
       securityContext:
         privileged: true
-      volumeMounts:
-        - mountPath: /var/run/docker.sock
-          name: dockersock
 ```
-What severe risk does this manifest introduce?
-- A) Trivial **container escape** to full host-node compromise — block via **OPA/Kyverno** + `restricted` Pod Security Standards
-- B) Minor CSS font mismatch
-- C) Slightly longer TLS handshake
-- D) Automatic S3 encryption
+What primary risk and policy guardrail apply?
+- A) Wireless roaming drops; shift access points to non-overlapping channels
+- B) High DNS query latency; migrate worker nodes to static host files
+- C) Elevated container escape risk; enforce restricted Pod Security Standards
+- D) Plaintext S3 bucket reads; rotate repository deployment webhooks
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Privileged pods and mounted Docker sockets permit node escapes; block via admission policies.
+**Concept Review:** Privileged containers expose broad host capabilities enabling node escape; admission policies (OPA/Kyverno, PSS) block them before scheduling.
 
 </details>
 
-**Q110.** Under the **Shared Responsibility Model**, who patches the **guest operating system** inside an **IaaS** virtual machine, versus inside a **SaaS** email suite?
-- A) **Customer** patches the OS in IaaS; **Provider** patches the OS in SaaS (customer always owns data & IAM!)
-- B) Provider patches guest OS in IaaS always
-- C) Customer guards physical datacenter doors in both
-- D) Neither patches operating systems
+**Q110.** Under the Shared Responsibility Model, who patches the guest operating system inside an IaaS virtual machine versus a SaaS application?
+- A) Customer maintains physical racks in IaaS and SaaS equally
+- B) Provider owns all customer data and IAM policies in IaaS
+- C) Provider patches OS in IaaS; customer patches OS in SaaS
+- D) Customer patches OS in IaaS; provider patches OS in SaaS
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Customers always own data and IAM, plus guest OS patching under IaaS (provider-owned in SaaS).
+**Concept Review:** IaaS shifts OS patching to the customer while SaaS leaves OS management to the provider; data and IAM remain shared customer duties.
 
 </details>
 
-**Q111.** Which unified cloud security platform merges **`CSPM` + `CWPP` + `CIEM`** into one pane?
-- A) **`CNAPP`** (Cloud-Native Application Protection Platform)
-- B) `CDN`
-- C) `DHCP`
-- D) `NTP`
+**Q111.** A team deploys an externally facing LLM inference API in the cloud. Which **TWO** controls best prevent abuse, cost exhaustion, and sensitive data leaks?
+- A) Unauthenticated public endpoints paired with verbose prompt logging
+- B) Static shared API keys paired with unlimited token context budgets
+- C) Disabling TLS encryption paired with global anonymous write buckets
+- D) Per-tenant rate limiting paired with PII redaction and RBAC policies
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** CNAPP consolidates CSPM, CWPP, and CIEM into one unified cloud security platform.
+**Concept Review:** Rate limits prevent resource/denial-of-wallet exhaustion, while RBAC and log redaction protect tenant data entering hosted LLM APIs.
 
 </details>
 
-**Q112.** Why should GitHub Actions workflows replace long-lived static cloud IAM keys with **OpenID Connect (`OIDC`)** federation?
-- A) Issues **short-lived, workflow-scoped tokens** with zero permanent static secrets sitting in repository settings
-- B) Disables TLS certificates
-- C) Exposes cloud storage buckets publicly
-- D) Removes IAM audit logging
+**Q112.** Why should CI/CD workflows replace long-lived static cloud IAM keys with OpenID Connect (`OIDC`) federation?
+- A) Removes the requirement for audit logging of deployment activity
+- B) Eliminates TLS encryption overhead across build-pipeline webhooks
+- C) Issues short-lived scoped tokens with zero permanent repo secrets
+- D) Opens public bucket access automatically for faster image pulls
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** OIDC federation replaces long-lived static CI/CD keys with ephemeral scoped tokens.
+**Concept Review:** OIDC exchanges signed identity assertions for brief scoped cloud credentials, removing risky static access keys from CI repositories.
 
 </details>
 
-**Q113.** Why must Kubernetes **`etcd`** always be encrypted at rest and shielded from untrusted networks?
-- A) `etcd` holds complete cluster state, config, and **Secrets**
-- B) `etcd` assigns guest Wi-Fi SSIDs
-- C) `etcd` hosts marketing images only
-- D) `etcd` handles office printers
+**Q113.** Why must Kubernetes `etcd` always be encrypted at rest and isolated from untrusted networks?
+- A) etcd stores full cluster configuration state, RBAC rules, and Secrets
+- B) etcd caches public static marketing assets and browser stylesheets
+- C) etcd allocates guest Wi-Fi DHCP leases across branch office APs
+- D) etcd manages local office printer queues and workstation fonts
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** `etcd` holds cluster state and Kubernetes Secrets, demanding encryption and strict isolation.
+**Concept Review:** Anyone with direct access to etcd can read cluster Secrets and alter workload definitions across the entire Kubernetes cluster.
 
 </details>
 
@@ -1672,90 +1666,89 @@ What severe risk does this manifest introduce?
 ```text
 Protocol  : TLSv1.3
 Cipher    : TLS_AES_256_GCM_SHA384
-Verification: OK
-OCSP Response Status: successful (stapled)
+Verify    : 0 (ok)
+OCSP      : successful
 ```
-What security properties does this output confirm?
-- A) Modern **TLS 1.3** with **AEAD (`AES-256-GCM`)**, mandatory forward secrecy, valid cert chain, and private **OCSP Stapling**
-- B) Weak legacy SSLv3 with insecure ECB mode
-- C) Unencrypted plaintext HTTP fallback
-- D) Broken `MD5` certificate signature
+Which assessment best summarizes this configuration?
+- A) Strong TLS 1.3 AEAD cipher, forward secrecy, valid chain, OCSP Stapling
+- B) Self-signed MD5 certificate failing modern browser trust checks
+- C) Plaintext HTTP fallback exposing session cookies on untrusted links
+- D) Deprecated SSLv3 negotiation using weak stream ciphers without PFS
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** TLS 1.3 with `AES-256-GCM`, PFS, valid chain, and stapled OCSP reflects modern transport posture.
+**Concept Review:** TLS 1.3 enforces forward secrecy and AEAD ciphers like AES-256-GCM; Verify 0 and OCSP Stapling confirm valid, private revocation checks.
 
 </details>
 
-**Q115.** Alice sends Bob a private contract requiring **both** confidentiality (only Bob reads it) and authenticity/integrity (proving Alice signed it). Which keys does Alice use?
-- A) Encrypt with **Bob's public key** (or a random symmetric key wrapped with it); **sign the hash with Alice's private key**
-- B) Encrypt with Alice's private key; sign with Bob's public key
-- C) Encode with Base64; hash with MD5
-- D) Encrypt with SHA-256; sign with AES-ECB
+**Q115.** Alice sends Bob a private contract needing both confidentiality (only Bob reads it) and authenticity/integrity (proving Alice signed it). Which key sequence is correct?
+- A) Encrypt body with SHA-256; sign digest with shared AES-ECB key
+- B) Encode body with Base64; append an unsalted MD5 checksum digest
+- C) Encrypt with Bob's public key (or hybrid AES key); sign with Alice's private key
+- D) Encrypt with Alice's private key; sign hash with Bob's public key
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Confidentiality uses the recipient's public key; signatures use the sender's private key.
+**Concept Review:** Public-key wrapping protects confidentiality for Bob alone, while Alice's private-key signature proves sender authenticity and integrity.
 
 </details>
 
-**Q116.** Why is **`AES-ECB`** flagged as insecure whenever encrypting structured files or repeated records?
-- A) Identical plaintext blocks encrypt to **identical ciphertext blocks**, leaking recognizable patterns
-- B) ECB uses 2048-bit asymmetric keys
-- C) ECB cannot run on 64-bit servers
-- D) ECB deletes original files automatically
+**Q116.** Why is `AES-ECB` flagged as insecure whenever encrypting structured files or repeated records?
+- A) Identical plaintext blocks yield identical ciphertext, leaking patterns
+- B) ECB forces 2048-bit asymmetric keys causing slow handshake timeouts
+- C) ECB requires hardcoded initialization vectors synced via public DNS
+- D) ECB truncates output records automatically on 64-bit CPU hosts
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** ECB encrypts matching plaintext blocks identically, revealing structural ciphertext patterns.
+**Concept Review:** Without chaining or authenticated nonces, ECB preserves block equality and reveals structural patterns; use AEAD modes like AES-GCM.
 
 </details>
 
-**Q117.** Which algorithm family best protects **stored user passwords** against GPU cracking and rainbow tables?
-- A) **`Argon2id`** (or `bcrypt`/`scrypt`) with a **unique per-user random salt**
-- B) Unsalted `MD5`
-- C) Unsalted `SHA-1`
-- D) Fast `Base64` encoding
+**Q117.** Which **TWO** properties make `Argon2id` or `bcrypt` far superior to unsalted `SHA-256` for storing user passwords?
+- A) Deterministic global salts paired with rapid rainbow-table lookup
+- B) Configurable work factor/memory hardness paired with per-user salts
+- C) Reversible key escrow paired with fast single-cycle GPU evaluation
+- D) Fixed zero-byte padding paired with short truncated output strings
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Slow, memory-hard salted KDFs like Argon2id raise cracking cost and defeat rainbow tables.
+**Concept Review:** Memory-hard adaptive cost slows GPU brute forcing dramatically, while unique random salts eliminate shared precomputed hash tables.
 
 </details>
 
 **Q118.** Review this IPsec site-to-site VPN configuration snippet:
 ```text
 crypto map BRANCH-VPN 10 ipsec-isakmp
-  transform-set AUTH-ONLY   ! uses ah-sha256-hmac (NO esp!)
-  match address LAN-TO-BRANCH
+  transform-set LEGACY-AH  (ah-sha256-hmac)
 ```
-What critical flaw exists in this VPN tunnel?
-- A) **`AH` provides integrity/authentication ONLY — zero encryption!** Switch to **`ESP` (`AES-256-GCM`)** in Tunnel mode
-- B) `AH` double-encrypts traffic too slowly
-- C) Site-to-site VPNs never require encryption
-- D) `SHA-256` disables TCP ports
+What critical confidentiality flaw exists?
+- A) SHA-256 disables encapsulation across routed branch gateways
+- B) AH applies double encryption causing fragmentation on MTU links
+- C) AH authenticates headers only with zero encryption; use ESP AES-GCM
+- D) ISAKMP forbids encrypted tunnels unless paired with legacy DES
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** IPsec `AH` authenticates without encrypting; switch to `ESP` for confidential VPN tunnels.
+**Concept Review:** Authentication Header (AH) supplies integrity and origin verification only; ESP in tunnel mode with AEAD ciphers provides confidentiality.
 
 </details>
 
-**Q119.** Which **NIST Post-Quantum Cryptography (`PQC`)** standards protect key exchange and digital signatures against future quantum computers running **Shor's algorithm**?
-- A) **`ML-KEM` (Kyber)** and **`ML-DSA` (Dilithium)** (while **`AES-256`** mitigates Grover's algorithm!)
-- B) Legacy `DES` and `RC4`
-- C) `MD5` and `SHA-1`
-- D) `WEP` and `TKIP`
+**Q119.** Which NIST Post-Quantum Cryptography (`PQC`) standards replace vulnerable asymmetric key exchange and digital signatures respectively?
+- A) ML-KEM (Kyber) for key exchange and ML-DSA (Dilithium) for signatures
+- B) Triple-DES for key exchange and HMAC-SHA1 for certificate signing
+- C) AES-256-GCM for key exchange and SHA-512 for asymmetric signatures
+- D) RSA-1024 for key exchange and ECDSA-192 for quantum signatures
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** NIST PQC (`ML-KEM`/`ML-DSA`) addresses Shor's threat; `AES-256` counters Grover's speedup.
+**Concept Review:** NIST standardized lattice-based ML-KEM and ML-DSA against quantum factoring/discrete-log threats, while AES-256 mitigates Grover's speedup.
 
 </details>
 
@@ -1765,85 +1758,85 @@ What critical flaw exists in this VPN tunnel?
 
 **Q120.** Review this wireless site-survey alert log:
 ```text
-SSID: Corp-WiFi   BSSID: 00:11:22:33:44:55  Ch: 6   Security: WPA3-Enterprise  RSSI: -68 dBm
-SSID: Corp-WiFi   BSSID: DE:AD:BE:EF:AA:01  Ch: 11  Security: Open (No Auth)   RSSI: -34 dBm
-ALERT: Deauthentication frame burst detected targeting Corp-WiFi clients
+SSID: Corp-WiFi   BSSID: 00:11:22:33:44:55  Ch: 6   Security: WPA2-PSK (legit)
+SSID: Corp-WiFi   BSSID: de:ad:be:ef:11:22  Ch: 6   Security: Open     (alert!)
+Event: 640 unauthenticated 802.11 Deauth frames/min observed
 ```
-What threat is active, and which two controls neutralize it?
-- A) **Evil Twin + Deauth attack** — enforce mandatory **`802.11w` PMF** and monitor via **WIDS/WIPS**
-- B) Normal DNS zone transfer — add a PTR record
-- C) DHCP starvation — enable Telnet
-- D) SQL injection — add prepared statements
+What is happening, and which **TWO** controls defend best?
+- A) Co-channel reflection; hide SSID labels and switch to legacy WEP
+- B) Normal roaming handoff; disable encryption and widen channel spacing
+- C) Wired DHCP starvation; enable Telnet management and lower leases
+- D) Evil Twin with deauth burst; enforce 802.11w PMF and WIDS/WIPS alerts
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Rogue clone SSIDs with deauth bursts require mandatory `802.11w` PMF and WIDS/WIPS.
+**Concept Review:** An unauthorized AP mimicking Corp-WiFi paired with deauth bursts indicates an Evil Twin; 802.11w PMF protects management frames while WIDS alerts.
 
 </details>
 
-**Q121.** Which **WPA3-Personal** handshake stops passive capture followed by offline dictionary cracking and provides forward secrecy?
-- A) **SAE (Simultaneous Authentication of Equals / Dragonfly)**
-- B) WEP Shared Key (`24-bit IV`)
-- C) Deprecated TKIP
-- D) Unencrypted captive portal
+**Q121.** Which WPA3-Personal handshake stops passive capture followed by offline dictionary cracking and provides forward secrecy?
+- A) WEP Shared Key exchange using 24-bit static IVs
+- B) Deprecated TKIP dynamic wrapper over legacy RC4
+- C) Unauthenticated captive-portal web login screen
+- D) SAE (Simultaneous Authentication of Equals / Dragonfly)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** WPA3-Personal uses interactive forward-secret SAE to block offline dictionary cracking.
+**Concept Review:** SAE replaces WPA2's static 4-way PSK handshake with an interactive forward-secret exchange resistant to offline guessing.
 
 </details>
 
-**Q122.** Why must **WPA2/3-Enterprise (`802.1X` / RADIUS / `EAP-TLS`)** replace shared passphrases for corporate staff?
-- A) Unique per-user/device certificates enable instant revocation after staff turnover and eliminate shared-secret risk
-- B) Shared passphrases automatically use quantum encryption
-- C) `EAP-TLS` removes the need for access points
-- D) Shared PSKs cannot run on `5 GHz`
+**Q122.** Why must WPA2/3-Enterprise (`802.1X` / RADIUS / `EAP-TLS`) replace shared passphrases for corporate staff?
+- A) EAP-TLS eliminates all managed access points from campus ceilings
+- B) Shared passphrases prohibit connections across 5 GHz spectrum bands
+- C) Per-user certificates allow instant revocation and remove shared secrets
+- D) Enterprise SSIDs automatically encrypt wired LAN switches downstream
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Per-device `EAP-TLS` certificates support individual revocation and avoid shared-PSK risk.
+**Concept Review:** Individual credentials or certificates provide accountability and clean revocation during staff turnover without rotating everyone's key.
 
 </details>
 
-**Q123.** Which three **`2.4 GHz` Wi-Fi channels** do not overlap and prevent co-channel interference?
-- A) **`1`, `6`, and `11`**
-- B) `1`, `2`, and `3`
-- C) `4`, `8`, and `12`
-- D) `2`, `5`, and `9`
+**Q123.** Which three `2.4 GHz` Wi-Fi channels avoid overlapping spectrum and eliminate adjacent-channel interference in standard deployments?
+- A) Channels 2, 5, and 9
+- B) Channels 1, 6, and 11
+- C) Channels 4, 8, and 12
+- D) Channels 1, 2, and 3
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Channels `1`, `6`, and `11` minimize overlap across the `2.4 GHz` Wi-Fi spectrum.
+**Concept Review:** Spacing 2.4 GHz access points 25 MHz apart across channels 1, 6, and 11 prevents spectral overlap and adjacent-channel interference.
 
 </details>
 
-**Q124.** Which open-hotspot standard encrypts public coffee-shop Wi-Fi traffic automatically without requiring users to type a passphrase?
-- A) **`OWE` (Opportunistic Wireless Encryption)**
-- B) Legacy `WEP`
-- C) Hidden SSID broadcasting
-- D) Disabled wireless radios
+**Q124.** An enterprise deploys AI-assisted WIDS telemetry to learn normal RF client density, RSSI ranges, and AP vendor fingerprints across floors. Which wireless threat does this baseline catch fastest?
+- A) Over-permissive IAM wildcard policies inside cloud accounts
+- B) Spoofed Evil Twin APs exhibiting subtle RSSI or beacon anomalies
+- C) Outdated kernel packages missed during unauthenticated scans
+- D) Unencrypted database SQL syntax flaws on internal API hosts
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** OWE encrypts open hotspot links opportunistically without requiring shared passphrases.
+**Concept Review:** RF anomaly modeling identifies rogue or spoofed transmitters deviating from expected signal strength, timing, and hardware profiles.
 
 </details>
 
-**Q125.** Match the three Bluetooth attacks from **lowest** to **highest** severity:
-- A) **Bluejacking** (unsolicited spam) -> **Bluesnarfing** (data theft) -> **Bluebugging** (remote device control)
-- B) Bluebugging -> Bluejacking -> Bluesnarfing
-- C) Bluesnarfing -> Bluebugging -> Bluejacking
-- D) All three are harmless message pushes
+**Q125.** Match the three classic Bluetooth attacks from lowest to highest severity:
+- A) Bluebugging (spam) -> Bluesnarfing (theft) -> Bluejacking (control)
+- B) Bluesnarfing (spam) -> Bluejacking (theft) -> Bluebugging (control)
+- C) Bluejacking (theft) -> Bluebugging (spam) -> Bluesnarfing (control)
+- D) Bluejacking (spam) -> Bluesnarfing (data theft) -> Bluebugging (control)
 
 <details>
 <summary><b>🔍 View Answer</b></summary>
 
-**Concept Review:** Bluetooth impact escalates from Bluejacking (spam) to Bluesnarfing (theft) to Bluebugging (control).
+**Concept Review:** Bluetooth impact escalates from unsolicited messages (Bluejacking) to unauthorized data extraction (Bluesnarfing) to remote control (Bluebugging).
 
 </details>
 
@@ -1857,7 +1850,7 @@ What threat is active, and which two controls neutralize it?
 
 <div align="center">
 
-**[🏠 CEH v13 Hub](./README.md) • [📘 Complete Master Lesson](./CEHv13_COMPLETE_MASTER_LESSON.md) • [🎯 Exam Pattern & 50 MCQs](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🗺️ Cyber-Blog Root](../README.md)**
+**[🏠 CEH v13 Hub](./README.md) • [📘 Complete Master Lesson](./CEHv13_COMPLETE_MASTER_LESSON.md) • [🧪 Mock Exam Set 2 (125 Qs)](./CEHv13_MOCK_SET_2_125Q.md) • [🎯 Exam Pattern & 50 MCQs](./CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [🗺️ Cyber-Blog Root](../README.md)**
 
 *Original Educational Content Only — Never test systems without prior written authorization.*
 
