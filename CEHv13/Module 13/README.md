@@ -1,243 +1,231 @@
 <div align="center">
 
-![CEH v13 Module 13 Banner](./images/banner.jpg)
-![CEH v13 Module 13 Card](./images/module_card.png)
+![CEH v13 Module 13 Banner](../images/banners/module_13_banner.jpg)
 
 # 🛡️ CEH v13 — Module 13: Hacking Web Servers
-### Certified Ethical Hacker (CEH) Exam Notes • Apache, Nginx & IIS • Misconfiguration Attacks • WebDAV Exploitation • HTTP Request Smuggling • Hardening & DMZ Architecture
+### Phase 3 (Web, Wireless & Modern Tech) • Blueprint Domain 5 (14% | ~18 Qs) • 312-50 & CEH Practical
 
-[![Certification](https://img.shields.io/badge/Certification-CEH%20v13%20(ANSI%2017024)-0078D4?style=for-the-badge&logo=shield)](https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/)
-[![EC-Council](https://img.shields.io/badge/Exam%20Code-312--50-red?style=for-the-badge&logo=target)](https://www.eccouncil.org/)
-[![Track](https://img.shields.io/badge/Module-13%20of%2020-success?style=for-the-badge&logo=git)](../README.md)
-[![Status](https://img.shields.io/badge/Focus-Exam%20Oriented%20%7C%20Production%20Grade-blueviolet?style=for-the-badge)](./README.md)
+[![Module](https://img.shields.io/badge/Module-13%20of%2020-10b981?style=for-the-badge)](../README.md)
+[![Phase](https://img.shields.io/badge/Phase-3%20%7C%20Web%20%26%20Modern-06b6d4?style=for-the-badge)](../README.md)
+[![Domain](https://img.shields.io/badge/Blueprint-Domain%205-6366f1?style=for-the-badge)](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md)
+[![Exam](https://img.shields.io/badge/Exam-312--50-ef4444?style=for-the-badge)](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md)
 
 <p align="center">
-  <b>Authoritative, exam-oriented study guide and reference architecture for CEH v13 Module 13: Hacking Web Servers. Covers web server architecture (Apache, Nginx, Microsoft IIS), web server misconfigurations (directory traversal, exposed management consoles), WebDAV exploitation and dangerous HTTP methods (PUT, DELETE, OPTIONS), HTTP Request Smuggling mechanics (CL.TE / TE.CL desync), web cache poisoning, 5-phase web attack methodology (Nikto, Gobuster, WhatWeb), and enterprise server hardening.</b>
+  <b>Plain-English, exam-focused guide to web server architecture, HTTP protocol mechanics, common server-layer weaknesses, and defense-in-depth hardening for Apache, Nginx, Microsoft IIS, reverse proxies, and CDNs. Learn how misconfigurations and parser mismatches create exposure—and how defenders close those gaps before deployment.</b>
 </p>
 
-[📖 Module Hub](../README.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2013%20-%20Hacking%20Web%20Servers.pdf) • [🔒 GitHub Security & DevSecOps](../../GitHub_Security/README.md) • [🗺️ Knowledge Base Index](../../README.md)
+[📖 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2013%20-%20Hacking%20Web%20Servers.pdf) • [🏠 Repo Root](../../README.md)
 
 </div>
 
 ---
 
-## 📋 Table of Contents
-
-- [1. Web Server Architecture & Threat Surface](#1-web-server-architecture--threat-surface)
-  - [Web Server Components: Daemons, Document Roots & Connectors](#web-server-components-daemons-document-roots--connectors)
-  - [Open Source vs. Proprietary Architectures (Apache, Nginx, IIS)](#open-source-vs-proprietary-architectures-apache-nginx-iis)
-  - [Root Causes of Web Server Breaches](#root-causes-of-web-server-breaches)
-- [2. Web Server Attack Vectors & Exploitation](#2-web-server-attack-vectors--exploitation)
-  - [Web Server Misconfigurations (Directory Listing, Default Creds)](#web-server-misconfigurations-directory-listing-default-creds)
-  - [Directory Traversal Attacks (Dot-Dot-Slash `../`)](#directory-traversal-attacks-dot-dot-slash-)
-  - [WebDAV Exploitation & Dangerous HTTP Methods (`PUT`, `DELETE`)](#webdav-exploitation--dangerous-http-methods-put-delete)
-  - [HTTP Request Smuggling (CL.TE & TE.CL Desynchronization)](#http-request-smuggling-clte--tecl-desynchronization)
-  - [Web Cache Poisoning & DNS Server Hijacking](#web-cache-poisoning--dns-server-hijacking)
-- [3. The 5-Phase Web Server Attack Methodology](#3-the-5-phase-web-server-attack-methodology)
-  - [Phase 1: Information Gathering & Fingerprinting (WhatWeb, Netcraft)](#phase-1-information-gathering--fingerprinting-whatweb-netcraft)
-  - [Phase 2: Web Server Enumeration & Directory Busting (Gobuster)](#phase-2-web-server-enumeration--directory-busting-gobuster)
-  - [Phase 3: Vulnerability Scanning (Nikto)](#phase-3-vulnerability-scanning-nikto)
-  - [Phase 4: Exploitation & Webshell Deployment](#phase-4-exploitation--webshell-deployment)
-  - [Phase 5: Post-Exploitation & Privilege Escalation](#phase-5-post-exploitation--privilege-escalation)
-- [4. Web Server Hardening & Defensive Engineering](#4-web-server-hardening--defensive-engineering)
-  - [Disabling Dangerous HTTP Methods & Directory Indexes](#disabling-dangerous-http-methods--directory-indexes)
-  - [Suppressing Server Banners: Apache, Nginx, and IIS](#suppressing-server-banners-apache-nginx-and-iis)
-  - [Demilitarized Zone (DMZ) Architecture & Least Privilege Isolation](#demilitarized-zone-dmz-architecture--least-privilege-isolation)
-- [🧠 Master CEH Web Server Attack Methodology Flowchart](#-master-ceh-web-server-attack-methodology-flowchart)
-- [🎯 High-Value CEH Exam Distinctions to Memorize](#-high-value-ceh-exam-distinctions-to-memorize)
-
----
-
 > [!TIP]
-> **💡 In Simple Words — What Module 13 Is Really About:**  
-> Notice the difference between **Module 13 (Web Servers)** and **Module 14 (Web Applications)**: **Module 13 attacks the building itself** (Apache, Nginx, IIS configuration), whereas Module 14 attacks the software inside!  
-> - **Default Settings & Directory Traversal:** Servers left with folder browsing ON, default `admin:admin` consoles (`/manager/html`), or `../../../../etc/passwd` flaws letting attackers climb out of `/var/www/html`.  
-> - **WebDAV (`PUT` / `MOVE`):** Leaving file-collaboration verbs enabled lets attackers `PUT` a harmless `.txt` file, rename it to `shell.php` with `MOVE`, and execute server commands!  
-> - **HTTP Request Smuggling (`CL.TE` / `TE.CL`):** When the front-end security guard counts parcel length by *weight* (`Content-Length`) while the back-end warehouse counts by *boxes* (`Transfer-Encoding`), attackers hide a secret second request inside the leftover bytes!
+> **💡 In Simple Words — What Module 13 Is Really About**
+> If a website is a restaurant, **Module 13 (Web Servers)** is the **building, doors, locks, and plumbing** (Apache, Nginx, IIS, proxies, CDNs), while **Module 14 (Web Applications)** is the **kitchen workflow and software inside**. Most real-world server compromises do not need exotic zero-days—they come from open back doors like directory listing, forgotten backup files, default admin logins, unnecessary HTTP methods, or a proxy and back-end server disagreeing on where one HTTP message ends and the next begins.
 
-# 1. Web Server Architecture & Threat Surface
+## Exam Blueprint Snapshot
 
-## Web Server Components: Daemons, Document Roots & Connectors
+| Field | CEH v13 Detail |
+| :--- | :--- |
+| **Blueprint Domain** | **Domain 5: Web Application Hacking** |
+| **Exam Weight** | **`14% | ~18 Qs`** (shared across Modules 13, 14, and 15) |
+| **Primary Exam Targets** | `312-50` Knowledge Exam & CEH Practical |
+| **Core Focus Areas** | Web server architectures, HTTP status codes & methods, misconfigurations, WebDAV, request smuggling, methodology, auditing tools, hardening & DMZ isolation |
 
-A web server is a combination of physical hardware, operating system, and software daemon designed to serve hypermedia documents (HTML, CSS, JS, media) and process dynamic server-side scripts over HTTP/HTTPS:
+## Table of Contents
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│                         WEB SERVER ARCHITECTURAL LAYERS                          │
-├──────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                  │
-│   [INTERNET CLIENTS] ──► [PORT 80 / 443 INGRESS]                                 │
-│                                │                                                 │
-│                                ▼                                                 │
-│   ┌──────────────────────────────────────────────────────────────────────────┐   │
-│   │ WEB SERVER DAEMON (Apache / Nginx / IIS)                                 │   │
-│   │ ├── HTTP Parser & SSL/TLS Termination                                    │   │
-│   │ ├── Document Root (/var/www/html or C:\inetpub\wwwroot)                  │   │
-│   │ └── Modules (mod_rewrite, mod_ssl, mod_dav)                              │   │
-│   └────────────────────────────┬─────────────────────────────────────────────┘   │
-│                                │                                                 │
-│                                ▼                                                 │
-│   ┌──────────────────────────────────────────────────────────────────────────┐   │
-│   │ APPLICATION RUNTIME & CONNECTORS (PHP-FPM, Node.js, ASP.NET, Tomcat)     │   │
-│   └────────────────────────────┬─────────────────────────────────────────────┘   │
-│                                │                                                 │
-│                                ▼                                                 │
-│   ┌──────────────────────────────────────────────────────────────────────────┐   │
-│   │ BACKEND DATABASE TIER (MySQL, PostgreSQL, Microsoft SQL Server)          │   │
-│   └──────────────────────────────────────────────────────────────────────────┘   │
-│                                                                                  │
-└──────────────────────────────────────────────────────────────────────────────────┘
-```
+- [Exam Blueprint Snapshot](#exam-blueprint-snapshot)
+- [1. Web Server Architecture & Edge Components](#1-web-server-architecture--edge-components)
+- [2. HTTP Request & Response Anatomy & Status Codes](#2-http-request--response-anatomy--status-codes)
+- [3. Web Server Attack Vectors & Core Risks](#3-web-server-attack-vectors--core-risks)
+- [4. Web Server Assessment Methodology](#4-web-server-assessment-methodology)
+- [5. Auditing & Hardening Tools Overview](#5-auditing--hardening-tools-overview)
+- [CEH v13 AI Perspective](#ceh-v13-ai-perspective)
+- [Defense, Hardening & Detection Engineering](#defense-hardening--detection-engineering)
+- [High-Yield Exam Traps & Quick Distinctions](#high-yield-exam-traps--quick-distinctions)
+- [Practice Check (3 Original 312-50-Style Questions)](#practice-check-3-original-312-50-style-questions)
+- [Related Repository Resources](#related-repository-resources)
 
-## Open Source vs. Proprietary Architectures (Apache, Nginx, IIS)
-| Web Server | Platform & Licensing | Process Model | Key CEH Security Notes |
-|---|---|---|---|
-| **Apache HTTPD** | Cross-platform (Open Source) | Multi-Process / Worker (`httpd`, `www-data`) | Uses `.htaccess` per-directory overrides; hide banner with `ServerTokens Prod` & `ServerSignature Off`. |
-| **Nginx** | Cross-platform (Open Source) | Asynchronous Event-Driven | High concurrency reverse proxy; suppress version via `server_tokens off;`. |
-| **Microsoft IIS** | Windows Server (Proprietary) | Worker Processes (`w3wp.exe`, `IIS_IUSRS`) | Deep ASP.NET & Active Directory integration; legacy metabase, short-filename (`~1`), and WebDAV risks. |
+![CEH v13 Module 13 Quick-Revision Card](../images/cards/module_13_card.png)
 
 ---
 
-## Root Causes of Web Server Breaches
+## 1. Web Server Architecture & Edge Components
 
-1. **Software Vulnerabilities:** Unpatched zero-day or N-day vulnerabilities in the web server binary (e.g., Apache path traversal CVE-2021-41773).
-2. **Configuration Errors:** Directory indexing left enabled, debug endpoints exposed, default credentials on management panels (e.g., Tomcat Manager `admin:admin`).
-3. **Improper File Permissions:** Web process (`www-data`) granted write permissions to system directories or executing with `root` privileges.
-
----
-
-# 2. Web Server Attack Vectors & Exploitation
-
-## Web Server Misconfigurations (Directory Listing, Default Creds)
-Leaving `Options +Indexes` enabled exposes backup `.zip`/`.sql` dumps directly to crawlers, while exposed diagnostic consoles (`/server-status`, Apache Tomcat `/manager/html` with `tomcat:s3cret`) allow instant malicious `.war` webshell deployment.
-
-## Directory Traversal Attacks (Dot-Dot-Slash `../`)
-
-Directory traversal exploits insufficient validation of user-supplied input in file path parameters, allowing an attacker to navigate outside the document root into the underlying operating system file system:
-
-```text
-# Linux: Retrieve system password hashes
-http://target.com/view.php?page=../../../../etc/passwd
-
-# Windows: Retrieve boot configuration
-http://target.com/view.php?page=..\..\..\..\boot.ini
-```
-
----
-
-## WebDAV Exploitation & Dangerous HTTP Methods (`PUT`, `DELETE`)
-
-**Web Distributed Authoring and Versioning (WebDAV)** is an extension to HTTP that permits clients to edit and manage files collaboratively on a remote server.
-* **Dangerous HTTP Methods:**
-  * **`OPTIONS`:** Informs the client which HTTP methods are supported by the server.
-  * **`PUT`:** Allows the client to upload an arbitrary file directly to the web root.
-  * **`DELETE`:** Allows the client to delete files from the server.
-  * **`MOVE` / `COPY`:** Allows renaming or relocating files on disk.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│                        WEBDAV WEBSHELL DEPLOYMENT SEQUENCE                       │
-├──────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                  │
-│   1. Attacker queries allowed methods:                                           │
-│      curl -i -X OPTIONS http://target.com/webdav/                                │
-│      Server replies: Allow: GET, POST, OPTIONS, PUT, DELETE, MOVE                │
-│                                                                                  │
-│   2. Attacker uploads text file via PUT:                                         │
-│      curl -T webshell.txt http://target.com/webdav/webshell.txt                  │
-│      Server replies: 201 Created                                                 │
-│                                                                                  │
-│   3. Attacker renames text file to executable script via MOVE:                   │
-│      curl -X MOVE --header "Destination:http://target.com/webdav/shell.php"     │
-│           http://target.com/webdav/webshell.txt                                  │
-│                                                                                  │
-│   4. Attacker navigates to http://target.com/webdav/shell.php -> RCE Shell!      │
-│                                                                                  │
-└──────────────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## HTTP Request Smuggling (CL.TE & TE.CL Desynchronization)
-
-HTTP Request Smuggling occurs when a front-end reverse proxy (e.g., Cloudflare, Nginx) and a back-end web server interpret request boundaries differently when handling ambiguous HTTP headers:
-* **`Content-Length` (CL):** Specifies request body size in exact bytes.
-* **`Transfer-Encoding: chunked` (TE):** Specifies request body is delivered in chunks.
-
-```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│                 HTTP REQUEST SMUGGLING (CL.TE) DESYNCHRONIZATION                 │
-├──────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                  │
-│   [FRONT-END PROXY] (Uses Content-Length):                                       │
-│   Reads the entire 13-byte packet and forwards it to backend as 1 request.       │
-│                                                                                  │
-│   [BACK-END SERVER] (Uses Transfer-Encoding):                                    │
-│   Reads the 0-byte terminating chunk... and treats the remaining trailing bytes  │
-│   as the BEGINNING OF THE NEXT INCOMING USER'S REQUEST!                          │
-│                                                                                  │
-│   Attacker steals the next user's session cookies or poisons their cache!        │
-│                                                                                  │
-└──────────────────────────────────────────────────────────────────────────────────┘
-```
-
-## Web Cache Poisoning & DNS Server Hijacking
-* **Web Cache Poisoning:** Attackers inject malicious unkeyed HTTP headers (e.g., `X-Forwarded-Host: evil.com`) into a cached page response so the CDN/reverse proxy saves the poisoned malicious script and serves it to thousands of victims!
-* **DNS Server Hijacking:** Modifying authoritative DNS records (`A` / `CNAME`) at the registrar or via cache poisoning to redirect legitimate visitors to an attacker's rogue mirror web server.
-
----
-
-# 3. The 5-Phase Web Server Attack Methodology
+Modern web delivery separates edge traffic handling, static/dynamic serving, application logic, and data storage so a compromise at one layer does not expose everything behind it.
 
 ```mermaid
-flowchart TD
-    P1["1. Information Gathering<br>WhatWeb, Netcraft, Nmap -sV"] --> P2["2. Web Server Enumeration<br>Gobuster, Feroxbuster, OPTIONS check"]
-    P2 --> P3["3. Vulnerability Scanning<br>Nikto, OpenVAS, Acunetix"]
-    P3 --> P4["4. Exploitation<br>WebDAV PUT, Webshell, RCE"]
-    P4 --> P5["5. Post-Exploitation<br>Privilege Escalation, Persistence"]
-
-    style P1 fill:#0f172a,stroke:#3b82f6,color:#fff
-    style P2 fill:#082f49,stroke:#06b6d4,color:#fff
-    style P3 fill:#1e1b4b,stroke:#ef4444,stroke-width:2px,color:#fff
-    style P4 fill:#b91c1c,stroke:#f87171,stroke-width:2px,color:#fff
-    style P5 fill:#064e3b,stroke:#22c55e,stroke-width:2px,color:#fff
+flowchart LR
+    Client["Client Browser / API"] --> CDN["CDN & Edge Cache"]
+    CDN --> Proxy["Reverse Proxy / WAF / TLS Edge"]
+    Proxy --> Server["Web Server (Apache / Nginx / IIS)"]
+    Server --> App["App Runtime (PHP-FPM / Node / .NET / Tomcat)"]
+    App --> DB["Database Tier (Private Subnet)"]
 ```
 
-## Phase 1: Information Gathering & Fingerprinting (WhatWeb, Netcraft)
-Identify web server vendor, patch version, SSL certs, and backend frameworks (`whatweb http://target.com`, Netcraft site reports, `curl -I`).
+### Core Server & Edge Comparison
 
-## Phase 2: Web Server Enumeration & Directory Busting (Gobuster)
-Discover hidden admin panels, `/backup/` folders, and `.git` directories (`gobuster dir -u http://target.com -w common.txt`).
+| Component | Platform / Role | Concurrency / Architecture | Key Security & Exam Notes |
+| :--- | :--- | :--- | :--- |
+| **Apache HTTPD** | Cross-platform (Open Source) | Multi-process / multi-thread MPMs | Uses `.htaccess` per-directory rules; hide versions with `ServerTokens Prod` and `ServerSignature Off`. |
+| **Nginx** | Cross-platform (Open Source) | Asynchronous event-driven | Excels at high-concurrency serving and reverse proxying; hide versions with `server_tokens off;`. |
+| **Microsoft IIS** | Windows Server (Proprietary) | Worker processes (`w3wp.exe`, `IIS_IUSRS`) | Tight ASP.NET and AD integration; audit WebDAV, Request Filtering, legacy short names, and headers. |
+| **Reverse Proxy** | Edge / DMZ intermediary | Terminates client TLS, forwards internally | Centralizes routing, compression, and header normalization; watch for parser mismatch with back-ends. |
+| **CDN** | Globally distributed edge | Caches static/dynamic responses near users | Absorbs volumetric traffic and hides origin IP; requires strict cache-key rules to stop cache poisoning. |
 
-## Phase 3: Vulnerability Scanning (Nikto)
-Run automated CGI, default-file, and dangerous-header scans (`nikto -h http://target.com -Tuning 123bde`).
+### Why Web Servers Get Compromised
 
-## Phase 4: Exploitation & Webshell Deployment
-Leverage WebDAV `PUT`/`MOVE`, Tomcat default logins, or known Apache/IIS CVEs to upload an interactive web shell or trigger a reverse shell.
-
-## Phase 5: Post-Exploitation & Privilege Escalation
-Pivot from the unprivileged web daemon account (`www-data` / `IIS_IUSRS`) via local kernel exploits, config password theft (`wp-config.php`), or sudo abuse to gain `root` / `SYSTEM`.
-
-### Essential Tool Commands for the Exam
-```bash
-# 1. Fingerprint web server technologies
-whatweb http://target.com
-
-# 2. Directory brute-forcing using Gobuster
-gobuster dir -u http://target.com -w /usr/share/wordlists/dirb/common.txt
-
-# 3. Comprehensive web server vulnerability scan with Nikto
-nikto -h http://target.com -Tuning 123bde -o nikto_report.html
-```
+1. **Software flaws:** Unpatched server daemons or modules exposing known vulnerabilities (for example, historical Apache path-handling flaws such as CVE-2021-41773).
+2. **Misconfigurations:** Directory listing left enabled, exposed admin dashboards, forgotten backups, or default credentials on management consoles.
+3. **Excessive privileges:** Running the web process with elevated OS rights or allowing write access across the document root and system directories.
 
 ---
 
-# 4. Web Server Hardening & Defensive Engineering
+## 2. HTTP Request & Response Anatomy & Status Codes
 
-## Disabling Dangerous HTTP Methods & Directory Indexes
-Configure web servers to reject unnecessary verbs (`PUT`, `DELETE`, `TRACE`, `MOVE`) and disable directory browsing (`Options -Indexes`):
+HTTP is a plain-text (or TLS-wrapped) request/response protocol. Web server assessments focus heavily on start lines, headers, methods, and status codes.
+
+### Message Structure
+
+```mermaid
+flowchart TB
+    subgraph Req["HTTP Request"]
+        RL["Request Line: Method + Path + Version"]
+        RH["Headers: Host, Content-Length, Transfer-Encoding, Cookie"]
+        RB["Optional Body: Form / JSON Payload"]
+        RL --> RH --> RB
+    end
+    subgraph Resp["HTTP Response"]
+        SL["Status Line: Version + Status Code + Reason"]
+        SH["Headers: Server, Set-Cookie, Location, Cache-Control, CSP"]
+        SB["Body: HTML, JSON, Asset, or Error Page"]
+        SL --> SH --> SB
+    end
+    Req --> Resp
+```
+
+### Key HTTP Methods for Module 13
+
+| Method | Purpose | Exam / Security Significance |
+| :--- | :--- | :--- |
+| **`GET` / `HEAD`** | Retrieve resource / headers only | `HEAD` is useful for fast banner and header auditing without downloading bodies. |
+| **`POST`** | Submit data to a handler | Standard for forms and APIs; validate size, type, and authentication server-side. |
+| **`OPTIONS`** | List supported HTTP verbs | First indicator of whether risky authoring methods are left enabled on a path. |
+| **`PUT` / `DELETE`** | Create, replace, or remove resources | High risk if exposed without strict authentication (commonly tied to WebDAV). |
+| **`MOVE` / `COPY`** | Relocate or rename stored items | WebDAV extensions; risky if unauthenticated file upload + rename is allowed. |
+| **`TRACE`** | Echo received request back | Should be disabled to reduce diagnostic disclosure and legacy header-exposure risks. |
+
+### High-Yield HTTP Status Codes (1xx–5xx)
+
+| Class | Code(s) | Meaning | Assessment / Hardening Clue |
+| :---: | :--- | :--- | :--- |
+| **1xx** | `100`, `101` | Informational (`Continue`, `Switching Protocols`) | `101` appears during WebSocket or protocol upgrades. |
+| **2xx** | `200`, `201`, `204` | Success (`OK`, `Created`, `No Content`) | `201` after `PUT` indicates unintended write capability. |
+| **3xx** | `301`, `302`, `304`, `307` | Redirection (`Moved`, `Found`, `Not Modified`) | Inspect redirect targets and cache behavior; verify HTTP→HTTPS redirects. |
+| **4xx** | `400`, `401`, `403`, `404`, `405` | Client Errors (`Bad Request`, `Unauthorized`, `Forbidden`, `Not Found`, `Method Not Allowed`) | `403` confirms a path exists but is restricted; `405` confirms a verb is blocked. |
+| **5xx** | `500`, `502`, `503`, `504` | Server Errors (`Internal`, `Bad Gateway`, `Unavailable`, `Gateway Timeout`) | Verbose `500` pages leak stack traces; `502`/`504` expose proxy-to-origin issues. |
+
+---
+
+## 3. Web Server Attack Vectors & Core Risks
+
+### Misconfigurations, Exposure & Protocol Attacks
+
+| Vector | How It Works (Conceptual) | Primary Impact | Core Mitigation |
+| :--- | :--- | :--- | :--- |
+| **Default Files & Credentials** | Sample apps, installer pages, or unchanged admin logins (e.g., app-server manager consoles) left online | Unauthorized administration | Remove sample files; rotate defaults; restrict admin UIs to internal VPN/allowlists. |
+| **Exposed `.git` / `.bak` / Admin Panels** | Version-control metadata, backup archives, or internal status endpoints left inside web root | Source code, config, and secret disclosure | Exclude metadata/backups from web root; block dotfiles; authenticate diagnostic routes. |
+| **Directory Listing** | Auto-indexing enabled when no default index file exists | Reveals filenames, logs, and archive locations | Disable indexing (`Options -Indexes`, `autoindex off;`, IIS Directory Browsing off). |
+| **Directory Traversal** | Untrusted file paths use relative parent-directory segments to escape the document root | Unauthorized reading of OS or app files | Canonicalize paths, reject parent segments, confine reads to an allowlisted root. |
+| **WebDAV Abuse** | Collaborative HTTP extensions (`PUT`, `DELETE`, `MOVE`, `COPY`) left writable | Arbitrary file placement, modification, or deletion | Disable WebDAV if unused; otherwise enforce auth, TLS, and non-executable storage. |
+| **HTTP Response Splitting** | Unsanitized line-break characters (CR/LF) inserted into response headers | Header injection, forced redirects, cache pollution | Reject CR/LF in header values; use framework APIs that encode headers safely. |
+| **HTTP Request Smuggling (`CL.TE` / `TE.CL`)** | Front-end proxy and back-end server disagree on `Content-Length` vs `Transfer-Encoding` | Request hijacking, auth bypass, cache pollution | Normalize framing, disable ambiguous dual headers, prefer HTTP/2 end-to-end. |
+| **Web Cache Poisoning** | Unkeyed HTTP headers alter a cached response served to later visitors | Persistent delivery of corrupted/malicious content | Audit cache keys; strip untrusted forwarding headers at the edge; vary carefully. |
+| **Server-Side Includes (SSI)** | Legacy HTML comment directives processed dynamically by the server | Unintended file inclusion or command execution | Disable SSI unless strictly required; never permit SSI on user-writable content. |
+| **Denial of Service (DoS)** | Connection exhaustion (slow headers/bodies) or heavy-endpoint flooding | Service unavailability for legitimate users | Rate limiting, strict header/body timeouts, CDN absorption, connection caps. |
+| **Unpatched CVEs** | Outdated web server binaries or third-party modules missing vendor fixes | Remote code execution or info disclosure | Automated patch cadence, inventory tracking, staging validation, WAF virtual patches. |
+
+### HTTP Request Smuggling: `CL.TE` vs `TE.CL`
+
+Request smuggling happens when a proxy and an origin server use **different rules** to measure the length of the same HTTP body over a reused connection.
+
+```mermaid
+flowchart LR
+    Msg["Ambiguous Request (Both CL & TE Present)"] --> FE["Front-End Proxy"]
+    FE -->|"CL.TE: Proxy uses Content-Length"| BE1["Back-End uses Transfer-Encoding"]
+    FE -->|"TE.CL: Proxy uses Transfer-Encoding"| BE2["Back-End uses Content-Length"]
+    BE1 --> Desync["Parser Desynchronization: Leftover bytes prefix the next user's request"]
+    BE2 --> Desync
+```
+
+- **`CL.TE`:** The front-end reads `Content-Length`, while the back-end prioritizes `Transfer-Encoding: chunked`.
+- **`TE.CL`:** The front-end reads `Transfer-Encoding: chunked`, while the back-end prioritizes `Content-Length`.
+- **Clean fix:** Reject requests containing both headers with `400 Bad Request`, avoid legacy HTTP/1.1 back-end reuse for untrusted traffic, or enforce strict HTTP/2 end-to-end normalization.
+
+---
+
+## 4. Web Server Assessment Methodology
+
+Authorized server assessments follow a repeatable sequence from passive discovery through verification and remediation.
+
+```mermaid
+flowchart LR
+    P1["1. Info Gathering & Fingerprinting"] --> P2["2. Mirroring & Content Discovery"]
+    P2 --> P3["3. Banner & Method Grabbing"]
+    P3 --> P4["4. Vulnerability Scanning"]
+    P4 --> P5["5. Hardening Audit & Reporting"]
+```
+
+1. **Information Gathering:** Map public hostnames, DNS records, CDN/proxy presence, TLS certificates, and exposed ports within scope.
+2. **Site Mirroring & Discovery:** Review reachable site structure, `robots.txt`, sitemaps, and accidentally exposed static assets or backup directories.
+3. **Banner & Method Grabbing:** Check HTTP response headers (`Server`, `X-Powered-By`), error pages, and permitted verbs (`OPTIONS`) to confirm software exposure.
+4. **Vulnerability Scanning:** Run authorized, rate-controlled web server checks for outdated software, default files, weak TLS ciphers, and missing headers.
+5. **Hardening Audit & Reporting:** Benchmark configurations against CIS Benchmarks, prioritize findings by business exposure, verify fixes, and document regression checks.
+
+---
+
+## 5. Auditing & Hardening Tools Overview
+
+| Tool / Standard | Primary Category | Authorized Assessment / Audit Use | CEH Exam Distinction |
+| :--- | :--- | :--- | :--- |
+| **Nikto** | Web server vuln scanner | Checks default files, risky configs, outdated versions, and dangerous headers | Dedicated **web server** misconfig scanner (not a full port scanner or app logic fuzzer). |
+| **Gobuster / Feroxbuster** | Content & path discovery | Finds hidden directories, backup files, and admin panels via wordlists | High-speed wordlist enumeration (Feroxbuster supports recursion by default). |
+| **Nmap (NSE)** | Port & script scanner | Identifies open web ports, service versions, HTTP headers, and safe TLS checks | Broad network scanner enhanced with targeted HTTP/TLS NSE scripts. |
+| **OpenSSL** | TLS inspection toolkit | Inspects certificate chains, expiry, protocol versions (TLS 1.2/1.3), and ciphers | Go-to CLI utility for validating transport encryption and HSTS behavior. |
+| **Burp Suite** | Intercepting HTTP proxy | Inspects raw requests/responses, header anomalies, redirects, and cache behavior | Essential manual tool for HTTP framing review and response verification. |
+| **CIS Benchmarks** | Hardening standard | Prescriptive checklists for Apache, Nginx, and IIS secure configuration | Authoritative baseline for compliance, least privilege, and repeatable audits. |
+
+---
+
+## CEH v13 AI Perspective
+
+- **Defensive AI advantages:** Machine-learning log analysis groups unusual HTTP status-code spikes, slow-connection anomalies, and repeated path-probing patterns far faster than static thresholds. AI assistants also help audit large Apache/Nginx/IIS configuration bundles for drift against CIS Benchmarks and summarize scan output into prioritized patch tickets.
+- **Emerging risks:** Attackers can use automation to correlate exposed banners, `.git` leaks, and newly published CVEs across large estates in minutes. Relying on banner hiding alone is never enough—patch automation and strict configuration enforcement remain mandatory.
+
+---
+
+## Defense, Hardening & Detection Engineering
+
+### Web Server Hardening Blueprint
+
+1. **Least-privilege service account:** Run Apache/Nginx/IIS under dedicated non-privileged accounts with zero shell login and read-only access to web assets.
+2. **Isolation (`chroot` / containers):** Confine the web daemon inside hardened containers or isolated root filesystems inside a **DMZ (screened subnet)** separated from internal LANs and databases.
+3. **Disable directory indexing & WebDAV:** Turn off auto-indexing globally and disable WebDAV plus unnecessary verbs (`PUT`, `DELETE`, `MOVE`, `TRACE`).
+4. **Strip revealing headers:** Suppress version details from `Server` and `X-Powered-By` headers and replace default error pages with generic messages.
+5. **Enforce TLS 1.3 + HSTS:** Disable SSL/TLS 1.0/1.1 and weak ciphers; redirect HTTP to HTTPS and advertise `Strict-Transport-Security`.
+6. **Deploy & tune a WAF:** Place a Web Application Firewall in front of origin servers to filter anomalous requests, enforce protocol compliance, and provide temporary virtual patches.
+7. **Centralized access/error log monitoring:** Forward logs off-host to a SIEM with immutable retention and alerts on error spikes, unusual verbs, or unauthorized file access.
+
+### Safe Hardening Snippets (Banner & Method Controls)
+
+**Apache HTTPD (suppress banners, disable indexing, restrict methods):**
+
 ```apache
-# Apache httpd.conf
+ServerTokens Prod
+ServerSignature Off
+Options -Indexes
+
 <Location "/">
     <LimitExcept GET POST HEAD>
         Require all denied
@@ -245,68 +233,98 @@ Configure web servers to reject unnecessary verbs (`PUT`, `DELETE`, `TRACE`, `MO
 </Location>
 ```
 
-## Suppressing Server Banners: Apache, Nginx, and IIS
-* **Apache:**
-  ```apache
-  ServerTokens Prod
-  ServerSignature Off
-  ```
-* **Nginx:**
-  ```nginx
-  server_tokens off;
-  ```
-* **Microsoft IIS:** Disable directory browsing and install URLScan / Request Filtering to strip the `Server` and `X-Powered-By` headers.
+**Nginx (suppress version banner, disable auto-indexing):**
 
-## Demilitarized Zone (DMZ) Architecture & Least Privilege Isolation
-* Isolate web servers in an external **Demilitarized Zone (DMZ)** separated by dual firewalls from internal corporate LANs and backend databases.
-* Run the web server process strictly under an unprivileged account (`www-data` or `IIS_IUSRS`) with zero write access to system directories.
-
----
-
-# 🧠 Master CEH Web Server Attack Methodology Flowchart
-
-```mermaid
-flowchart TD
-    Target["Web Server Target (Port 80/443)"] --> Fingerprint["Fingerprint Server Software (WhatWeb / Nikto)"]
-
-    Fingerprint --> CheckConfig{"Check Configuration Flaws"}
-
-    CheckConfig -- "WebDAV Enabled" --> DAV["Check OPTIONS: PUT / MOVE Allowed?"]
-    CheckConfig -- "Directory Listing On" --> Traverse["Browse Sensitive Directories & Logs"]
-    CheckConfig -- "Default Admin Portals" --> Tomcat["Bruteforce Tomcat / Webmin (/manager/html)"]
-    CheckConfig -- "Unpatched Server Binary" --> ExploitBin["Execute CVE Remote Code Execution"]
-
-    DAV --> UploadShell["Upload ASP / PHP Webshell"]
-    Tomcat --> UploadShell
-    ExploitBin --> Shell["Interactive Remote Reverse Shell"]
-    UploadShell --> Shell
-
-    Shell --> PrivEsc["Elevate Privileges from www-data to Root / SYSTEM"]
-
-    style Target fill:#0f172a,stroke:#3b82f6,color:#fff
-    style CheckConfig fill:#1e293b,stroke:#06b6d4,color:#fff
-    style Shell fill:#b91c1c,stroke:#f87171,stroke-width:2px,color:#fff
-    style PrivEsc fill:#064e3b,stroke:#22c55e,stroke-width:2px,color:#fff
+```nginx
+server_tokens off;
+autoindex off;
 ```
 
+**Microsoft IIS:** Disable Directory Browsing, remove unnecessary handler mappings/WebDAV features, and use Request Filtering to strip `Server` and `X-Powered-By` response headers.
+
+### High-Level Detection Alignment
+
+Monitor three core adversary themes in centralized web server telemetry (mapped conceptually to parent MITRE ATT&CK tactics: **Reconnaissance**, **Initial Access**, and **Impact**):
+
+- **Reconnaissance:** Spikes in `404`/`403` ratios across non-existent paths, repeated `OPTIONS` probes, or requests targeting backup and metadata filenames.
+- **Initial Access:** Unexpected `200`/`201` responses on management routes, write methods on static folders, or ambiguous `Content-Length` / `Transfer-Encoding` headers flagged by the proxy/WAF.
+- **Impact:** Sudden `502`/`503`/`504` surges, abnormal connection-duration distributions, or modified files detected by file-integrity monitoring inside the web root.
+
 ---
 
-# 🎯 High-Value CEH Exam Distinctions to Memorize
+## High-Yield Exam Traps & Quick Distinctions
 
-| Question / Concept | Correct Answer / Key Insight | Common Exam Distractor (Trap) |
-|---|---|---|
-| **HTTP method used to upload files** | **`PUT`** (Requires WebDAV or upload handler). | `POST` (Standard form submission, not raw file write). |
-| **HTTP method querying allowed methods** | **`OPTIONS`** | `GET` or `HEAD`. |
-| **Apache directive hiding version** | **`ServerTokens Prod`** and **`ServerSignature Off`**. | `HideServerVersion On`. |
-| **Web Server Vulnerability Scanner** | **Nikto** | Nmap (Nmap is port scanner, Nikto specializes in web servers). |
-| **Attack exploiting CL and TE headers** | **HTTP Request Smuggling** | Cross-Site Request Forgery (CSRF). |
-| **Directory Traversal String** | **`../`** (Linux) or **`..\`** (Windows). | `root/` or `admin/`. |
-| **Network isolation zone for Web Servers** | **DMZ (Demilitarized Zone)** | Intranet VLAN. |
+| Concept / Question | Correct CEH Answer / Key Insight | Common Exam Distractor (Trap) |
+| :--- | :--- | :--- |
+| **HTTP verb that checks allowed methods** | **`OPTIONS`** | `HEAD` (returns headers only, not allowed verb list). |
+| **HTTP verb commonly abused with WebDAV uploads** | **`PUT`** (paired with `MOVE` / `DELETE` risks) | `POST` (standard form submission). |
+| **Apache directives to minimize server banner info** | **`ServerTokens Prod`** and **`ServerSignature Off`** | Fictional directives like `HideBanner On`. |
+| **Primary web server misconfig scanner** | **Nikto** | Nmap alone (general network/port scanner first). |
+| **Proxy vs back-end `CL` / `TE` mismatch** | **HTTP Request Smuggling** (`CL.TE` / `TE.CL`) | Cross-Site Request Forgery (CSRF). |
+| **Header injection via unsanitized CR/LF** | **HTTP Response Splitting** | Directory Traversal. |
+| **Network zone for Internet-facing web servers** | **DMZ (Screened Subnet)** | Internal corporate LAN / database VLAN. |
+
+---
+
+## Practice Check (3 Original 312-50-Style Questions)
+
+**1. A reverse proxy forwards requests using `Content-Length`, while the origin server prioritizes `Transfer-Encoding: chunked` on the same persistent connection. Which vulnerability class results from this disagreement?**
+- A. Cross-Site Request Forgery (CSRF)
+- B. HTTP Request Smuggling (`CL.TE`)
+- C. Web Cache Deception
+- D. Directory Listing
+
+<details>
+<summary>Show Answer & Rationale</summary>
+
+**Answer: B — HTTP Request Smuggling (`CL.TE`).**
+Because the front-end uses `Content-Length` (CL) and the back-end uses `Transfer-Encoding` (TE), request boundaries desynchronize and trailing bytes can prefix the next user's request. Fix it by rejecting dual-header ambiguity and normalizing traffic (ideally HTTP/2 end-to-end).
+
+</details>
+
+**2. Which Apache HTTPD configuration pair minimizes version leakage in both HTTP response headers and default server-generated error footers?**
+- A. `ServerTokens Prod` and `ServerSignature Off`
+- B. `Options -Indexes` and `TraceEnable On`
+- C. `ServerVersion Minimal` and `HeaderError Off`
+- D. `AutoIndex Off` and `AllowOverride All`
+
+<details>
+<summary>Show Answer & Rationale</summary>
+
+**Answer: A — `ServerTokens Prod` and `ServerSignature Off`.**
+`ServerTokens Prod` limits the `Server` HTTP header to `Apache` without OS or version strings, and `ServerSignature Off` removes version footers from generated error and status pages.
+
+</details>
+
+**3. An organization runs a static documentation site on IIS and wants to reduce server-layer risk with least privilege and minimal attack surface. Which combination is MOST effective?**
+- A. Enable WebDAV, keep Directory Browsing on, and run under `SYSTEM`
+- B. Hide the `Server` header only while leaving default admin consoles public
+- C. Disable WebDAV and Directory Browsing, run an unprivileged worker identity inside a DMZ, enforce TLS 1.3 + HSTS, and centralize logs
+- D. Allow `PUT` and `DELETE` globally so auditors can inspect site changes
+
+<details>
+<summary>Show Answer & Rationale</summary>
+
+**Answer: C.**
+Combining attack-surface reduction (disabling WebDAV/indexing), least-privilege execution, network isolation (DMZ), strict transport security (TLS 1.3 + HSTS), and centralized monitoring provides true defense-in-depth—unlike security-by-obscurity header stripping alone.
+
+</details>
+
+---
+
+## Related Repository Resources
+
+- [📘 Module 12 — Evading IDS, Firewalls, and Honeypots](../Module%2012/README.md)
+- [📗 Module 14 — Hacking Web Applications](../Module%2014/README.md)
+- [🔒 GitHub Security & DevSecOps](../../GitHub_Security/README.md)
+- [🎯 CEH v13 Exam Pattern & Practice Questions](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md)
+- [📋 Module 13 Official PDF Reference](./CEHv13%20-%20Module%2013%20-%20Hacking%20Web%20Servers.pdf)
+- [📖 CEH v13 Module Hub](../README.md)
 
 ---
 
 <div align="center">
 
-<b>Next Module: [Module 14 — Hacking Web Applications](../Module%2014/README.md)</b> • <b>Previous Module: [Module 12 — Evading IDS, Firewalls, and Honeypots](../Module%2012/README.md)</b>
+[⬅️ Previous: Module 12](../Module%2012/README.md) | [📖 CEH Hub](../README.md) | [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) | [Next: Module 14 ➡️](../Module%2014/README.md)
 
 </div>

@@ -1,520 +1,415 @@
 <div align="center">
 
-![CEH v13 Module 05 Banner](./images/banner.jpg)
-![CEH v13 Module 05 Card](./images/module_card.png)
+![CEH v13 Module 05 Banner](../images/banners/module_05_banner.jpg)
 
 # 🛡️ CEH v13 — Module 05: Vulnerability Analysis
-### Certified Ethical Hacker (CEH) Exam Notes • Vulnerability Management Lifecycle • CVSS v3.1 & v4.0 Metrics • Assessment Solutions • Scanning Methodologies • Industry Toolchains • Reporting & Remediation
+### Foundations & Recon • Assessment Lifecycle • Scan Types • CVE / CWE / CPE / KEV / EPSS • CVSS v3.1 & v4.0 • Scanners & Patch SLAs
 
-[![Certification](https://img.shields.io/badge/Certification-CEH%20v13%20(ANSI%2017024)-0078D4?style=for-the-badge&logo=shield)](https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/)
-[![Exam Code](https://img.shields.io/badge/Exam%20Code-312--50-red?style=for-the-badge&logo=target)](https://www.eccouncil.org/)
-[![Track](https://img.shields.io/badge/Module-05%20of%2020-success?style=for-the-badge&logo=git)](../README.md)
-[![Status](https://img.shields.io/badge/Focus-Exam%20Oriented%20%7C%20Production%20Grade-blueviolet?style=for-the-badge)](./README.md)
+[![Module](https://img.shields.io/badge/Module-05%20of%2020-2ea44f?style=for-the-badge)](../README.md)
+[![Phase](https://img.shields.io/badge/Phase%201-Foundations%20%26%20Recon-0078D4?style=for-the-badge)](../README.md)
+[![Blueprint](https://img.shields.io/badge/Blueprint-Domain%203-orange?style=for-the-badge)](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md)
+[![Exam](https://img.shields.io/badge/Exam-312--50-red?style=for-the-badge)](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md)
 
 <p align="center">
-  <b>Authoritative, exam-oriented study guide and reference architecture for CEH v13 Module 05: Vulnerability Analysis. Covers the complete Vulnerability Management Lifecycle, assessment classifications, CVSS v3.1 and CVSS v4.0 quantitative scoring models, vulnerability research databases (CVE, NVD, CWE, CAPEC), scanner architectures (Tree-based vs. Inference-based), credentialed vs. non-credentialed interrogation, enterprise scanner toolchains (Nessus, OpenVAS, Qualys), false positive mitigation, and defensive remediation strategies.</b>
+  <b>Beginner-clear, exam-ready guide to CEH v13 Module 05: Vulnerability Analysis — how organizations systematically discover, classify, score, validate, and fix security weaknesses before attackers exploit them. Covers the 4-phase assessment lifecycle, scan architectures, industry databases (CVE, CWE, CPE, NVD, Exploit-DB, CISA KEV, EPSS), CVSS v3.1 and v4.0 scoring, false positives vs. false negatives, leading scanners, risk-based patch SLAs, and AI-driven prioritization.</b>
 </p>
 
-[📖 Module Hub](../README.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2005%20-%20Vulnerability%20Analysis.pdf) • [🧰 Nmap Masterclass](../../tools/Nmap/README.md) • [🗺️ Knowledge Base Index](../../README.md)
+[📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [📋 PDF Reference](./CEHv13%20-%20Module%2005%20-%20Vulnerability%20Analysis.pdf) • [🧰 Nmap Masterclass](../../tools/Nmap/README.md) • [🏠 Repo Root](../../README.md)
 
 </div>
 
 ---
 
-## 📋 Table of Contents
-
-- [1. Vulnerability Assessment Fundamentals](#1-vulnerability-assessment-fundamentals)
-  - [Definitions: Vulnerability vs. Threat vs. Risk](#definitions-vulnerability-vs-threat-vs-risk)
-  - [The Vulnerability Management Lifecycle (6 Critical Phases)](#the-vulnerability-management-lifecycle-6-critical-phases)
-  - [Vulnerability Research: Sources and Taxonomies](#vulnerability-research-sources-and-taxonomies)
-- [2. Vulnerability Classification & Root Causes](#2-vulnerability-classification--root-causes)
-  - [Root Causes of Vulnerabilities](#root-causes-of-vulnerabilities)
-  - [Vulnerability Classifications](#vulnerability-classifications)
-- [3. Vulnerability Scoring & Standards (CVSS, CVE, CWE, CAPEC)](#3-vulnerability-scoring--standards-cvss-cve-cwe-capec)
-  - [Common Vulnerability Scoring System (CVSS v3.1 Architecture)](#common-vulnerability-scoring-system-cvss-v31-architecture)
-  - [CVSS v4.0 Evolution: The Next Generation Framework](#cvss-v40-evolution-the-next-generation-framework)
-  - [CVE, CWE, and CAPEC: The Golden Triangle](#cve-cwe-and-capec-the-golden-triangle)
-  - [National Vulnerability Database (NVD) & Exploit-DB](#national-vulnerability-database-nvd--exploit-db)
-- [4. Vulnerability Assessment Solutions & Architecture](#4-vulnerability-assessment-solutions--architecture)
-  - [Product-Based vs. Service-Based Solutions](#product-based-vs-service-based-solutions)
-  - [Tree-Based vs. Inference-Based Scanners (High-Yield Exam Concept)](#tree-based-vs-inference-based-scanners-high-yield-exam-concept)
-  - [Location & Placement: Internal vs. External Scanners](#location--placement-internal-vs-external-scanners)
-  - [Active vs. Passive Assessment Approaches](#active-vs-passive-assessment-approaches)
-- [5. Scanning Methodologies & Implementation](#5-scanning-methodologies--implementation)
-  - [Credentialed (Authenticated) vs. Non-Credentialed (Unauthenticated)](#credentialed-authenticated-vs-non-credentialed-unauthenticated)
-  - [Host-Based vs. Network-Based Scans](#host-based-vs-network-based-scans)
-  - [Application, Database, and Wireless Scans](#application-database-and-wireless-scans)
-- [6. Industry Vulnerability Assessment Toolchains](#6-industry-vulnerability-assessment-toolchains)
-  - [Tenable Nessus & The NASL Engine](#tenable-nessus--the-nasl-engine)
-  - [OpenVAS / Greenbone Community Edition](#openvas--greenbone-community-edition)
-  - [Qualys Cloud Platform & Rapid7 Nexpose/InsightVM](#qualys-cloud-platform--rapid7-nexposeinsightvm)
-  - [Specialized Web & Infrastructure Scanners: Nikto, GFI LanGuard](#specialized-web--infrastructure-scanners-nikto-gfi-languard)
-- [7. Reporting, Risk Prioritization, & Remediation](#7-reporting-risk-prioritization--remediation)
-  - [Analyzing Vulnerability Reports & Trend Analysis](#analyzing-vulnerability-reports--trend-analysis)
-  - [False Positives vs. False Negatives](#false-positives-vs-false-negatives)
-  - [The Remediation Triage: Remediate, Mitigate, Accept, Transfer](#the-remediation-triage-remediate-mitigate-accept-transfer)
-  - [Patch Management Lifecycle & Compensating Controls](#patch-management-lifecycle--compensating-controls)
-- [8. Vulnerability Management Architecture & Flow](#8-vulnerability-management-architecture--flow)
-- [9. CEH v13 Exam Essentials & Distinction Matrix](#9-ceh-v13-exam-essentials--distinction-matrix)
+> [!TIP]
+> **💡 In Simple Words — What Module 05 Is Really About**
+>
+> After discovering live hosts (Module 03) and talking to their services (Module 04), **Vulnerability Analysis** answers one critical question: **“Which known weaknesses exist here, and which ones should we fix FIRST?”**
+> Think of it like a home safety inspection against a giant global catalog of broken locks (**CVEs**):
+> - **CWE** names the *type* of mistake (like *"forgetting to lock a door"* / SQL Injection), while **CVE** identifies *one specific bug* in a real product (`CVE-2021-44228`).
+> - **Unauthenticated scans** peek from outside the window (louder, more guesses). **Credentialed scans** use a read-only guard badge (`SSH`/`SMB`) to inspect installed patches from the inside (quieter and far more accurate).
+> - **False Negatives** are the scariest mistake — a scanner reporting *"all clear!"* while a real critical hole stays wide open.
 
 ---
 
-> [!TIP]
-> **💡 In Simple Words — What Module 05 Is Really About:**  
-> Suppose you already found out which software is installed on a company's servers (Apache 2.4.49, old Windows Server, etc.). **Vulnerability Analysis** is like running an automated home safety inspection against a giant global catalog of **known broken locks (CVEs)** to figure out *which specific flaws exist and how urgent each one is (`CVSS 0.0–10.0`)*.  
-> - **CWE vs. CVE:** **CWE** is the *category* of mistake (like *"forgetting to lock a door"* / SQL Injection), while **CVE** is one *exact real-world bug report* (`CVE-2021-44228` in Apache Log4j).  
-> - **Credentialed vs. Unauthenticated Scans:** Unauthenticated scans peek through the outside window (more guesses / false alarms). Credentialed scans are given a guard badge (`SSH`/`SMB`) to inspect installed patches from the inside (way quieter and far more accurate!).  
-> - **False Negative = Most Dangerous:** A **False Positive** cries wolf when nothing is broken (wastes time). A **False Negative** says *"all safe!"* while a real critical hole is wide open!
+## Exam Blueprint Snapshot
 
-## 1. Vulnerability Assessment Fundamentals
+| Blueprint Field | CEH v13 Details |
+| :--- | :--- |
+| **Exam Domain** | **Domain 3 — Vulnerability Analysis & System Hacking** |
+| **Exam Weight** | **`15% | ~19 Qs`** (shared across Domain 3 topics in the 125-question 312-50 exam) |
+| **Practical Relevance** | Core daily workflow for SOC analysts, vulnerability managers, cloud security engineers, and penetration testers prioritizing real risk before exploitation |
+| **High-Yield Keywords** | `CVE`, `CWE`, `CPE`, `CAPEC`, `NVD`, `CISA KEV`, `EPSS`, `CVSS v3.1`, `CVSS v4.0`, `CVSS-BTE`, `Attack Requirements (AT)`, `Credentialed Scan`, `Tree-Based vs. Inference-Based`, `NASL`, `NVT`, `False Negative`, `Risk Acceptance`, `SLA` |
+| **CEH v13 AI Theme** | AI-driven risk prioritization, reachability-aware triage, automatic deduplication, anomaly-based scan scheduling, and remediation guidance generation |
 
-### Definitions: Vulnerability vs. Threat vs. Risk
+---
 
-In the EC-Council CEH taxonomy, distinguishing between vulnerability, threat, and risk is fundamental to defensive and offensive postures:
+## Table of Contents
+
+- [Exam Blueprint Snapshot](#exam-blueprint-snapshot)
+- [1. Vulnerability Assessment vs. Penetration Testing](#1-vulnerability-assessment-vs-penetration-testing)
+- [2. The 4-Phase Vulnerability Assessment Lifecycle](#2-the-4-phase-vulnerability-assessment-lifecycle)
+- [3. Vulnerability Classification & Root Causes](#3-vulnerability-classification--root-causes)
+- [4. Scan Types & Assessment Architectures](#4-scan-types--assessment-architectures)
+- [5. Standards & Vulnerability Databases](#5-standards--vulnerability-databases)
+- [6. CVSS v3.1 & v4.0 Scoring Deep Dive](#6-cvss-v31--v40-scoring-deep-dive)
+- [7. Scan Accuracy: True/False Positives & Negatives](#7-scan-accuracy-truefalse-positives--negatives)
+- [8. Top Vulnerability Scanners Compared](#8-top-vulnerability-scanners-compared)
+- [9. Reporting, Risk Triage & Risk-Based Patch SLAs](#9-reporting-risk-triage--risk-based-patch-slas)
+- [CEH v13 AI Perspective](#ceh-v13-ai-perspective)
+- [Defense, Hardening & Detection Engineering](#defense-hardening--detection-engineering)
+- [High-Yield Exam Traps & Quick Distinctions](#high-yield-exam-traps--quick-distinctions)
+- [Practice Check (3 Original 312-50-Style Questions)](#practice-check-3-original-312-50-style-questions)
+- [Related Repository Resources](#related-repository-resources)
+
+---
+
+![CEH v13 Module 05 Quick-Revision Card](../images/cards/module_05_card.png)
+
+---
+
+## 1. Vulnerability Assessment vs. Penetration Testing
+
+Beginners often use these two terms interchangeably, yet the 312-50 exam tests the distinction constantly. First, keep the four core security terms crisp:
+
+- **Vulnerability:** A weakness in design, code, or configuration that *could* be abused (e.g., an unpatched library or default password).
+- **Threat:** Any actor, event, or force capable of exploiting a weakness (e.g., a ransomware group, malicious insider, or worm).
+- **Exploit:** A technique or proof-of-concept that *actually leverages* a vulnerability.
+- **Risk:** The likelihood and business impact of a threat exploiting a vulnerability against a valuable asset:
 
 $$\text{Risk} = \text{Threat} \times \text{Vulnerability} \times \text{Asset Value}$$
 
-```
-+--------------------------------------------------------------------------+
-|                       CORE INFORMATION SECURITY TRIAD                    |
-+--------------------------------------------------------------------------+
-|  VULNERABILITY: A flaw, weakness, or software bug in system design,      |
-|  implementation, or configuration that can be exploited by an adversary. |
-|  (e.g., Unquoted service path, missing MS17-010 patch, default password) |
-+--------------------------------------------------------------------------+
-|  THREAT: Any circumstance, event, or entity with the potential to cause   |
-|  harm to a system by exploiting a vulnerability.                         |
-|  (e.g., An APT group, ransomware operator, insider, malicious script)   |
-+--------------------------------------------------------------------------+
-|  EXPLOIT: A defined sequence of commands, malicious payload, or tool     |
-|  specifically crafted to take advantage of a vulnerability.             |
-|  (e.g., EternalBlue binary, Metasploit payload, SQL injection string)    |
-+--------------------------------------------------------------------------+
-|  RISK: The probability that a threat agent will successfully exploit     |
-|  a vulnerability, resulting in business impact or asset loss.            |
-+--------------------------------------------------------------------------+
-```
+| Dimension | Vulnerability Assessment (VA) | Penetration Testing (PT) |
+| :--- | :--- | :--- |
+| **Core Goal** | **Breadth:** Find, classify, and rank as many known flaws as possible | **Depth:** Prove real-world impact by safely chaining flaws to reach an objective |
+| **Exploitation** | Does **not** actively exploit flaws (read-only checks and safe probes) | Performs **authorized**, controlled exploitation to validate risk |
+| **Automation** | Heavily automated (scanners + manual false-positive review) | Mostly manual expertise guided by tools |
+| **Frequency** | Continuous or weekly/monthly (plus after major changes) | Periodic (annual, semi-annual, or before major product launches) |
+| **Typical Output** | Ranked CVE inventory, CVSS/EPSS scores, patch SLAs, compliance gaps | Attack path narrative, proof of business impact, root-cause fixes |
+| **Best Analogy** | Checking every door and window on a property for weak locks | Hiring a licensed locksmith to prove they can actually open the vault |
 
-### The Vulnerability Management Lifecycle (6 Critical Phases)
+---
 
-A mature Vulnerability Management Lifecycle is **continuous, recursive, and cyclic**, never a one-off audit:
+## 2. The 4-Phase Vulnerability Assessment Lifecycle
+
+A mature program never treats scanning as a one-time event. It runs continuously in **four repeatable phases** (which neatly wrap the broader 6-step Vulnerability Management cycle of *Discover → Prioritize → Assess → Report → Remediate → Verify*):
 
 ```mermaid
-flowchart TD
-    P1["1. Discover & Inventory<br/>(Asset Discovery & Baseline)"] --> P2["2. Prioritize Assets<br/>(Business Impact & Criticality)"]
-    P2 --> P3["3. Assess & Scan<br/>(Policy-Driven Scanning & Analysis)"]
-    P3 --> P4["4. Report & Triage<br/>(CVSS Scoring & False Positive Review)"]
-    P4 --> P5["5. Remediate & Mitigate<br/>(Patching, Workarounds, Hardening)"]
-    P5 --> P6["6. Verify & Monitor<br/>(Rescanning & Continuous Telemetry)"]
-    P6 --> P1
-
-    classDef phase fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4;
-    class P1,P2,P3,P4,P5,P6 phase;
+flowchart LR
+    P1["1. Pre-Assessment - Scope, Asset Inventory, Rules & Criticality"] --> P2["2. Assessment - Active/Passive & Credentialed Scanning"]
+    P2 --> P3["3. Post-Assessment & Prioritization - Validate, Score & Rank"]
+    P3 --> P4["4. Remediation & Retest - Patch, Mitigate, Verify & Monitor"]
+    P4 --> P1
 ```
 
-1. **Discover & Catalog Assets**: Continuous discovery of active hosts, operating systems, cloud instances, microservices, and applications across the enterprise IP space.
-2. **Prioritize Assets**: Classify systems based on sensitivity, regulatory requirements (PCI-DSS, HIPAA), business criticality, and exposure (public DMZ vs. isolated air-gapped core).
-3. **Assess & Interrogate**: Execute automated, policy-based scans using credentialed and non-credentialed engines to detect missing patches, misconfigurations, and vulnerable service libraries.
-4. **Report & Analyze**: Synthesize raw scanner results into actionable technical reports and executive dashboards, applying CVSS scoring metrics and removing benign artifacts.
-5. **Remediate**: Apply official vendor security updates, configuration changes, or compensating perimeter controls.
-6. **Verify & Audit**: Rescan patched targets to ensure the vulnerability is eradicated and no regressions or broken service dependencies were introduced.
-
-### Vulnerability Research: Sources and Taxonomies
-Security analysts correlate automated scan outputs with authoritative public threat advisories (vendor security bulletins, **CISA KEV** Known Exploited Vulnerabilities catalog, MITRE CVE, Exploit-DB, and Full Disclosure mailing lists) to prioritize flaws actively weaponized in the wild.
-
----
-
-## 2. Vulnerability Classification & Root Causes
-
-### Root Causes of Vulnerabilities
-
-Vulnerabilities do not appear in isolation; EC-Council categorizes their genesis into four primary operational domains:
-
-| Vulnerability Root Cause | Mechanism & Contributing Factors | Real-World Exam Examples |
+| Phase | Key Activities | Primary Deliverables |
 | :--- | :--- | :--- |
-| **Design Flaws** | Architectural weaknesses inherent to the protocol or system specification itself before any code is written. | WEP 24-bit IV size, DNS amplification via UDP, NTLM challenge-response relay. |
-| **Implementation Bugs** | Software coding mistakes, memory management errors, or lack of input sanitization introduced during development. | Buffer overflows (`strcpy`), Integer overflows, SQL injection, Log4Shell (JNDI lookup). |
-| **Misconfigurations** | Deployment failures where secure defaults are altered, unnecessary services are active, or administrative controls are neglected. | Default credentials (`admin:admin`), Telnet enabled, S3 bucket public permissions, debugging left active. |
-| **Human / Operational** | Inadequate patch cycles, weak password choices, lack of change control, or social engineering susceptibility. | Systems running unpatched Windows Server 2008 R2, employees reusing corporate passwords. |
-
-### Vulnerability Classifications
-* **Misconfigurations & Default Settings:** Unhardened services, default passwords, directory listings.
-* **Application & Logic Flaws:** Missing validation, broken access control, business-logic race conditions.
-* **Protocol & Cryptographic Weaknesses:** Legacy TLS 1.0, cleartext SMBv1/Telnet, weak PRNGs.
-* **Unpatched Third-Party Components:** Outdated open-source dependencies (Log4j, OpenSSL) lacking vendor security updates.
-
----
-
-## 3. Vulnerability Scoring & Standards (CVSS, CVE, CWE, CAPEC)
-
-### Common Vulnerability Scoring System (CVSS v3.1 Architecture)
-
-The CVSS v3.1 specification maintained by FIRST (Forum of Incident Response and Security Teams) divides vulnerability metrics into **three distinct metric groups**:
-
-```
-+------------------------------------------------------------------------------------+
-|                         CVSS v3.1 METRIC ARCHITECTURE                              |
-+------------------------------------------------------------------------------------+
-|  1. BASE METRIC GROUP (Mandatory, Constant Over Time & Environments)               |
-|     - Exploitability Metrics:                                                      |
-|       * Attack Vector (AV): Network (N) | Adjacent (A) | Local (L) | Physical (P) |
-|       * Attack Complexity (AC): Low (L) | High (H)                                 |
-|       * Privileges Required (PR): None (N) | Low (L) | High (H)                    |
-|       * User Interaction (UI): None (N) | Required (R)                             |
-|     - Scope (S): Unchanged (U) | Changed (C)                                       |
-|     - Impact Metrics:                                                              |
-|       * Confidentiality (C): High (H) | Low (L) | None (N)                         |
-|       * Integrity (I): High (H) | Low (L) | None (N)                               |
-|       * Availability (A): High (H) | Low (L) | None (N)                            |
-+------------------------------------------------------------------------------------+
-|  2. TEMPORAL METRIC GROUP (Changes Over Time as Exploits/Patches Emerge)          |
-|     - Exploit Code Maturity (E): Not Defined (X) | High (H) | Functional (F) | POC |
-|     - Remediation Level (RL): Official Fix (O) | Temporary Fix (T) | Workaround (W)|
-|     - Report Confidence (RC): Confirmed (C) | Reasonable (R) | Unknown (U)         |
-+------------------------------------------------------------------------------------+
-|  3. ENVIRONMENTAL METRIC GROUP (Customized for a Specific Target Organization)     |
-|     - Modified Base Metrics (CR, IR, AR: Low, Medium, High)                        |
-|     - Modified Impact Metrics (MAV, MAC, MPR, MUI, MS, MC, MI, MA)                 |
-+------------------------------------------------------------------------------------+
-```
-
-#### CVSS v3.1 Severity Rating Scale
-
-| Severity Band | CVSS v3.1 Base Score Range | Typical Real-World Scenario |
-| :--- | :--- | :--- |
-| **None** | `0.0` | Informational findings, open ports with no service banners. |
-| **Low** | `0.1 – 3.9` | Information disclosure of non-sensitive version banners. |
-| **Medium** | `4.0 – 6.9` | Denial of Service requiring local access or non-sensitive data leak. |
-| **High** | `7.0 – 8.9` | Remote code execution requiring user interaction, or unauthenticated local root. |
-| **Critical** | `9.0 – 10.0` | Remote wormable code execution requiring zero authentication (e.g., EternalBlue, Log4Shell). |
-
-#### Anatomy of a CVSS v3.1 Vector String
-
-$$\text{CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H}$$
-
-* **AV:N**: Exploitable remotely over the Internet (Network).
-* **AC:L**: No specialized conditions or timing dependencies (Low complexity).
-* **PR:N**: Attacker requires no credentials or privileges (None).
-* **UI:N**: No user interaction required (Zero victim assistance).
-* **S:C**: Scope changed — vulnerability in one component impacts resources beyond its security boundary (e.g., hypervisor escape, container breakout).
-* **C:H / I:H / A:H**: Total loss of Confidentiality, Integrity, and Availability.
-* **Calculated Score**: `10.0 Critical`!
-
----
-
-### CVSS v4.0 Evolution: The Next Generation Framework
-
-Published by FIRST in late 2023 and integrated into CEH v13, **CVSS v4.0** refines scoring accuracy to prevent metric inflation:
-
-```
-+--------------------------------------------------------------------------+
-|                       CVSS v4.0 NEW NOMENCLATURE                         |
-+--------------------------------------------------------------------------+
-|  CVSS-B   : Base Metrics alone.                                          |
-|  CVSS-BT  : Base + Threat (replaces "Temporal") Metrics.                 |
-|  CVSS-BE  : Base + Environmental Metrics.                                |
-|  CVSS-BTE : Base + Threat + Environmental Combined.                      |
-+--------------------------------------------------------------------------+
-```
-
-* **Attack Requirements (AT)**: Introduced in v4.0 to split the old Attack Complexity metric. Measures deployment or environmental prerequisites (e.g., race conditions, MitM position).
-* **User Interaction (UI)**: Expanded into `None (N)`, `Passive (P)` (victim merely visits page), and `Active (A)` (victim must execute manual steps or override security warnings).
-* **Explicit OT/Safety Metrics**: Incorporates physical safety and operational impacts directly into the scoring engine.
-
----
-
-### CVE, CWE, and CAPEC: The Golden Triangle
-
-```mermaid
-graph LR
-    CWE["CWE<br/>(Common Weakness Enumeration)<br/>'The Flaw Type'"] -->|Instantiated in| CVE["CVE<br/>(Common Vulnerabilities and Exposures)<br/>'The Specific Occurrence'"]
-    CAPEC["CAPEC<br/>(Common Attack Pattern Enumeration)<br/>'The Attack Method'"] -->|Exploits| CWE
-
-    classDef cwe fill:#45475a,stroke:#f9e2af,stroke-width:2px,color:#cdd6f4;
-    classDef cve fill:#1e1e2e,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4;
-    classDef capec fill:#313244,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4;
-    class CWE cwe;
-    class CVE cve;
-    class CAPEC capec;
-```
-
-* **CWE (Common Weakness Enumeration)**: Maintained by MITRE. A dictionary of underlying software weakness types (e.g., `CWE-89: SQL Injection`, `CWE-79: Cross-Site Scripting`, `CWE-119: Memory Buffer Errors`).
-* **CVE (Common Vulnerabilities and Exposures)**: Standardized, unique identifier assigned to a specific instance of a vulnerability in a released product (e.g., `CVE-2021-44228` for Log4Shell). Formatted as `CVE-YYYY-NNNNN`.
-* **CAPEC (Common Attack Pattern Enumeration and Classification)**: Catalog of attack mechanisms employed by adversaries to exploit weaknesses (e.g., `CAPEC-66: SQL Injection via SOAP Parameter Tampering`).
-
-### National Vulnerability Database (NVD) & Exploit-DB
-* **NIST NVD (`nvd.nist.gov`):** Enriches raw MITRE CVE entries with official **CVSS scores**, **CPE** (Common Platform Enumeration) affected software strings, and patch advisories.
-* **Exploit-DB (`exploit-db.com`):** Public archive of proof-of-concept exploit code maintained by Offensive Security. Accessible offline on Kali via `searchsploit <service>`.
-
----
-
-## 4. Vulnerability Assessment Solutions & Architecture
-
-Vulnerability scanners vary by deployment model, architectural logic, and network vantage point:
-
-### Product-Based vs. Service-Based Solutions
-
-* **Product-Based Solutions**: Installed directly on the organization's private corporate intranet or local server. The scanner engine resides behind the perimeter firewall.
-  * *Advantage*: Scanner can perform high-bandwidth internal scans without bandwidth constraints; scan data never leaves the corporate boundary.
-  * *Disadvantage*: High administrative overhead for maintenance, updating signature feeds, and provisioning hardware.
-* **Service-Based Solutions**: Hosted in the cloud by a third-party vendor (SaaS model, e.g., Qualys Cloud Platform).
-  * *Advantage*: Zero hardware overhead, automatically updated signature feeds, continuous perimeter monitoring.
-  * *Disadvantage*: Sensitive corporate vulnerability data is hosted externally; requires ingress firewall exceptions or cloud agents deployed internally.
-
----
-
-### Tree-Based vs. Inference-Based Scanners (High-Yield Exam Concept)
-
-```
-+--------------------------------------------------------------------------+
-|        TREE-BASED SCANNER             vs.         INFERENCE-BASED SCANNER|
-+--------------------------------------------------------------------------+
-|  Follows a rigid, predetermined          Dynamically alters its scanning |
-|  decision tree based on host responses.  path based on real-time service |
-|                                          fingerprinting and discoveries.  |
-|                                                                          |
-|  1. Ping Host (Is it up?)                1. Send probe to Port 80        |
-|     |--> Yes: Scan Port 80               2. Banner reveals Apache Tomcat |
-|     |--> No: Terminate scan                 3. Dynamically SUPPRESS IIS  |
-|                                                tests and INJECT Java/    |
-|  If a branch returns False, entire             Tomcat-specific checks!   |
-|  subsequent sub-trees are skipped.                                       |
-|                                          Drastically optimizes bandwidth |
-|  Fast, but rigid. Can miss services      and reduces scan completion time|
-|  running on unconventional ports.        by eliminating irrelevant tests.|
-+--------------------------------------------------------------------------+
-```
+| **1. Pre-Assessment** | Define scope, IP/cloud ranges, blackout windows, Rules of Engagement, and written authorization; inventory assets and label business criticality (e.g., PCI-DSS, PII, Internet-facing) | Approved scope document, asset inventory, baseline scan policies |
+| **2. Assessment** | Run safe host/network/app/cloud scans (prefer credentialed where possible); correlate service versions against feeds; avoid disruptive checks on fragile OT/medical systems | Raw scan telemetry, compliance results, unvalidated finding list |
+| **3. Post-Assessment & Prioritization** | Strip out false positives and duplicates; enrich findings with **CVSS + CISA KEV + EPSS + asset exposure**; map owners and deadlines | Executive summary, technical remediation tickets, risk-ranked backlog |
+| **4. Remediation & Retest** | Apply patches, config fixes, or compensating controls; **rescan** to verify closure and ensure no regressions; feed lessons back into baselines | Verification report, trend metrics (MTTR), updated hardening templates |
 
 > [!IMPORTANT]
-> **CEH Exam Tip**: If an exam question asks: *"Which scanner adjusts its scanning path dynamically based on information collected from previous probes during the scan?"* The answer is strictly **Inference-based Scanner**.
+> **Exam Rule of Thumb:** Never skip **Phase 1 (written scope & asset prioritization)** or **Phase 4 (retest verification)**. A vulnerability is not considered closed simply because a ticket says *"patched"* — a verification scan confirms it.
 
 ---
 
-### Location & Placement: Internal vs. External Scanners
+## 3. Vulnerability Classification & Root Causes
 
-* **External Scans**: The scanner resides outside the perimeter firewall (on the public Internet).
-  * *Perspective*: Simulates an untrusted external attacker.
-  * *Objective*: Evaluates public-facing perimeter defenses, DMZ exposures, open firewall ports, and web application entry points.
-* **Internal Scans**: The scanner resides inside the internal corporate local area network (behind firewalls).
-  * *Perspective*: Simulates a malicious insider, rogue contractor, or an attacker who has already breached the perimeter via phishing.
-  * *Objective*: Identifies lateral movement vectors, missing internal patches, insecure file shares, and unhardened workstations.
+Understanding *why* a weakness exists tells you whether you need a patch, a config change, a firewall rule, or a redesign.
 
-### Active vs. Passive Assessment Approaches
-* **Active Scanning:** Sends live network packets and exploit checks directly to target hosts. Highly thorough, but consumes bandwidth and risks crashing fragile legacy/OT hosts.
-* **Passive Assessment:** Silently inspects network mirror/SPAN traffic or agent telemetry (e.g., Tenable Nessus Network Monitor) to detect vulnerable OS versions and software without sending a single probe packet.
-
----
-
-## 5. Scanning Methodologies & Implementation
-
-### Credentialed (Authenticated) vs. Non-Credentialed (Unauthenticated)
-
-```mermaid
-graph TD
-    subgraph "Non-Credentialed Scan (Outside-In)"
-        A1[Scanner Probe] -->|Network Service Banners| B1[Target Host Open Ports]
-        B1 -->|Guesses versions from banners| C1[High False Positives<br/>Cannot see local registry or file versions]
-    end
-
-    subgraph "Credentialed Scan (Inside-Out)"
-        A2[Scanner Probe] -->|SSH / SMB Admin Credentials| B2[Target Host OS & Kernel]
-        B2 -->|Queries RPM/DPKG packages, Registry keys, File DLLs| C2[Accurate Vulnerability Detection<br/>Zero network noise, detects local privescs]
-    end
-```
-
-| Dimension | Non-Credentialed (Unauthenticated) | Credentialed (Authenticated) |
-| :--- | :--- | :--- |
-| **Access Method** | Network probes, banner grabbing, port sweeps. | SSH (Linux/Unix), WinRM/SMB/WMI (Windows) with service credentials. |
-| **System Impact** | Can cause high network utilization, firewall alerts. | Negligible network overhead; light CPU hit on target OS during registry reads. |
-| **Depth of Vision** | Superficial (sees only listening network services). | Deep (inspects installed hotfixes, DLL versions, local user rights, registry keys). |
-| **False Positive Rate** | **High** (infers vulnerability based solely on exposed banners). | **Very Low** (verifies presence of exact patch or file hash on disk). |
-| **Firewall Sensitivity** | High (packets may be dropped or rate-limited by IDS/IPS). | Low (once authenticated, data queries are executed locally). |
-
-### Host-Based vs. Network-Based Scans
-* **Network-Based Scans:** Probe hosts over the IP network to uncover open ports, exposed banners, weak SSL ciphers, and missing network ACLs.
-* **Host-Based Scans:** Execute directly on the endpoint (via installed agent or admin credentials) to verify local registry hardening, file permissions, service accounts, and CIS Benchmark compliance.
-
-### Application, Database, and Wireless Scans
-* **Application Scans (DAST):** Crawl web portals and inject payloads (XSS, SQLi, CSRF checks) using Burp Suite Enterprise or OWASP ZAP.
-* **Database Scans:** Audit DBMS accounts for weak passwords, excessive `SYSADMIN` grants, and missing DB security patches.
-* **Wireless Scans:** Audit Wi-Fi airspace for rogue access points, weak WEP/TKIP configs, and missing 802.11w Protected Management Frames.
+| Category | What Causes It | Typical Examples | Primary Fix |
+| :--- | :--- | :--- | :--- |
+| **Misconfigurations** | Insecure deployment settings, overly broad permissions, or disabled security features | Public cloud storage buckets, anonymous FTP, directory listing enabled, missing TLS hardening | Hardening baselines (CIS Benchmarks) & CSPM |
+| **Default Credentials** | Vendor-shipped usernames/passwords left unchanged after installation | Routers, printers, IoT cameras, databases, or admin consoles still using factory credentials | Change on deployment, enforce MFA, vault secrets |
+| **Buffer Overflows** | Missing input-length/bounds checks in memory-unsafe languages (C/C++) | Writing more bytes than an allocated stack or heap buffer can hold, corrupting adjacent memory | Vendor patch, memory-safe languages, ASLR/DEP/Canaries |
+| **Unpatched Software** | Delayed updates to operating systems, middleware, or third-party open-source libraries | Outdated Apache, OpenSSL, Log4j, browsers, or end-of-life OS builds | Automated patch management & SCA |
+| **Design Flaws** | Architectural weaknesses baked into the protocol or app specification before coding | Weak legacy cipher designs (WEP), plaintext protocols (Telnet, HTTP), broken trust boundaries | Re-architecture, upgrade protocol (WPA3, SSH, TLS 1.3) |
+| **Open Services** | Unnecessary ports, debug endpoints, or legacy daemons exposed to networks | Exposed RDP/SMB to the Internet, unneeded SNMPv1/v2c, leftover staging APIs | Minimize attack surface, disable unused daemons, ACLs |
+| **Zero-Days** | Flaws unknown to the vendor (or disclosed with **0 days** of official patch availability) | Novel browser, VPN appliance, or OS flaws exploited before a vendor fix ships | Defense-in-depth, EDR behavior monitoring, virtual patching |
 
 ---
 
-## 6. Industry Vulnerability Assessment Toolchains
+## 4. Scan Types & Assessment Architectures
 
-### Tenable Nessus & The NASL Engine
+No single scan catches everything. CEH v13 groups scanners by **how they observe**, **where they sit**, **what access they have**, **how they deploy**, and **what logic they follow**.
 
-**Nessus** is one of the most widely referenced enterprise vulnerability scanners on the CEH exam.
-* **NASL (Nessus Attack Scripting Language)**: Proprietary scripting language used by Tenable to write vulnerability checks and custom security plugins.
-* **Plugin Architecture**: Each CVE check is encapsulated in a discrete `.nasl` plugin script containing metadata, vulnerability criteria, and CVSS vector definitions.
-* **Scan Policies**:
-  * *Basic Network Scan*: Full port and service discovery without credentials.
-  * *Advanced Scan*: Custom plugin selection and fine-tuned throttling.
-  * *Compliance & Audit*: Verifies target against CIS Benchmarks using administrative credentials.
+### Core Scan Comparisons
 
-```bash
-# Example Nessus CLI plugin query (Tenable Core / Linux CLI)
-/opt/nessus/bin/nasl -t 192.168.1.50 /opt/nessus/lib/nessus/plugins/smb_ms17-010.nasl
-```
-
----
-
-### OpenVAS / Greenbone Community Edition
-
-**OpenVAS** (Open Vulnerability Assessment System) is the primary open-source enterprise scanner.
-* Maintained by Greenbone Networks under the Greenbone Vulnerability Management (GVM) framework.
-* **NVTs (Network Vulnerability Tests)**: The OpenVAS equivalent of Nessus plugins, updated daily via the Greenbone Community Feed.
-* **Engine Architecture**: OpenVAS scanner daemon (`openvas`), GVM management daemon (`gvmd`), and web GUI (`gsad`).
-
-```bash
-# Updating the OpenVAS / Greenbone Feed from the terminal
-greenbone-nvt-sync
-gvmd --rebuild-gvmd-data=all
-```
-
----
-
-### Qualys Cloud Platform & Rapid7 Nexpose/InsightVM
-* **Qualys Cloud Platform (VMDR):** Enterprise SaaS scanner utilizing lightweight cloud agents deployed on endpoints alongside virtual scanner appliances inside private subnets for continuous compliance.
-* **Rapid7 Nexpose / InsightVM:** Provides dynamic asset tagging, live risk-prioritized dashboards (Real Risk Score 1–1000 combining CVSS with active exploit/malware telemetry), and Metasploit exploitability correlation.
-
-### Specialized Web & Infrastructure Scanners: Nikto, GFI LanGuard
-* **Nikto**: Open-source web server scanner. Tests for over 6,700 dangerous files/CGIs, outdated server software, and configuration errors (e.g., `TRACE` method enabled).
-  ```bash
-  # Basic Nikto web vulnerability scan
-  nikto -h http://192.168.1.100 -p 80,443 -C all
-  ```
-* **GFI LanGuard**: Commercial patch management and vulnerability scanner focused heavily on Windows environments, auditing missing hotfixes, and pushing patches remotely.
-
----
-
-## 7. Reporting, Risk Prioritization, & Remediation
-
-### Analyzing Vulnerability Reports & Trend Analysis
-Modern vulnerability reports translate raw findings for two audiences: **Executive Summaries** (high-level risk heatmaps, SLA compliance, and month-over-month **Trend Analysis** tracking mean-time-to-remediate) and **Technical Findings** (exact CVEs, affected IPs/ports, proof-of-concept outputs, and remediation commands).
-
-### False Positives vs. False Negatives
-
-```
-+--------------------------------------------------------------------------+
-|                       THE ERROR METRIC MATRIX                            |
-+--------------------------------------------------------------------------+
-|  FALSE POSITIVE (Type I Error):                                          |
-|  The scanner reports that a vulnerability exists, but in reality,        |
-|  the system is NOT vulnerable.                                           |
-|  - Cause: Banner grabbing outdated software where backported patches     |
-|    have been applied (e.g., Debian/Red Hat backporting security fixes).  |
-|  - Impact: Wasted analyst time investigating non-existent flaws.         |
-+--------------------------------------------------------------------------+
-|  FALSE NEGATIVE (Type II Error) -- THE MOST DANGEROUS CONDITION:         |
-|  The scanner fails to identify a vulnerability that DOES exist.          |
-|  - Cause: Firewall packet dropping, non-credentialed scan skipping local |
-|    flaws, signature out of date, customized non-standard port.          |
-|  - Impact: Severe blind spot leading to catastrophic breach.             |
-+--------------------------------------------------------------------------+
-```
-
----
-
-### The Remediation Triage: Remediate, Mitigate, Accept, Transfer
-
-When a vulnerability report is finalized, organizations must categorize each finding into one of four response strategies:
+| Dimension | Option A | Option B | Key Trade-Off |
+| :--- | :--- | :--- | :--- |
+| **Traffic Method** | **Active:** Sends live probes directly to targets | **Passive:** Silently watches SPAN/mirror traffic or flow telemetry | Active is deeper but can disrupt fragile legacy/OT hosts; Passive has zero network impact |
+| **Vantage Point** | **External:** Runs outside the firewall (Internet view) | **Internal:** Runs inside the LAN (insider/post-breach view) | External tests perimeter exposure; Internal uncovers lateral-movement gaps |
+| **Authentication** | **Unauthenticated (Non-Credentialed):** Probes banners from outside | **Authenticated (Credentialed):** Logs in via SSH/WinRM/SMB (least-privilege) | Credentialed causes **less** network noise, sees local patches/registry, and has **far fewer false positives** |
+| **Deployment** | **Agent-Based:** Lightweight daemon installed on each endpoint | **Agentless:** Remote scanner polls targets over the network | Agents track roaming laptops and short-lived hosts seamlessly; Agentless covers appliances/printers that cannot install agents |
+| **Hosting Model** | **Product-Based:** Installed on-premises inside your network | **Service-Based (SaaS):** Cloud-managed scanner platform | Product keeps data in-house (higher upkeep); SaaS updates automatically (external data governance needed) |
 
 ```mermaid
 flowchart TD
-    VulnFound["Vulnerability Identified & Confirmed"] --> Decision{"Can it be patched without breaking business services?"}
-    
-    Decision -- Yes --> Remediate["1. REMEDIATE<br/>(Apply official patch, upgrade firmware, fix code)"]
-    Decision -- No --> MitigateQ{"Can compensating controls neutralize the threat?"}
-    
-    MitigateQ -- Yes --> Mitigate["2. MITIGATE<br/>(Deploy WAF rule, segment network, disable vulnerable feature)"]
-    MitigateQ -- No --> TransferQ{"Can the financial risk be shared or insured?"}
-    
-    TransferQ -- Yes --> Transfer["3. TRANSFER<br/>(Purchase cyber insurance, outsource hosting to SLA cloud)"]
-    TransferQ -- No --> Accept["4. ACCEPT<br/>(Formal sign-off by C-level executive; document residual risk)"]
-
-    classDef default fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4;
-    class Remediate,Mitigate,Transfer,Accept default;
+    S["Scanning Strategy"] --> U["Unauthenticated - Banner Inference"]
+    S --> C["Credentialed - Direct OS Inspection"]
+    U --> U1["Tests exposed ports and versions only"]
+    U1 --> U2["Higher false positives and network noise"]
+    C --> C1["Reads installed packages, DLLs & registry via SSH/SMB"]
+    C1 --> C2["Lower noise, high accuracy, catches local misconfigs"]
 ```
 
-1. **Remediation**: The permanent eradication of the vulnerability (e.g., updating Apache to the latest patched version).
-2. **Mitigation**: Reducing the likelihood or impact through compensating controls when a direct patch cannot be deployed immediately (e.g., blocking vulnerable ports at the border firewall, applying virtual patching in a WAF).
-3. **Risk Transfer**: Shifting financial liability to a third party (e.g., cyber risk insurance policies, outsourcing hosting to a certified vendor with strict SLAs).
-4. **Risk Acceptance**: A conscious decision by business leadership to accept the residual risk when the cost of remediation exceeds the asset value or operational downtime (must be formally documented and approved).
+### Target Scope Categories
 
-### Patch Management Lifecycle & Compensating Controls
-1. **Monitor & Detect:** Track vendor patch releases (e.g., Microsoft Patch Tuesday) and scan outputs.
-2. **Test in Staging:** Validate updates in an isolated UAT/staging sandbox to ensure critical production services do not break.
-3. **Deploy & Verify:** Roll out patches in maintenance windows and rescan to confirm closure.
-4. **Compensating Controls:** When an old legacy system cannot be patched yet (e.g., end-of-life software), wrap it in WAF virtual patching, micro-segmentation ACLs, or disable the vulnerable feature until replacement.
-
----
-
-## 8. Vulnerability Management Architecture & Flow
-
-```
-                      +-----------------------------+
-                      |   ASSET DISCOVERY ENGINE    |
-                      | (ARP / ICMP / TCP Syn-Scan) |
-                      +--------------+--------------+
-                                     |
-                                     v
-                      +-----------------------------+
-                      |   PORT & SERVICE PROFILING  |
-                      |   (Banner Grabbing, nmap)   |
-                      +--------------+--------------+
-                                     |
-                 +-------------------+-------------------+
-                 |                                       |
-                 v                                       v
-    +-------------------------+             +-------------------------+
-    | NON-CREDENTIALED SCAN   |             | CREDENTIALED SCAN       |
-    | - Banner comparisons    |             | - OS Registry inspect   |
-    | - Flaw inference        |             | - Package version audit |
-    | - High False Positives  |             | - Low False Positives   |
-    +------------+------------+             +------------+------------+
-                 |                                       |
-                 +-------------------+-------------------+
-                                     |
-                                     v
-                      +-----------------------------+
-                      |   VULNERABILITY EVALUATION  |
-                      |   (CVSS v3.1 / v4.0 Engine) |
-                      +--------------+--------------+
-                                     |
-                                     v
-                      +-----------------------------+
-                      |      TRIAGE & REPORTING     |
-                      | - Eliminate False Positives |
-                      | - Assign Business Risk Tier |
-                      +--------------+--------------+
-                                     |
-                                     v
-                      +-----------------------------+
-                      | REMEDIATION & RESCAN VERIFY |
-                      +-----------------------------+
-```
-
----
-
-## 9. CEH v13 Exam Essentials & Distinction Matrix
-
-### Must-Know Exam Traps
-
-| Concept | The Trap / Distractor | The Truth / Verified Answer |
+| Scope Type | What It Checks | Examples |
 | :--- | :--- | :--- |
-| **Scanner Path Logic** | Believing all scanners follow the same linear checklist. | **Inference-based** scanners dynamically change their path based on prior responses; **Tree-based** follow a rigid hierarchical decision tree. |
-| **Credentialed Scans** | Thinking credentialed scans generate more network noise. | Credentialed scans create **less** network traffic because checks are executed directly on the host via administrative APIs (SSH/WMI). |
-| **CVSS Base Metrics** | Confusing `Scope` with `Attack Vector`. | `Scope (S)` measures whether a flaw in one component impacts resources governed by a **different security authority** (e.g., VM escape). |
-| **False Positives vs. Negatives** | Assuming False Positives are the most dangerous. | **False Negatives** are catastrophic because a real, exploitable vulnerability remains invisible to defenders. |
-| **NASL Engine** | Assuming NASL is a generic open-source standard. | **NASL** is specifically the proprietary scripting engine developed and used by **Tenable Nessus**. |
-| **CVSS v4.0 Metric Name** | Expecting "Temporal" metrics in CVSS v4.0. | CVSS v4.0 replaced the Temporal Metric Group with the **Threat Metric Group (CVSS-BT)**. |
+| **Host-Based** | OS patch level, local file permissions, running services, CIS Benchmark compliance | Lynis, Nessus/Qualys local agent |
+| **Network-Based** | Open ports, exposed banners, weak TLS ciphers, missing firewall segmentation | Nessus, OpenVAS, Nmap NSE |
+| **Application (AppSec)** | Source code (**SAST**), running web apps/APIs (**DAST**), open-source dependencies (**SCA**) | Semgrep, OWASP ZAP, Burp Suite, Dependency-Check |
+| **Cloud & Container** | IAM over-permissioning, public buckets (**CSPM**), IaC templates, container image CVEs | Trivy, cloud-native posture scanners |
+| **Database & Wireless** | Excessive DB privileges, weak DB patching; rogue APs, weak Wi-Fi encryption (WEP/TKIP) | DB audit modules, WIDS/wireless auditors |
+
+### High-Yield Scanner Engine Logic: Tree-Based vs. Inference-Based
+
+- **Tree-Based Scanner:** Follows a **fixed, rigid decision tree** of checks (e.g., *Host alive? → Port 80 open? → Run full preset web checklist*). Fast and predictable, but rigid — it may skip entire branches or run irrelevant checks.
+- **Inference-Based Scanner:** **Dynamically adapts its path** based on what earlier probes discover (e.g., detects Apache Tomcat on port 8080 → automatically suppresses IIS checks and focuses on Java/Tomcat checks). Saves bandwidth and reduces noise.
+
+> [!NOTE]
+> If a 312-50 question asks which scanner *dynamically changes its tests using responses collected mid-scan*, the answer is always **Inference-based Scanner**.
+
+---
+
+## 5. Standards & Vulnerability Databases
+
+Standardized IDs let scanners, defenders, vendors, and regulators speak the exact same language.
+
+```mermaid
+flowchart LR
+    CWE["CWE - Weakness Class (e.g., CWE-89 SQLi)"] --> CVE["CVE - Specific Bug ID (e.g., CVE-2021-44228)"]
+    CAPEC["CAPEC - Attack Pattern"] --> CWE
+    CVE --> NVD["NVD - Enriches with CVSS & CPE"]
+    CPE["CPE - Affected Product & Version String"] --> NVD
+    NVD --> KEV["CISA KEV - Actively Exploited in the Wild"]
+    NVD --> EPSS["EPSS - 30-Day Exploitation Probability"]
+    CVE --> EDB["Exploit-DB - Public PoC Archive"]
+```
+
+| Standard / Resource | Maintainer | Role in Plain English | Example / Format |
+| :--- | :--- | :--- | :--- |
+| **CVE** | MITRE (via CNAs) | Unique license plate for **one specific vulnerability** in a real product | `CVE-2021-44228` (`CVE-YYYY-NNNN+`) |
+| **CWE** | MITRE | Catalog of **weakness categories** (root coding/design mistakes) | `CWE-89` (SQL Injection), `CWE-79` (XSS) |
+| **CPE** | NIST | Structured naming format describing **exact OS/software/hardware versions** | `cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*` |
+| **CAPEC** | MITRE | Catalog of **adversary attack patterns** used to abuse weaknesses | `CAPEC-66` (SQL Injection pattern) |
+| **NVD** | NIST | Enriches raw CVEs with **CVSS scores, CPE ranges, and references** | `nvd.nist.gov` |
+| **Exploit-DB** | OffSec | Public archive tracking documented proof-of-concept exploits | Indexed by CVE / software name |
+| **CISA KEV** | CISA | Authoritative list of CVEs **confirmed actively exploited** in the wild | Mandatory federal remediation deadlines |
+| **EPSS** | FIRST | Daily ML score (`0%–100%`) estimating **probability of exploitation in next 30 days** | High percentile = urgent prioritization |
+
+---
+
+## 6. CVSS v3.1 & v4.0 Scoring Deep Dive
+
+The **Common Vulnerability Scoring System (CVSS)**, maintained by **FIRST**, assigns a standardized severity score from **`0.0` to `10.0`**. Remember: **CVSS measures technical *severity*, NOT organizational *risk* or likelihood by itself.**
+
+### CVSS Severity Score Bands (v3.1 & v4.0)
+
+| Qualitative Rating | Score Range | Typical Example |
+| :--- | :--- | :--- |
+| **None** | `0.0` | Informational finding (no security impact) |
+| **Low** | `0.1 – 3.9` | Minor information leak with limited usefulness |
+| **Medium** | `4.0 – 6.9` | Local privilege issue or moderate data disclosure with prerequisites |
+| **High** | `7.0 – 8.9` | Remote code execution needing user interaction or local root escalation |
+| **Critical** | `9.0 – 10.0` | Unauthenticated remote code execution affecting confidentiality, integrity, and availability |
+
+### CVSS v3.1 Metric Groups & Vector Anatomy
+
+CVSS v3.1 has **3 metric groups**:
+
+1. **Base (required, static):** Exploitability (`AV`, `AC`, `PR`, `UI`), **Scope (`S`: Unchanged/Changed)**, and Impact (`C`, `I`, `A`).
+2. **Temporal (changes over time):** Exploit Code Maturity (`E`), Remediation Level (`RL`), Report Confidence (`RC`).
+3. **Environmental (org-specific):** Security Requirements (`CR`, `IR`, `AR`) and Modified Base metrics.
+
+**Sample Critical Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H` → **`10.0 Critical`**
+- `AV:N` Network-reachable • `AC:L` Low complexity • `PR:N` No privileges needed • `UI:N` No user interaction • `S:C` Scope Changed (escapes one security boundary to hit another, e.g., container/hypervisor breakout) • `C:H/I:H/A:H` Full CIA impact.
+
+### CVSS v4.0 Upgrades (Tested in CEH v13)
+
+Released by FIRST in late 2023 and emphasized in CEH v13, **CVSS v4.0** fixes common v3.1 scoring blind spots:
+
+| Feature | CVSS v3.1 | CVSS v4.0 |
+| :--- | :--- | :--- |
+| **Metric Groups** | Base, Temporal, Environmental | **Base**, **Threat** *(replaces Temporal)*, **Environmental**, **Supplemental** |
+| **Nomenclature** | Single score label | Explicit labels: **`CVSS-B`**, **`CVSS-BT`**, **`CVSS-BE`**, **`CVSS-BTE`** |
+| **Complexity Split** | Single `AC` metric | Splits into **`AC` (Attack Complexity)** + **`AT` (Attack Requirements)** |
+| **User Interaction** | `None (N)`, `Required (R)` | **`None (N)`**, **`Passive (P)`**, **`Active (A)`** |
+| **Scope Replacement** | Single `Scope (U/C)` toggle | Explicit **Vulnerable System (`VC/VI/VA`)** vs. **Subsequent System (`SC/SI/SA`)** |
+| **OT & Supplemental** | Not included | Adds **Safety (`S`)**, Automatable, Recovery, Value Density, Response Effort (do **not** alter numeric score) |
+
+### How Modern Teams Combine CVSS + EPSS + KEV
+
+| Metric | Question It Answers | Strength | Blind Spot Alone |
+| :--- | :--- | :--- | :--- |
+| **CVSS** | *How severe is the blast radius if exploited?* | Universal technical baseline | Marks too many unexploited flaws as High/Critical |
+| **EPSS** | *How likely is exploitation in the next 30 days?* | Data-driven likelihood filtering | Low score never guarantees zero targeted risk |
+| **CISA KEV** | *Are attackers actively exploiting this right now?* | Immediate signal for real-world urgency | Only covers *confirmed*, widely tracked CVEs |
+
+> [!TIP]
+> **Smart Triage Formula:** A `CVSS 7.8` flaw that is **Internet-facing + on CISA KEV + high EPSS** beats a `CVSS 9.8` flaw isolated inside an air-gapped lab with no active exploit!
+
+---
+
+## 7. Scan Accuracy: True/False Positives & Negatives
+
+Every vulnerability scanner makes classification trade-offs — understanding the **2×2 confusion matrix** is mandatory for the exam.
+
+| Scanner Output \ Reality | Vulnerability **Actually Exists** | Vulnerability **Does NOT Exist** |
+| :--- | :--- | :--- |
+| **Scanner Flags It** | **True Positive (TP)** — Correctly detected flaw | **False Positive (FP — Type I Error)** — False alarm; wastes analyst time |
+| **Scanner Misses It** | **False Negative (FN — Type II Error)** — **MOST DANGEROUS** silent blind spot | **True Negative (TN)** — Correctly reported clean |
+
+- **Why False Positives happen:** Linux distros (Debian, Ubuntu, RHEL) **backport security fixes** while keeping the original major version banner — an unauthenticated scanner sees the old banner string and cries wolf.
+- **Why False Negatives happen:** Firewall/IDS dropping probes, unauthenticated scan missing local flaws, outdated plugin/NVT feeds, or services running on non-standard ports.
+- **How to shrink both:** Switch to **credentialed scans**, keep feeds updated daily, validate high-risk findings manually, and run complementary scanners (e.g., network + host agent + SCA).
+
+---
+
+## 8. Top Vulnerability Scanners Compared
+
+| Tool | License / Model | Signature / Check Unit | Best Known For |
+| :--- | :--- | :--- | :--- |
+| **Tenable Nessus** | Commercial (Essentials tier for small labs) | **`.nasl` plugins** (NASL — Nessus Attack Scripting Language) | Enterprise gold standard for credentialed host/network scans and CIS compliance checks |
+| **OpenVAS / Greenbone (GVM)** | Open Source (Community) / Commercial | **NVTs** (Network Vulnerability Tests) via daily Greenbone feed | Full-featured open-source enterprise network scanner (`openvas`, `gvmd`, `gsad`) |
+| **Qualys (VMDR / Cloud)** | Commercial SaaS | Cloud-updated QIDs (Qualys IDs) | Zero-infrastructure SaaS scanning using lightweight cloud agents + virtual appliances |
+| **Rapid7 Nexpose / InsightVM** | Commercial | Dynamic vulnerability checks + **Real Risk Score (1–1000)** | Combining CVSS with active exploit/malware telemetry and dynamic asset tagging |
+| **Nikto** | Open Source | Web server test database | Fast HTTP/HTTPS web server checks: outdated server versions, risky files, dangerous methods (e.g., `TRACE`) |
+| **Lynis** | Open Source | Built-in OS audit & hardening tests | Lightweight **local Linux/Unix/macOS** security auditing, hardening index, and compliance checks |
+| **Trivy** | Open Source (Aqua Security) | CVE / IaC / Secret databases | Modern cloud-native scanning for **container images, filesystems, Git repos, Kubernetes, and IaC** |
+
+---
+
+## 9. Reporting, Risk Triage & Risk-Based Patch SLAs
+
+### Audience-Matched Reports
+
+- **Executive Summary:** Risk heatmaps, business exposure, KEV exposure count, SLA compliance %, and month-over-month **Trend Analysis** (tracking Mean Time to Remediate — MTTR).
+- **Technical Report:** Exact CVE/CWE IDs, affected host/package/port, scan evidence, owner team, reproduction guidance, and step-by-step fix or workaround.
+
+### The 4 Risk Response Strategies
+
+```mermaid
+flowchart TD
+    F["Confirmed Vulnerability"] --> Q1{"Can we patch or fix it cleanly?"}
+    Q1 -- "Yes" --> R1["1. Remediate - Apply official patch or fix config"]
+    Q1 -- "No" --> Q2{"Can compensating controls cut risk?"}
+    Q2 -- "Yes" --> R2["2. Mitigate - WAF virtual patch, ACL, segment, disable feature"]
+    Q2 -- "No" --> Q3{"Can financial loss be shared?"}
+    Q3 -- "Yes" --> R3["3. Transfer - Cyber insurance or SLA-backed provider"]
+    Q3 -- "No" --> R4["4. Accept - Formal executive sign-off & documented residual risk"]
+```
+
+### Typical Risk-Based Patch SLA Framework (Industry Guidance)
+
+Exact SLAs vary by regulation (PCI-DSS, HIPAA, SOC 2, CISA BOD) and business tolerance — below is a widely adopted risk-based template:
+
+| Priority Tier | Criteria Example | Target Remediation SLA |
+| :--- | :--- | :--- |
+| **Emergency / P0** | Actively exploited (**CISA KEV**) + Internet-facing or Critical asset | **24–72 hours** (or immediate compensating control) |
+| **Critical / P1** | `CVSS 9.0–10.0` (or high EPSS on production asset) | **7–14 days** |
+| **High / P2** | `CVSS 7.0–8.9` | **30 days** |
+| **Medium / P3** | `CVSS 4.0–6.9` | **60–90 days** |
+| **Low / P4** | `CVSS 0.1–3.9` | **Next scheduled maintenance cycle (90–180 days)** |
+
+Always test patches in a **staging/UAT environment** before production rollout, keep rollback plans ready, and apply **compensating controls** (micro-segmentation, WAF rules, feature toggles) whenever legacy or OT systems cannot be patched immediately.
+
+---
+
+## CEH v13 AI Perspective
+
+CEH v13 highlights how AI transforms vulnerability management from noisy spreadsheet triage into faster, context-aware defense:
+
+- **Contextual Risk Prioritization:** AI models correlate CVE severity, **EPSS trends**, exploit chatter, asset criticality, and **code/network reachability** to push the ~5% of truly dangerous flaws to the top of the queue.
+- **Deduplication & Alert Noise Reduction:** Clustering identical findings across scanners, containers, and cloud layers eliminates duplicate tickets.
+- **Automated Remediation Guidance:** AI assistants map findings to exact upgrade paths, config diffs, or compensating WAF/firewall policies — accelerating MTTR.
+- **Predictive Attack-Path Analysis:** Graph + ML analytics identify how low-severity misconfigurations chain together toward crown-jewel assets.
+- **Caveat for Defenders:** Always verify AI-generated remediation snippets in staging — hallucinated config lines or breaking library upgrades can create outages or new misconfigurations.
+
+---
+
+## Defense, Hardening & Detection Engineering
+
+- **Protect Scanner Credentials:** Store credentialed scan accounts in a PAM vault with **read-only, least-privilege** permissions, IP allow-listing from scanner hosts only, and strong audit logging.
+- **Maintain Live Asset Inventory & SBOMs:** Shadow IT and forgotten cloud instances cause massive blind spots; pair continuous discovery with Software Bills of Materials (**SBOMs**) for fast zero-day impact lookups (e.g., finding every Log4j copy in minutes).
+- **Detect Unauthorized Active Scans:** Monitor IDS/firewall logs and SIEM correlations for sudden single-source port sweeps, high HTTP 404/403 spikes (typical of web scanners like Nikto), or unexpected SSH/SMB login failures across subnets. Exclude *authorized* scanner IPs via scheduled change windows so real attackers still fire alerts!
+- **Enforce Configuration Drift Detection:** Continuous compliance monitoring (CIS Benchmarks, Lynis, IaC checks in CI/CD) stops misconfigurations *before* deployment.
+
+---
+
+## High-Yield Exam Traps & Quick Distinctions
+
+| Concept | Common Exam Distractor | Verified Fact |
+| :--- | :--- | :--- |
+| **Tree-Based vs. Inference-Based** | Thinking both scan linearly | **Inference-based** adapts dynamically mid-scan using prior responses; **Tree-based** follows a rigid predefined decision tree |
+| **Credentialed Scan Traffic** | Assuming login scans are noisier | Credentialed scans generate **less** network traffic and **far fewer false positives** than unauthenticated banner scans |
+| **False Positive vs. False Negative** | Picking False Positive as worst | **False Negative (Type II)** is most dangerous because real critical flaws remain invisible |
+| **CVSS v3.1 `Scope` vs. `AV`** | Confusing `Scope` with network reach | `Scope` tracks whether exploiting one component crosses a **security authority boundary** (renamed Vulnerable vs. Subsequent System in v4.0) |
+| **CVSS v4.0 Group Names** | Looking for "Temporal" in v4.0 | v4.0 renames Temporal to **Threat** (`CVSS-BT` / `CVSS-BTE`) and adds **Supplemental** metrics + **`AT`** |
+| **NASL vs. NVT** | Mixing Nessus and OpenVAS terms | **NASL** (`.nasl`) belongs to **Tenable Nessus**; **NVT** belongs to **OpenVAS / Greenbone** |
+| **CVSS vs. EPSS vs. KEV** | Using CVSS as sole patch trigger | CVSS = **severity**, EPSS = **30-day probability**, KEV = **confirmed active exploitation** |
+
+---
+
+## Practice Check (3 Original 312-50-Style Questions)
+
+**Q1.** A security team runs an unauthenticated vulnerability scan against Debian Linux web servers and receives dozens of Critical alerts claiming outdated Apache versions. Upon review, the distro already applied backported security fixes without changing the major version banner. Which type of error occurred, and what single change best eliminates it?
+- A. False Negative; increase firewall logging
+- B. False Positive; switch to a credentialed (authenticated) scan
+- C. True Positive; disable port scanning completely
+- D. False Negative; switch from agent-based to external scanning
+
+<details>
+<summary>Show Answer & Explanation</summary>
+
+**Answer: B — False Positive; switch to a credentialed (authenticated) scan.**  
+The scanner flagged a vulnerability that is not actually exploitable due to backported distro patches (**Type I / False Positive**). A **credentialed scan** queries exact installed package patch levels locally instead of guessing from banners.
+
+</details>
+
+**Q2.** Which vulnerability scanner architecture dynamically modifies its upcoming test plan during a scan — for example, dropping Windows IIS tests and enabling Java/Tomcat checks after identifying Tomcat on port 8080?
+- A. Tree-based scanner
+- B. Passive span scanner
+- C. Inference-based scanner
+- D. Agentless compliance scanner
+
+<details>
+<summary>Show Answer & Explanation</summary>
+
+**Answer: C — Inference-based scanner.**  
+An **inference-based** scanner adapts dynamically based on earlier probe responses, avoiding irrelevant checks and cutting scan time. A **tree-based** scanner follows a rigid, predetermined decision tree.
+
+</details>
+
+**Q3.** Under CVSS v4.0, which nomenclature represents a score combining Base, Threat (formerly Temporal), and Environmental metrics?
+- A. `CVSS-B`
+- B. `CVSS-BT`
+- C. `CVSS-BE`
+- D. `CVSS-BTE`
+
+<details>
+<summary>Show Answer & Explanation</summary>
+
+**Answer: D — `CVSS-BTE`.**  
+CVSS v4.0 explicitly distinguishes **`CVSS-B`** (Base only), **`CVSS-BT`** (Base + Threat), **`CVSS-BE`** (Base + Environmental), and **`CVSS-BTE`** (Base + Threat + Environmental combined). Supplemental metrics do not alter the numeric score.
+
+</details>
+
+---
+
+## Related Repository Resources
+
+- [🧰 Nmap Masterclass](../../tools/Nmap/README.md) — Service/version detection and NSE auditing fundamentals
+- [📋 Module 05 PDF Reference](./CEHv13%20-%20Module%2005%20-%20Vulnerability%20Analysis.pdf) — Full official slide deck
+- [⬅️ Module 04 — Enumeration](../Module%2004/README.md) — Gathering user/service context before scanning
+- [➡️ Module 06 — System Hacking](../Module%2006/README.md) — How discovered vulnerabilities turn into host compromise
+- [🎯 CEH v13 Exam Pattern & Practice Questions](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md)
 
 ---
 
 <div align="center">
 
-[⬅️ Previous: Module 04 — Enumeration](../Module%2004/README.md) • [Next: Module 06 — System Hacking ➡️](../Module%2006/README.md)
+[⬅️ Previous: Module 04 — Enumeration](../Module%2004/README.md) • [📚 CEH Hub](../README.md) • [🎯 Exam Guide](../CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) • [Next: Module 06 — System Hacking ➡️](../Module%2006/README.md)
 
 </div>

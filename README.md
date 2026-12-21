@@ -50,9 +50,12 @@ flowchart TD
     Hub --> CEH["🎓 CEH v13 Master Track\n(CEHv13/)"]
 
     CaseStudies --> CS1["Genesis Market: Operation Cookie Monster"]
-    CEH --> CEH1["Module 01: Intro to Ethical Hacking"]
-    CEH --> CEH2["Module 02: Footprinting & Recon"]
-    CEH --> CEH3["Module 03: Scanning Networks"]
+    CaseStudies --> CSS["Case Study Solutions & Reports\n(Case Study Solutions/)"]
+    CEH --> CEHExam["Exam Pattern & 50 Practice Qs\n(Blueprint v5.0 / 312-50)"]
+    CEH --> CEHP1["Phase 1: Modules 01-05\n(Foundations & Recon)"]
+    CEH --> CEHP2["Phase 2: Modules 06-12\n(Network & Host Hacking)"]
+    CEH --> CEHP3["Phase 3: Modules 13-18\n(Web, Wireless & IoT/OT)"]
+    CEH --> CEHP4["Phase 4: Modules 19-20\n(Cloud & Cryptography)"]
 
     Tools --> T1["Nmap Complete Course"]
     Tools --> T2["John the Ripper Course"]
@@ -115,11 +118,14 @@ flowchart TD
 
 | Category | Module / Topic | Core Technologies | Level | Direct Link |
 | :--- | :--- | :--- | :---: | :---: |
-| 🎓 **CEH v13** | **Master Curriculum (All 20 Modules)** | ANSI 17024 Accredited, 4-Phase Architecture, AI-Powered Ethical Hacking, Exam 312-50 | All Levels | [Explore Hub](./CEHv13/README.md) |
-| 🎓 **CEH v13** | **Module 01: Introduction to Ethical Hacking** | InfoSec, CIA Triad, AAA, Attack Models, Kill Chains, Diamond Model, CTI, AI in Pentesting | All Levels | [Explore](./CEHv13/Module%2001/README.md) |
-| 🎓 **CEH v13** | **Module 02: Footprinting and Reconnaissance** | Passive/Active OSINT, Whois, DNS Recon, Google Dorking, Subdomain Harvesting, Email Tracking | All Levels | [Explore](./CEHv13/Module%2002/README.md) |
-| 🎓 **CEH v13** | **Module 03: Scanning Networks** | TCP Flags, 3-Way Handshake, SYN/Connect/Inverse Scans, Nmap, Hping3, Idle Scan, Checksums | All Levels | [Explore](./CEHv13/Module%2003/README.md) |
+| 🎓 **CEH v13** | **Master Curriculum Hub (All 20 Modules)** | ANSI 17024, 4-Phase Architecture, AI-Powered Hacking, 30 PDFs | All Levels | [Explore Hub](./CEHv13/README.md) |
+| 🎓 **CEH v13** | **Exam Pattern, Blueprint v5.0 & 50 Practice Qs** | 312-50 (125 MCQs / 4h), Practical (20 / 6h), 9 Domains, Cheat Sheet | Exam Prep | [Open Guide](./CEHv13/CEH_EXAM_PATTERN_AND_PRACTICE_QUESTIONS.md) |
+| 🎓 **CEH v13** | **Modules 01–05: Foundations & Recon** | Ethical Hacking, OSINT, Scanning, Enumeration, Vuln Analysis | Phase 1 | [M01](./CEHv13/Module%2001/README.md) · [M02](./CEHv13/Module%2002/README.md) · [M03](./CEHv13/Module%2003/README.md) · [M04](./CEHv13/Module%2004/README.md) · [M05](./CEHv13/Module%2005/README.md) |
+| 🎓 **CEH v13** | **Modules 06–12: Network & Host Hacking** | System Hacking, Malware, Sniffing, Social Eng, DoS, Sessions, IDS | Phase 2 | [M06](./CEHv13/Module%2006/README.md) · [M07](./CEHv13/Module%2007/README.md) · [M08](./CEHv13/Module%2008/README.md) · [M09](./CEHv13/Module%2009/README.md) · [M10](./CEHv13/Module%2010/README.md) · [M11](./CEHv13/Module%2011/README.md) · [M12](./CEHv13/Module%2012/README.md) |
+| 🎓 **CEH v13** | **Modules 13–18: Web, Wireless & IoT/OT** | Web Servers/Apps, SQLi, Wi-Fi/WPA3, Mobile, IoT & SCADA/ICS | Phase 3 | [M13](./CEHv13/Module%2013/README.md) · [M14](./CEHv13/Module%2014/README.md) · [M15](./CEHv13/Module%2015/README.md) · [M16](./CEHv13/Module%2016/README.md) · [M17](./CEHv13/Module%2017/README.md) · [M18](./CEHv13/Module%2018/README.md) |
+| 🎓 **CEH v13** | **Modules 19–20: Cloud & Cryptography** | IAM, Buckets, Docker/K8s, AES/RSA/ECC, Hashing, PKI & TLS 1.3 | Phase 4 | [M19](./CEHv13/Module%2019/README.md) · [M20](./CEHv13/Module%2020/README.md) |
 | 🍪 **Case Study** | **Genesis Market: Operation Cookie Monster** | Identity-as-a-Service, Infostealers (RedLine/Vidar), Session Cookie Hijacking, EA Breach, Splunk, Python Triage | Advanced | [Explore](./Case%20Study/Genesis%20Market/README.md) |
+| 🔬 **Solutions** | **Case Study Solutions & Forensic Reports** | Genesis Market, MGM Resorts, STUXNET Root-Cause & Remediation Blueprints | Advanced | [Explore](./Case%20Study%20Solutions/README.md) |
 | 🔒 **Git & GitHub** | **How to Use Git & GitHub Securely** | Essential Commands, Git 4-Zones, Ed25519 SSH, `gh` CLI, Signed Commits | All Levels | [Explore](./GitHub_Security/How_to_Use_GitHub_Securely_Complete_Guide.md) |
 | 🔒 **DevSecOps** | **GitHub Security & Hardening Masterclass** | Breach Case Studies (Uber/Toyota), Secret Scanning, Gitleaks, OIDC, Actions | All Levels | [Explore](./GitHub_Security/GitHub_Security_and_Hardening_Masterclass.md) |
 | 🔎 **OSINT** | **Open Source Intelligence & Threat Reconnaissance** | Complete 20-Domain Framework: Shodan, Censys, Subfinder, Holehe, GEOINT, Dark Web, Crypto | Professional | [Explore](./OSINT/Over%20all%20OSINT/README.md) |
