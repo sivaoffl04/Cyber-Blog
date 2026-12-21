@@ -15,7 +15,7 @@
 - D) Clearing Logs → Maintaining Access → Escalating Privileges → Gaining Access
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The CEH model follows gaining initial access, elevating privileges, establishing persistence to maintain access, and attempting to erase evidence. Defenders design controls to interrupt transitions between each stage.
 
@@ -28,7 +28,7 @@
 - D) Passive sniffing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Active online attacks interact directly with a live authentication endpoint to test credentials. Defenses such as MFA, rate limiting, and anomaly monitoring directly disrupt live guessing.
 
@@ -41,7 +41,7 @@
 - D) It disables Multi-Factor Authentication (MFA) automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Spreading a small set of common passwords across many accounts keeps per-account failures beneath lockout thresholds. Detection correlates low-rate failures horizontally across the identity population.
 
@@ -54,7 +54,7 @@
 - D) Enforcing short session expiration timeouts
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Credential stuffing capitalizes on users reusing passwords across breached external services and corporate portals. MFA and compromised-password blocklists reduce exposure significantly.
 
@@ -67,7 +67,7 @@
 - D) Salts transmit passwords in plaintext inside network headers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Adding unique random salt values breaks the one-to-one mapping between a password string and its stored hash. Pre-computed lookup tables cannot cover salted password stores efficiently.
 
@@ -80,7 +80,7 @@
 - D) To permit universal cross-site hash sharing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Slow, memory-hard KDFs increase the hardware cost of evaluating each candidate password offline. This sharply limits cracking throughput even after credential database theft.
 
@@ -93,7 +93,7 @@
 - D) Unencrypted challenge fallback
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Kerberos uses a trusted KDC and time-limited encrypted tickets with mutual authentication. Legacy LM and NTLM protocols lack equivalent modern security guarantees.
 
@@ -106,7 +106,7 @@
 - D) Both files store Kerberos tickets in plaintext
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Modern Linux isolates sensitive salted password hashes inside restricted `/etc/shadow` storage while keeping non-secret metadata in `/etc/passwd`. Least-privilege permissions guard the hash store.
 
@@ -119,7 +119,7 @@
 - D) LSASS replaces disk encryption entirely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Windows stores local account hashes in the locked SAM database and handles active session tokens and tickets inside LSASS memory. Hardening both reduces credential harvesting risk.
 
@@ -132,7 +132,7 @@
 - D) Modifying static web page styling files
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Kerberoasting abuses standard service-ticket requests for accounts bearing an SPN so weak service passwords can be tested offline. Long random passwords or managed service accounts mitigate it.
 
@@ -145,7 +145,7 @@
 - D) Blocking legacy broadcast name resolution
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Disabling Kerberos pre-authentication lets an unauthenticated requester receive encrypted material tied to a user's password hash. Enforcing pre-authentication across all accounts closes this gap.
 
@@ -158,7 +158,7 @@
 - D) Disabling network segmentation inside office subnets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Shared local admin credentials enable lateral movement when a single hash is reused across hosts. Unique rotated passwords per endpoint contain compromise blast radius.
 
@@ -171,7 +171,7 @@
 - D) Neither relies on encrypted Kerberos ticket structures
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Forging a TGT compromises broad domain authority via the central TGT signing key, whereas forging a TGS targets one service using that service's secret key. Rotating the respective key invalidates forged tickets.
 
@@ -184,7 +184,7 @@
 - D) Using managed, memory-safe runtimes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Missing bounds checking allows untrusted input to spill into adjacent memory and corrupt program control data. Bounds validation and memory-safe languages address the root cause.
 
@@ -197,7 +197,7 @@
 - D) It converts compiled binaries into interpreted scripts
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Stack canaries act as integrity tripwires between local buffers and saved control data. If corrupted prior to returning, the runtime terminates safely instead of transferring control.
 
@@ -210,7 +210,7 @@
 - D) Rotates DNS records automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DEP/NX separates writable memory from executable instructions using hardware page protections. Data copied into buffers cannot run directly as instructions.
 
@@ -223,7 +223,7 @@
 - D) Replaces host-based firewalls completely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ASLR introduces layout unpredictability on each execution or boot so static memory addresses fail reliably. Combining ASLR with DEP and canaries provides layered defense.
 
@@ -236,7 +236,7 @@
 - D) Neither applies to Linux operating systems
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Vertical escalation crosses trust boundaries upward toward administrative control, while horizontal escalation moves sideways to peer accounts. Least privilege and access separation curb both paths.
 
@@ -249,7 +249,7 @@
 - D) Granting permanent administrative rights to standard users
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Persistence relies on unauthorized startup mechanisms surviving reboots. Allow-listing and continuous integrity diffing flag unexpected changes quickly.
 
@@ -262,7 +262,7 @@
 - D) It replaces endpoint memory protections
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Local administrators can modify or wipe on-host logs once elevated access is achieved. Streaming logs externally to immutable storage preserves forensic integrity and alerts on gaps.
 
@@ -279,7 +279,7 @@
 - D) Steganography; compress image assets on web servers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Low-frequency attempts across numerous accounts indicate password spraying designed to avoid lockouts. Phishing-resistant MFA and behavioral analytics neutralize the risk.
 
@@ -292,7 +292,7 @@
 - D) AS-REP roasting; disable system logging
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Direct service access using a forged TGS without KDC contact characterizes a Silver Ticket tied to that service account's secret. Rotating the service key or adopting managed accounts restores trust.
 
@@ -305,7 +305,7 @@
 - D) Permitting unrestricted inbound administrative access
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** When immediate rewrites are impractical, layered runtime mitigations—canaries, DEP/NX, and ASLR—materially raise exploitation difficulty. Ongoing patching and sandboxing complement these defenses.
 
@@ -318,7 +318,7 @@
 - D) Non-electronic followed by physical
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Accessing a peer's private data represents horizontal escalation, whereas moving from standard user to system authority represents vertical escalation. Auditing both lateral data access and service permissions interrupts this chain.
 
@@ -331,7 +331,7 @@
 - D) Re-imaging immediately without preserving remote records
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Immutable off-host logging prevents attackers from erasing historical trails, and silence detection flags tampered forwarding agents. Statistical steganalysis helps uncover anomalies embedded inside media files.
 
@@ -348,7 +348,7 @@
 - D) Neither triggers failed authentication monitoring
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Password spraying reuses a few common guesses across many users, while credential stuffing replays breached unique pairs. Both are mitigated by MFA, bot defenses, and breached-password monitoring.
 
@@ -361,7 +361,7 @@
 - D) Both are identical terms for local administrator hashes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Golden Tickets confer domain-wide impersonation via a forged TGT, while Silver Tickets target individual services via a forged TGS. Scope and required compromised secrets distinguish them cleanly.
 
@@ -374,7 +374,7 @@
 - D) None function at the operating system or compiler level
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Canaries detect sequential overwrites, DEP/NX blocks executing data pages, and ASLR randomizes memory placement. Each mitigation counters a distinct link in memory-corruption chains.
 
@@ -387,7 +387,7 @@
 - D) Horizontal applies only to Windows; vertical applies only to Linux
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Horizontal movement shifts sideways among equivalent accounts, whereas vertical escalation moves upward in privilege. Robust authorization checks and least-privilege design protect against both.
 
@@ -400,7 +400,7 @@
 - D) Steganography and ADS are interchangeable encryption algorithms
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** User-mode rootkits tamper with higher-level APIs while kernel-mode rootkits subvert core operating system internals; steganography conceals data within media bit patterns such as Least Significant Bit (LSB) encoding, whereas ADS hides extra named data streams inside filesystem metadata.
 
@@ -410,7 +410,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

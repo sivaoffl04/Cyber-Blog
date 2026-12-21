@@ -23,7 +23,7 @@
 - D) Turning on database audit logs
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Mixing untrusted values straight into SQL command text blurs the boundary between program structure and literal data inside the database parser.
 
@@ -36,7 +36,7 @@
 - D) Filtering quotes only in client-side JavaScript
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Parameterized queries compile the fixed SQL template separately from bound values, stopping untrusted input from altering query structure.
 
@@ -49,7 +49,7 @@
 - D) Physical hardware fault
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Error-based in-band techniques observe verbose engine messages returned straight inside the active HTTP response.
 
@@ -62,7 +62,7 @@
 - D) ARP spoofing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** UNION-based in-band techniques merge compatible extra query results directly into the rendered application response.
 
@@ -75,7 +75,7 @@
 - D) Stored XSS
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Boolean inferential checks observe binary behavioral changes when no direct query data or errors appear.
 
@@ -88,7 +88,7 @@
 - D) Scanning wireless beacon frames
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Time-based inferential checks detect conditional truth values exclusively via measurable server response latency.
 
@@ -101,7 +101,7 @@
 - D) Session fixation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Out-of-band channels rely on secondary external callbacks (such as DNS/HTTP) when normal response timing is unobservable.
 
@@ -114,7 +114,7 @@
 - D) Enabling directory listing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Preventing unnecessary outbound database egress breaks secondary callback channels entirely.
 
@@ -127,7 +127,7 @@
 - D) A query uses two tables legitimately
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Second-order flaws trigger downstream when previously persisted data is later concatenated unsafely into another query.
 
@@ -140,7 +140,7 @@
 - D) Allowlists disable indexing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SQL placeholders bind literal data only; dynamic structural names require strict server-side allowlists.
 
@@ -153,7 +153,7 @@
 - D) Databases ignore parameterized queries when regex exists
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Pattern-based blocklists struggle against encoding, comment, and syntax variations, leaving core parser risk intact.
 
@@ -166,7 +166,7 @@
 - D) Applying least-privilege database roles
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ORMs stay safe only when using parameterized builders; dropping down to raw string concatenation reopens injection risk.
 
@@ -179,7 +179,7 @@
 - D) Sharing one admin password across all microservices
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Scoping database accounts strictly to required tables/operations limits blast radius if any query flaw slips through.
 
@@ -192,7 +192,7 @@
 - D) They ignore RAM limits
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Non-relational APIs remain vulnerable whenever untrusted operator structures flow straight into query objects.
 
@@ -205,7 +205,7 @@
 - D) `1521`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MySQL/MariaDB listens by default on TCP `3306` and should remain isolated from public networks.
 
@@ -218,7 +218,7 @@
 - D) `1521`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** PostgreSQL listens by default on TCP `5432`, enforcing parameterized queries and least-privilege roles.
 
@@ -231,7 +231,7 @@
 - D) `1521`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Microsoft SQL Server defaults to TCP `1433` and requires private network placement plus disabled unnecessary features.
 
@@ -244,7 +244,7 @@
 - D) `1521`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Oracle database listeners default to TCP `1521` and must sit behind strict network segmentation.
 
@@ -257,7 +257,7 @@
 - D) Databases stop logging internally
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Suppressing detailed database errors removes easy schema/version reconnaissance clues while keeping internal diagnostics logged privately.
 
@@ -270,7 +270,7 @@
 - D) Display screen savers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Database Activity Monitoring observes query patterns directly to flag abnormal access volume or unexpected structural changes.
 
@@ -287,7 +287,7 @@
 - D) Increase database connection pool size
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Binding untrusted login values via prepared statements fixes concatenation root cause structurally rather than masking symptoms.
 
@@ -300,7 +300,7 @@
 - D) Remove indexes on the table
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Immutable server-side allowlists safely validate dynamic SQL identifiers that bound parameters cannot represent.
 
@@ -313,7 +313,7 @@
 - D) HTTP cache header drift
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Delayed triggering inside a separate reporting job defines second-order SQL injection.
 
@@ -326,7 +326,7 @@
 - D) Removing all database audit logs
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Combining least privilege, isolation, egress controls, suppressed errors, and DAM/WAF creates layered database resilience.
 
@@ -339,7 +339,7 @@
 - D) Clickjacking
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Latency changes without visible errors or content shifts characterize time-based inferential SQLi.
 
@@ -356,7 +356,7 @@
 - D) Both expose full table dumps immediately on screen
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Direct same-channel output defines in-band SQLi; indirect true/false or timing deduction defines blind SQLi.
 
@@ -369,7 +369,7 @@
 - D) Both require identical visible error text
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Content change differentiates boolean blind checks from delay-based timing inference.
 
@@ -382,7 +382,7 @@
 - D) Prepared statements replace all authentication
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Structural protocol separation beats fragile text-pattern filtering consistently across languages and encodings.
 
@@ -395,7 +395,7 @@
 - D) Both always trigger on signup pages only
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Immediate single-request impact marks first-order injection; deferred trigger from stored input marks second-order injection.
 
@@ -408,7 +408,7 @@
 - D) Both require ICMP echo packets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Both exploit untrusted input influencing query semantics—via concatenated SQL text versus unvalidated NoSQL operator objects.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

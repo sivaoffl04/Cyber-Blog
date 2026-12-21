@@ -23,7 +23,7 @@
 - D) `403 Forbidden`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Authorization failures after valid authentication return `403 Forbidden`, signaling that permissions—not missing credentials—blocked access.
 
@@ -36,7 +36,7 @@
 - D) File was permanently moved
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `401 Unauthorized` denotes missing or invalid authentication proof, prompting the client to supply credentials.
 
@@ -49,7 +49,7 @@
 - D) To stop cookies from expiring
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reducing verbose server headers limits passive version profiling, though timely patching remains the real underlying control.
 
@@ -62,7 +62,7 @@
 - D) Blocks POST requests
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Auto-generated folder indexes expose unintended files, scripts, and internal structure to any external visitor.
 
@@ -75,7 +75,7 @@
 - D) It blocks search engine indexing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** HTTP write extensions broaden the file-modification surface; disabling unused WebDAV methods limits tampering risk.
 
@@ -88,7 +88,7 @@
 - D) Routers dropping ICMP echo replies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Request smuggling arises when intermediary proxies and origins disagree on message-length framing across `Content-Length` and `Transfer-Encoding`.
 
@@ -101,7 +101,7 @@
 - D) Cleartext FTP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Uniform end-to-end HTTP/2 framing avoids ambiguous text-based length boundaries between proxies and origin servers.
 
@@ -114,7 +114,7 @@
 - D) Invalid DNS MX records
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Exposed version-control metadata inside a web root allows reconstruction of source files, commits, and sensitive history.
 
@@ -127,7 +127,7 @@
 - D) Availability elimination
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Least-privilege worker accounts contain potential compromise strictly to the minimum permissions required for serving web content.
 
@@ -140,7 +140,7 @@
 - D) `POST`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Disabling unused diagnostic methods such as `TRACE` shrinks unnecessary HTTP attack surface.
 
@@ -153,7 +153,7 @@
 - D) Flooding UDP port `123`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cache poisoning abuses unkeyed HTTP inputs so a shared cache stores and redistributes altered responses to subsequent visitors.
 
@@ -166,7 +166,7 @@
 - D) BGP route reflector
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Web server auditors check common misconfigurations, outdated banners, risky methods, and exposed default files efficiently.
 
@@ -179,7 +179,7 @@
 - D) Internal database timeout
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Status `429` signals rate-limit enforcement, helping throttle abusive request bursts before exhausting server capacity.
 
@@ -192,7 +192,7 @@
 - D) Unencrypted FTP Defaults
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CIS Benchmarks codify repeatable, tested baseline configurations across Apache, Nginx, IIS, and operating systems.
 
@@ -205,7 +205,7 @@
 - D) To remove TLS requirements
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Network segmentation and container/filesystem isolation restrict lateral movement and host exposure if a service fails.
 
@@ -218,7 +218,7 @@
 - D) Improved error handling
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Non-executable backup extensions bypass server interpreters and may be downloaded directly as readable configuration text.
 
@@ -231,7 +231,7 @@
 - D) Replaces software patching permanently
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reverse proxies shield origin addresses, enforce TLS centrally, normalize requests, and absorb volumetric traffic bursts.
 
@@ -244,7 +244,7 @@
 - D) SSI stops `GET` requests
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy server-side templating extensions widen risk if untrusted input reaches directive parsers; disable them unless needed.
 
@@ -257,7 +257,7 @@
 - D) `5xx`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** HTTP `5xx` responses reflect backend or gateway processing failures rather than malformed client syntax (`4xx`).
 
@@ -270,7 +270,7 @@
 - D) To disable TLS verification
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Off-host log centralization preserves forensic integrity and highlights scanning, abuse, and outage trends early.
 
@@ -287,7 +287,7 @@
 - D) Increase log retention only without removing the files
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Removing sensitive backups from web-accessible directories and disabling directory indexing eliminates both discovery and exposure.
 
@@ -300,7 +300,7 @@
 - D) Turn off reverse proxy buffering
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Consistent framing validation and end-to-end HTTP/2 remove parsing mismatches between proxy tiers.
 
@@ -313,7 +313,7 @@
 - D) Disable Windows Firewall
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Removing unnecessary HTTP write methods closes unauthorized upload risk immediately while permissions enforce defense in depth.
 
@@ -326,7 +326,7 @@
 - D) Enable directory listing for easy debugging
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Non-root execution, read-only mounts, and dropped capabilities sharply reduce impact if an attacker exploits a worker flaw.
 
@@ -339,7 +339,7 @@
 - D) Disable patching schedules
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Generic external error pages reduce reconnaissance leakage while full private logs retain debugging and SOC visibility.
 
@@ -356,7 +356,7 @@
 - D) There is no difference between the two
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Server security focuses on daemon/OS hardening, whereas application security focuses on custom business code and input handling.
 
@@ -369,7 +369,7 @@
 - D) Both mean identical success states
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `401` asks *who are you?*; `403` says *I know who you are, and access is denied*.
 
@@ -382,7 +382,7 @@
 - D) Both describe identical browser cookies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Both variants reflect framing-parser mismatches, differing only in which tier trusts `Content-Length` versus `Transfer-Encoding`.
 
@@ -395,7 +395,7 @@
 - D) Cache poisoning requires physical USB drives
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Directory listing exposes existing folder contents; cache poisoning corrupts cached responses served across users.
 
@@ -408,7 +408,7 @@
 - D) Reverse proxies work only on wireless networks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Forward proxies broker client egress; reverse proxies protect and distribute traffic toward backend servers.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

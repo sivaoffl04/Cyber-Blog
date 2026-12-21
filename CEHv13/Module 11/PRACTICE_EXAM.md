@@ -23,7 +23,7 @@
 - D) `Max-Age`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cookie-scoping flags restrict where cookies travel, whereas `HttpOnly` blocks client-side scripting APIs from reading session identifiers directly.
 
@@ -36,7 +36,7 @@
 - D) Forces automatic rotation every five seconds
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Transport flags control whether browsers transmit session state over cleartext channels; restricting transmission to HTTPS keeps tokens confidential on the wire.
 
@@ -49,7 +49,7 @@
 - D) `SameSite=Open`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cross-site cookie policies dictate when browsers attach stored credentials automatically; stricter modes withhold cookies from third-party navigations to curb forged requests.
 
@@ -62,7 +62,7 @@
 - D) Transport Layer Security (TLS) skips encrypting URL paths
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Placing bearer credentials in URLs widens accidental exposure across client logs, intermediary proxies, screenshots, and HTTP referral headers.
 
@@ -75,7 +75,7 @@
 - D) Browsers disable cookies in private mode
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Trusting a pre-login session handle after authentication allows an initiator who knew that handle to inherit the elevated post-login session.
 
@@ -88,7 +88,7 @@
 - D) Base64 encoding of the client Internet Protocol (IP) address
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Session tokens rely on unpredictability; cryptographic randomness prevents statistical guessing from sequential or timestamp-derived patterns.
 
@@ -101,7 +101,7 @@
 - D) `Cache-Control`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** HSTS instructs browsers to upgrade and enforce encrypted connections automatically, reducing opportunistic protocol downgrade windows.
 
@@ -114,7 +114,7 @@
 - D) By modifying Border Gateway Protocol (BGP) routes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Endpoint browser compromise operates inside the trusted application context after transport encryption terminates, bypassing network-layer confidentiality alone.
 
@@ -127,7 +127,7 @@
 - D) A server disables authentication temporarily
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Blind hijacking relies on predicting protocol sequence state to inject data without receiving visible confirmation traffic back from the peer.
 
@@ -140,7 +140,7 @@
 - D) Wireless beacon flooding
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** When two speakers hold mismatched TCP sequence expectations, continuous corrective acknowledgments create noisy traffic loops known as an ACK storm.
 
@@ -153,7 +153,7 @@
 - D) Keeping tokens strictly in memory
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Token integrity depends on strict algorithm allowlisting and strong signing keys; accepting unsigned headers or guessable secrets lets forged claims pass validation.
 
@@ -166,7 +166,7 @@
 - D) JWTs work only over unencrypted HTTP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Encoding transforms representation for safe transport without hiding content; sensitive data requires encryption rather than Base64 encoding.
 
@@ -179,7 +179,7 @@
 - D) Address Resolution Protocol (ARP)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Proof-of-possession protocols tie tokens cryptographically to a client key so copied bearer credentials fail validation on another host.
 
@@ -192,7 +192,7 @@
 - D) Replaces TLS certificates with plaintext tokens
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Event-driven session evaluation shortens the abuse window by revoking tokens rapidly after identity risk changes rather than waiting for token expiration.
 
@@ -205,7 +205,7 @@
 - D) Installing a malicious firmware image on a switch
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Protecting only the login exchange leaves subsequent plaintext session cookies exposed to passive interception on shared networks.
 
@@ -218,7 +218,7 @@
 - D) `__User-`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Standardized cookie prefixes bind cookies tightly to HTTPS, root paths, and exact origins, mitigating cross-subdomain overwrite risks.
 
@@ -231,7 +231,7 @@
 - D) Infinite session persistence with manual logout
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Pairing inactivity limits with hard maximum lifetimes bounds how long either an abandoned or captured token stays usable.
 
@@ -244,7 +244,7 @@
 - D) It allows unauthenticated fallback to plaintext HTTP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Modern TLS versions eliminate obsolete cipher choices and require forward-secret key exchange so long-term key loss does not expose past sessions.
 
@@ -257,7 +257,7 @@
 - D) `SYN`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** TCP reset control packets abort active connections immediately, enabling disruptive session termination if spoofed successfully.
 
@@ -270,7 +270,7 @@
 - D) Prevents DNS cache poisoning
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Step-up authentication forces fresh identity proof before high-impact operations, limiting harm from stolen standard session cookies.
 
@@ -287,7 +287,7 @@
 - D) Move the web server to TCP port `8080`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Full-site TLS paired with HSTS and `Secure` cookies prevents mixed-content redirects from exposing active credentials in cleartext.
 
@@ -300,7 +300,7 @@
 - D) ARP spoofing — disable browser cookies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Regenerating a fresh unpredictable session handle at authentication breaks the link between pre-login and authenticated state.
 
@@ -313,7 +313,7 @@
 - D) Disable logging on the identity provider
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Client-side cache clearing leaves server-side sessions active; revoking central session and refresh state closes the stolen-cookie window.
 
@@ -326,7 +326,7 @@
 - D) Lengthening idle timeouts plus removing rate limiting
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Output encoding and CSP reduce script injection execution while `HttpOnly` blocks direct script access to session cookies.
 
@@ -339,7 +339,7 @@
 - D) Unencrypted Layer 2 wireless beacons
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Readable Base64 claims combined with weak shared signing secrets expose sensitive data and allow unauthorized claim modification.
 
@@ -356,7 +356,7 @@
 - D) Both terms describe identical password-spraying attacks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Spoofing fabricates identity from the start, whereas hijacking assumes control of an already validated, live communication session.
 
@@ -369,7 +369,7 @@
 - D) Both require identical network placement with no difference in detectability
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive observation collects session state silently, while active takeover alters, injects, or terminates traffic directly.
 
@@ -382,7 +382,7 @@
 - D) Fixation encrypts user traffic automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Fixation seeds a token before login; replay reuses a valid authenticated token harvested after login already occurred.
 
@@ -395,7 +395,7 @@
 - D) Hijacking cannot occur over HTTP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CSRF abuses automatic browser credential attachment without reading the token value; hijacking directly acquires or drives the session token.
 
@@ -408,7 +408,7 @@
 - D) Both require disabling the operating system firewall
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MitM resides along the network path, whereas MitB executes inside the endpoint browser where decrypted session data already exists.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

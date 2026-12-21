@@ -23,7 +23,7 @@
 - D) Rotating wallpapers daily
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cyber-physical safety makes continuous availability and human safety the primary goals in OT/ICS design.
 
@@ -36,7 +36,7 @@
 - D) DNP3
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MQTT uses TCP `1883` for plaintext pub/sub messaging and TCP `8883` when protected by TLS.
 
@@ -49,7 +49,7 @@
 - D) LDAP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CoAP serves constrained UDP IoT devices over `5683` (plain) and `5684` (DTLS).
 
@@ -62,7 +62,7 @@
 - D) SNMPv3
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy Modbus TCP (`502`) assumes trusted networks and lacks native auth or encryption—requiring segmentation.
 
@@ -75,7 +75,7 @@
 - D) `POP3`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DNP3 (`20000`) powers utility SCADA telemetry and requires strict Purdue isolation and monitoring.
 
@@ -88,7 +88,7 @@
 - D) `IMAP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Siemens S7 PLCs communicate via `S7comm` (`TCP 102`), necessitating zone separation and change control.
 
@@ -101,7 +101,7 @@
 - D) `RDP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** BACnet (`UDP 47808`) runs building HVAC/lighting automation and should stay off general corporate LANs.
 
@@ -114,7 +114,7 @@
 - D) `TFTP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OPC UA (`TCP 4840`) embeds modern cryptographic authentication and encryption for industrial data exchange.
 
@@ -127,7 +127,7 @@
 - D) Level 5
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The Level 3.5 IDMZ buffers enterprise IT from operations, eliminating direct unmediated IT-to-OT links.
 
@@ -140,7 +140,7 @@
 - D) Level 5
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Purdue Level 0 represents actual physical machinery, sensors, valves, and actuators.
 
@@ -153,7 +153,7 @@
 - D) Shared guest switch
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hardware data diodes enforce one-way telemetry export physically so commands cannot return inward.
 
@@ -166,7 +166,7 @@
 - D) Large favicon files
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Default, hardcoded, or weak credentials remain the leading recurring IoT exposure class.
 
@@ -179,7 +179,7 @@
 - D) `Bluetooth`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** UART exposes serial debug consoles useful for diagnostics—and risky when left open in production hardware.
 
@@ -192,7 +192,7 @@
 - D) `BGP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** JTAG/SWD provide low-level processor debugging and firmware inspection paths on embedded boards.
 
@@ -205,7 +205,7 @@
 - D) `dig`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Binwalk unpacks embedded firmware images to audit bundled files, keys, and outdated libraries.
 
@@ -218,7 +218,7 @@
 - D) Using plaintext HTTP firmware pulls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cryptographic Secure Boot and signed updates ensure only trusted vendor firmware runs on edge devices.
 
@@ -231,7 +231,7 @@
 - D) Encryption breaks all valves
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Removable media and maintenance tools can cross air gaps, proving isolation requires layered monitoring and hygiene.
 
@@ -244,7 +244,7 @@
 - D) Office printer queue
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Safety Instrumented Systems trigger automatic protective shutdowns to prevent physical harm or catastrophic failure.
 
@@ -257,7 +257,7 @@
 - D) Unscheduled firmware flashing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive mirrored inspection protects fragile controllers from aggressive probing downtime.
 
@@ -270,7 +270,7 @@
 - D) Public mobile app store
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** HMIs visualize process data and give operators supervisory controls at Purdue Level 2.
 
@@ -287,7 +287,7 @@
 - D) Disable sensor firewalls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Enforcing TLS (`8883`), client credentials, and topic ACLs eliminates plaintext MQTT sniffing and unauthorized publishing.
 
@@ -300,7 +300,7 @@
 - D) Deploy a consumer Wi-Fi router
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** One-way hardware export satisfies reporting requirements with zero inbound command risk.
 
@@ -313,7 +313,7 @@
 - D) Hospitals prioritize secrecy over patient safety
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Safety-critical uptime dictates passive discovery and scheduled maintenance testing rather than daytime active scans.
 
@@ -326,7 +326,7 @@
 - D) Serve firmware over plaintext HTTP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Locking hardware debug interfaces and enforcing signed boot/OTA updates blocks both physical extraction and tampered updates.
 
@@ -339,7 +339,7 @@
 - D) Shared default vendor password
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Staged IDMZ jump hosts with MFA, time limits, and logging preserve secure vendor maintenance without exposing Level 1 directly.
 
@@ -356,7 +356,7 @@
 - D) Both share identical patch cycles and scan tolerance
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IT protects data confidentiality first; OT protects physical safety and uninterrupted operations first.
 
@@ -369,7 +369,7 @@
 - D) Both reside on Level 5 Internet edges
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** PLCs drive real-time physical logic; HMIs display status and controls to human operators.
 
@@ -382,7 +382,7 @@
 - D) Both require identical TLS certificates by default
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Built-in security separates modern OPC UA from unauthenticated legacy Modbus TCP.
 
@@ -395,7 +395,7 @@
 - D) Both carry identical downtime risk
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Zero-probe passive visibility avoids destabilizing legacy embedded stacks compared to active scanning.
 
@@ -408,7 +408,7 @@
 - D) Both are password-cracking suites
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Physical unidirectional enforcement eliminates software misconfiguration risks inherent in bidirectional firewalls.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

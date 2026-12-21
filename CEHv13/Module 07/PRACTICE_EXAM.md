@@ -17,7 +17,7 @@ Which characteristic most clearly separates a **worm** from a traditional **viru
 - D) A worm never consumes network bandwidth or system memory during propagation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Traditional viruses rely on attaching to host files and typically require human execution to propagate, whereas worms are standalone programs that spread autonomously across networks and frequently cause traffic congestion.
 
@@ -32,7 +32,7 @@ A utility advertised as a free PDF converter secretly opens an unauthorized back
 - D) Cryptojacker
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Trojans conceal hostile functionality behind apparently legitimate software using social engineering and do not self-replicate like viruses or worms.
 
@@ -47,7 +47,7 @@ An incident responder investigates a compromised endpoint exhibiting unauthorize
 - D) Cavity virus
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Remote Access Trojans (RATs) establish an interactive client-server C2 session allowing full remote desktop, file-system, and peripheral control over compromised endpoints.
 
@@ -62,7 +62,7 @@ Why does modern **ransomware** typically combine symmetric encryption (such as A
 - D) Hybrid encryption prevents operating systems from logging file-access metadata
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hybrid encryption pairs high-speed symmetric ciphers for bulk file processing with asymmetric public-key protection over the per-session key so decryption remains restricted without slowing encryption.
 
@@ -77,7 +77,7 @@ In a **double extortion** ransomware incident, what additional pressure tactic d
 - D) Flooding internal printers with ransom instructions via Simple Mail Transfer Protocol (SMTP)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Double extortion layers prior data exfiltration and leak threats onto file encryption so victims face reputational and regulatory pressure even when clean backups exist.
 
@@ -92,7 +92,7 @@ Which statement accurately contrasts a **User-Mode (Ring 3) rootkit** with a **K
 - D) Ring 3 rootkits require physical access to the motherboard to remain active
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Privilege boundaries separate Ring 3 user-mode interception of application APIs from Ring 0 kernel-mode alteration of core OS structures, making kernel tampering deeper and harder to inspect from standard tools.
 
@@ -107,7 +107,7 @@ What defines a **bootkit** compared with an ordinary OS-level rootkit?
 - D) It is limited to removable USB storage devices running legacy file allocation tables
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Bootkits persist in MBR, VBR, or UEFI firmware so they initialize ahead of the OS kernel and weaken OS-resident detection controls from startup onward.
 
@@ -122,7 +122,7 @@ A former administrator planted dormant code in a payroll script scheduled to exe
 - D) Spyware
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Logic bombs remain dormant until a specific condition or insider-defined trigger occurs, and unlike viruses or worms they do not self-replicate.
 
@@ -137,7 +137,7 @@ Why do traditional hash- and file-signature antivirus scanners frequently miss *
 - D) LOLBins bypass Transport Layer Security (TLS) certificate validation automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Fileless threats reside primarily in memory or script stores and repurpose signed native OS utilities (LOLBins), minimizing on-disk artifacts visible to traditional file-signature engines.
 
@@ -152,7 +152,7 @@ Which set of assets is the primary collection target of a typical **infostealer*
 - D) Physical hardware serial numbers etched onto power supplies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Infostealers prioritize high-value session and authentication artifacts—such as cookies, saved credentials, tokens, and wallet stores—to facilitate rapid account takeover.
 
@@ -167,7 +167,7 @@ A host cleaned only of infected `.exe` files repeatedly becomes reinfected after
 - D) Cluster virus
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Multipartite viruses target both boot-sector structures and executable files simultaneously, so incomplete cleanup of only one layer allows reinfection after restart.
 
@@ -182,7 +182,7 @@ Why can a **cavity (spacefiller) virus** evade naive file-integrity monitors tha
 - D) It executes exclusively from the Domain Name System (DNS) resolver cache
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cavity (spacefiller) viruses occupy unused padding or slack space inside a host binary, keeping total file length unchanged and bypassing simple size-based anomaly checks.
 
@@ -197,7 +197,7 @@ Analysts notice that every infected workstation stores a sample with a different
 - D) Directory pointer swapping
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Polymorphic variants rotate encryption keys and decryptor stubs to vary on-disk hashes while reconstructing an identical unpacked payload in memory during execution.
 
@@ -212,7 +212,7 @@ How does a **metamorphic virus** achieve signature evasion differently from a po
 - D) It forwards execution decisions to an external DNS server
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Metamorphic malware dispenses with encryption wrappers and instead rewrites its underlying instructions and control layout per generation, complicating static signature matching.
 
@@ -227,7 +227,7 @@ Which attribute reliably distinguishes a **downloader** from a **dropper**?
 - D) A dropper requires user-mode browser plug-ins to decompress its payload
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Downloaders act as minimal stubs that fetch subsequent stages across a network, whereas droppers package the hidden payload inside the initial file itself.
 
@@ -242,7 +242,7 @@ An attacker bundles a benign calculator application together with a hidden malic
 - D) Fuzzy hasher
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Wrappers (binders) combine a benign decoy program with a secondary payload so both initiate when the user launches the visible application.
 
@@ -257,7 +257,7 @@ During static triage of a Portable Executable (PE) file, a section displays a **
 - D) The executable cannot run on 64-bit Windows architectures
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Shannon entropy quantifies byte randomness on a 0–8 scale; elevated values indicate possible compression or encryption and serve strictly as a triage clue rather than conclusive evidence of malice.
 
@@ -272,7 +272,7 @@ A threat hunter wants to measure the percentage **similarity** between two sligh
 - D) Cyclic Redundancy Check 32-bit (CRC-32)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cryptographic hashes change completely after single-bit alterations, whereas fuzzy hashing (such as CTPH/SSDEEP) estimates structural similarity across closely related sample variants.
 
@@ -287,7 +287,7 @@ Which trait best characterizes an **Advanced Persistent Threat (APT)** compared 
 - D) Absence of any defined reconnaissance or post-compromise objective
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Advanced Persistent Threats emphasize targeted reconnaissance, sustained funding, stealthy dwell time, and strategic long-term objectives rather than noisy opportunistic smash-and-grab runs.
 
@@ -302,7 +302,7 @@ In the **3-2-1-1-0 backup rule** for ransomware resilience, what do the final **
 - D) One Redundant Array of Independent Disks (RAID) parity drive and zero user notifications
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Extending traditional 3-2-1 backups with an immutable or air-gapped copy (`1`) and verified error-free restore testing (`0`) protects recovery even when production credentials are abused.
 
@@ -321,7 +321,7 @@ A Security Operations Center (SOC) receives a suspicious attachment reported by 
 - D) Network sniffing; to test promiscuous mode on the corporate core router
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Static triage inspects metadata, hashes, headers, imports, and readable strings safely offline before any execution, informing whether isolated dynamic investigation is warranted.
 
@@ -336,7 +336,7 @@ An analyst preparing a controlled sandbox run takes a baseline system snapshot, 
 - D) Open Secure Shell (SSH)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Differential state-comparison tools capture pre- and post-execution snapshots of operating system configuration stores so analysts can isolate persistence changes introduced during controlled lab runs.
 
@@ -351,7 +351,7 @@ When executed inside an automated sandbox with a two-minute timeout, a suspiciou
 - D) Automatic signature retirement inside the endpoint firewall
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Anti-analysis logic probes runtime constraints such as short timeouts, minimal memory, or absent user interaction to suppress overt behavior inside automated sandboxes.
 
@@ -366,7 +366,7 @@ Following a review of recent living-off-the-land incidents, an engineering team 
 - D) Raising the Shannon entropy threshold of email gateways to `8.0`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Pairing application allowlisting with script auditing and behavioral EDR limits unauthorized execution while preserving visibility into abuse of legitimate signed utilities.
 
@@ -381,7 +381,7 @@ A healthcare provider faces a ransomware incident involving encrypted shared vol
 - D) Leaving compromised hosts online to negotiate faster decryption
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Triple extortion combines encryption, data leaks, and secondary disruption; recovery depends on verifying eradication and restoring from isolated immutable backups outside compromised identity boundaries.
 
@@ -400,7 +400,7 @@ Which pairing correctly differentiates **static analysis**, **dynamic analysis**
 - D) Static detects all zero-day fileless threats; dynamic misses all C2 traffic; hybrid replaces incident response
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Static methods examine artifacts without execution, dynamic methods capture runtime actions inside containment, and hybrid workflows fuse both perspectives to reduce blind spots.
 
@@ -415,7 +415,7 @@ Compare **signature-based**, **heuristic**, and **behavioral / EDR** detection e
 - D) Behavioral/EDR operates exclusively before files are written or loaded into memory
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Signature, heuristic, and behavioral/EDR layers complement each other across known indicators, structural risk traits, and live runtime execution telemetry.
 
@@ -430,7 +430,7 @@ How do a **packer**, a **crypter**, and an **obfuscator** differ conceptually?
 - D) An obfuscator always shrinks binary size below 1 kilobyte, whereas packers enlarge files tenfold
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Packers compress code with restoration stubs, crypters apply encryption layers against static scanners, and obfuscators transform names, strings, or flow to slow human reverse engineering.
 
@@ -445,7 +445,7 @@ Which contrast accurately separates a **rootkit**, a **bootkit**, and a **keylog
 - D) A bootkit operates strictly within user-mode email attachments
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Rootkits target OS visibility inside user or kernel layers, bootkits operate prior to OS loading, and keyloggers focus specifically on capturing typed input.
 
@@ -460,7 +460,7 @@ Which comparison distinguishes **spyware**, **adware**, and a **cryptojacker**?
 - D) Adware requires kernel-mode drivers, whereas cryptojackers execute exclusively during UEFI startup
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Spyware targets covert observation, adware prioritizes unwanted promotional redirects, and cryptojackers repurpose CPU or graphics compute capacity for unauthorized mining.
 
@@ -470,7 +470,7 @@ Which comparison distinguishes **spyware**, **adware**, and a **cryptojacker**?
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

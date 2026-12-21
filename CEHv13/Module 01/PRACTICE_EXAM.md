@@ -38,7 +38,7 @@
 - D) An internal network diagram shared by a junior system administrator
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Written permission—comprising signed authorization, bounded scope, and agreed engagement rules—forms the legal and operational line separating sanctioned assessment from unlawful access. Informal approvals or internal documentation do not confer legal testing rights.
 
@@ -51,7 +51,7 @@
 - D) Reconnaissance
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Structured ethical hacking moves sequentially from broad information collection and host discovery into direct service interrogation before analyzing specific flaws. Proper phase sequencing prevents missed assets and ensures accurate vulnerability triage.
 
@@ -64,7 +64,7 @@
 - D) Participating in an employer-mandated tabletop recovery drill
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Modern cybercrime statutes cover both unauthorized entry and exceeding granted privileges on protected systems. Valid credentials protect only actions performed within an organization's explicit authorization boundaries.
 
@@ -77,7 +77,7 @@
 - D) International Organization for Standardization (ISO) / International Electrotechnical Commission (IEC) 27001
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Sector-specific privacy and security regulations target distinct data classes, such as healthcare records, personal data of residents, or payment card environments. Management frameworks like ISO/IEC 27001 establish overarching management systems rather than healthcare-only mandates.
 
@@ -90,7 +90,7 @@
 - D) Physical telemetry
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Raw observations lack operational meaning until analysts process and correlate them against baselines or policies. Contextualized records support risk decisions, alerting, and formal incident documentation.
 
@@ -103,7 +103,7 @@
 - D) Email gateway encryption and Domain Name System (DNS) filtering
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Protective controls align with the three data lifecycle states: storage, transmission, and active runtime processing. Memory and execution protections address risks that disk or transport encryption alone cannot cover.
 
@@ -116,7 +116,7 @@
 - D) Non-repudiation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The CIA Triad separates secrecy, unauthorized alteration, and operational uptime into distinct security properties. Tampering with transaction values harms trustworthiness even when confidentiality and uptime remain intact.
 
@@ -129,7 +129,7 @@
 - D) Attestation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Access-control workflows divide identity verification, permission enforcement, and activity logging into discrete stages. Policy engines govern resource permissions after identity checks conclude.
 
@@ -142,7 +142,7 @@
 - D) Network Address Translation (NAT) on the outbound firewall
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Non-repudiation binds an identity cryptographically to a specific action or record so disputes cannot plausibly negate origin or approval. Storage or transport utilities alone do not establish indisputable attribution.
 
@@ -155,7 +155,7 @@
 - D) The formal incident response escalation tree
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Attack feasibility requires motivation, repeatable methods, an underlying flaw, and accessible exposure conditions. Removing exposure reduces practical risk even when flaws cannot be immediately rewritten.
 
@@ -168,7 +168,7 @@
 - D) Physical eavesdropping
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Supply-chain or distribution attacks compromise trusted upstream artifacts before end users receive them. Their blast radius spans every downstream environment trusting the vendor's distribution channel.
 
@@ -181,7 +181,7 @@
 - D) Prevention
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Defensive information warfare coordinates proactive hardening, deterrence, monitoring, preparedness, response, and recovery. Advance playbooks and validated backups shorten containment and restoration windows.
 
@@ -194,7 +194,7 @@
 - D) Script Kiddie
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Intent does not override missing consent in ethical hacking taxonomy or law. Unsolicited testing remains unauthorized regardless of whether an actor avoids destructive harm.
 
@@ -207,7 +207,7 @@
 - D) Corporate espionage unit
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Collaborative security operations shorten the feedback loop between adversary simulation and defensive tuning. Tight integration converts test findings rapidly into validated monitoring and hardening controls.
 
@@ -220,7 +220,7 @@
 - D) Blind perimeter testing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Prior-knowledge models trade external realism against inspection depth and schedule efficiency. Full-knowledge assessments maximize flaw coverage when internal visibility is provided up front.
 
@@ -233,7 +233,7 @@
 - D) It removes the need for backup and recovery planning
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Sequential intrusion models highlight dependencies linking early preparation through final impact. Interrupting any required link halts progression toward the adversary's objective.
 
@@ -246,7 +246,7 @@
 - D) It evaluates only cryptographic key lengths
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unified intrusion models combine perimeter entry with post-entry lateral movement and impact phases. Modeling internal propagation addresses assumed-breach realities missed by perimeter-only views.
 
@@ -259,7 +259,7 @@
 - D) Detect
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Updated enterprise risk frameworks elevate strategic oversight, policies, and supply-chain accountability across all operational functions. Embedding governance unifies technical execution with executive risk appetite.
 
@@ -272,7 +272,7 @@
 - D) SLE \$20,000; ALE \$10,000
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Quantitative loss analysis scales asset value by incident exposure percentage to estimate single-event impact, then multiplies by expected annual frequency for yearly exposure. Keeping those steps distinct prevents over- or under-allocating defensive budgets.
 
@@ -285,7 +285,7 @@
 - D) Malware Information Sharing Platform (MISP) for transport and Hypertext Transfer Protocol (HTTP) for schema
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Interoperable threat-intelligence ecosystems separate structured content representation from encrypted transport mechanics. Combining standardized schemas with dedicated exchange protocols enables repeatable machine-to-machine sharing.
 
@@ -302,7 +302,7 @@
 - D) Include `198.51.100.18` in the exploit phase to demonstrate full blast radius
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Discovering unlisted systems during an engagement requires immediate restraint and formal written clarification from the sponsor. Sending active probes outside agreed boundaries violates engagement governance regardless of good intent.
 
@@ -315,7 +315,7 @@
 - D) Purchase both controls simultaneously to double the Exposure Factor
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cost-benefit analysis compares annual safeguard expenditure directly against the reduction in annualized loss expectancy produced by lowering frequency or exposure. Controls costing more than the risk reduction they deliver are financially unjustified unless mandated otherwise.
 
@@ -328,7 +328,7 @@
 - D) Internal self-audit checklist
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Notice policies dictate whether defenders and testers have prior awareness of internal layouts and exercise timing. Restricting knowledge on both sides tests authentic detection, escalation, and response readiness.
 
@@ -341,7 +341,7 @@
 - D) Bell-LaPadula confidentiality model
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Graph-based intrusion models connect core event elements—actor, capability, infrastructure, and target—to support relational pivoting across campaigns. Analysts cluster incidents using shared infrastructure or methods rather than relying solely on linear timelines.
 
@@ -354,7 +354,7 @@
 - D) Delegate legal scope approval decisions entirely to automated AI reasoning
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** AI assistants accelerate triage and synthesis but introduce hallucination and confidentiality-leakage risks. Human validation, data minimization, and staged verification preserve accountability and engagement safety.
 
@@ -371,7 +371,7 @@
 - D) AuthN eliminates system downtime; AuthZ checks cryptographic message digests
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Identity verification proves who initiated a request, while permission enforcement bounds what that identity may access or change. Treating those stages as interchangeable leads to access-control design errors.
 
@@ -384,7 +384,7 @@
 - D) CWE stores patch download URLs, CVE measures annual financial loss, and CVSS v4.0 removes Base scoring entirely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Vulnerability ecosystems distinguish unique flaw identifiers, underlying weakness families, and numerical severity scoring frameworks. Newer scoring revisions incorporate exploit-maturity context and supplemental operational factors alongside base impact.
 
@@ -397,7 +397,7 @@
 - D) Transfer permanently patches software flaws, whereas mitigation defers every fix without documentation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Risk treatment balances removing exposure, lowering likelihood or impact, shifting financial consequences, and formally retaining residual exposure. Insurance redistributes financial loss without reducing the technical probability of compromise.
 
@@ -410,7 +410,7 @@
 - D) Operational CTI for automated blocking; Strategic CTI for file hash matching
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Threat intelligence tiers serve distinct operational horizons and consumer roles, from executive leadership to automated controls. Atomic observable indicators feed inline enforcement, whereas behavioral patterns inform architecture and playbooks.
 
@@ -423,7 +423,7 @@
 - D) Both frameworks prohibit role-based permissions inside cloud environments
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Layered defense minimizes single points of failure across independent controls, while zero-trust principles eliminate implicit location-based trust. Combining both approaches pairs structural resilience with continuous per-request verification.
 
@@ -433,7 +433,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

@@ -23,7 +23,7 @@
 - D) `2`, `5`, `9`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Channels `1`, `6`, and `11` sit `25 MHz` apart in the `2.4 GHz` band, preventing adjacent spectral overlap.
 
@@ -36,7 +36,7 @@
 - D) It enforced mandatory certificate pinning
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Short `24-bit` initialization vectors repeat rapidly, leaking RC4 keystream reuse regardless of static key size.
 
@@ -49,7 +49,7 @@
 - D) TLS 1.3
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** TKIP served only as a transitional bridge for legacy hardware before AES-based WPA2 replaced it.
 
@@ -62,7 +62,7 @@
 - D) Unsalted MD5
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** WPA2 replaced RC4/TKIP with strong AES-CCMP encryption for confidentiality and integrity.
 
@@ -75,7 +75,7 @@
 - D) Legacy WPS PIN pairing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SAE forces active online cryptographic interaction per guess and adds forward secrecy, neutralizing offline dictionary cracking.
 
@@ -88,7 +88,7 @@
 - D) `802.3af`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `802.11w` PMF authenticates and protects management frames so spoofed disconnect storms are dropped.
 
@@ -101,7 +101,7 @@
 - D) Legacy Telnet authentication
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Enterprise `802.1X` with RADIUS and `EAP-TLS` issues individual revocable certificates instead of one shared secret.
 
@@ -114,7 +114,7 @@
 - D) `802.11g`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `802.11ax` defines Wi-Fi 6/6E with multi-user efficiency and optional `6 GHz` spectrum access.
 
@@ -127,7 +127,7 @@
 - D) SQL database backups
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OWE encrypts open wireless links automatically without needing a shared passphrase.
 
@@ -140,7 +140,7 @@
 - D) Power-save mode
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Monitor mode lets authorized auditors observe raw wireless frames without associating with an access point.
 
@@ -153,7 +153,7 @@
 - D) Static, Dynamic, Hybrid
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** All IEEE 802.11 traffic separates cleanly into Management, Control, and Data frame classes.
 
@@ -166,7 +166,7 @@
 - D) It removes DHCP leases
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Validating WPS PIN halves independently reduces brute-force complexity dramatically, making disablement best practice.
 
@@ -179,7 +179,7 @@
 - D) SQL Injection
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Evil Twin access points duplicate a trusted SSID to trick clients into connecting through attacker-controlled gear.
 
@@ -192,7 +192,7 @@
 - D) SYN cookie defense
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Karma/Mana variants reply affirmatively to client probe requests to spoof saved networks dynamically.
 
@@ -205,7 +205,7 @@
 - D) Cloud S3 buckets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Replayed handshake steps caused key-reinstallation nonce reuse in unpatched WPA2 clients, resolved via vendor patches.
 
@@ -218,7 +218,7 @@
 - D) Smurfing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Bluejacking pushes unsolicited short messages without accessing stored data or device control.
 
@@ -231,7 +231,7 @@
 - D) Tailgating
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Bluesnarfing escalates beyond messaging to exfiltrate contacts, calendars, or files from vulnerable Bluetooth endpoints.
 
@@ -244,7 +244,7 @@
 - D) Quishing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Bluebugging grants interactive remote command control over vulnerable Bluetooth device services.
 
@@ -257,7 +257,7 @@
 - D) Generating X.509 certificates
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** WIDS/WIPS monitor radio space continuously for rogue infrastructure, impersonations, and abnormal management frames.
 
@@ -270,7 +270,7 @@
 - D) To remove DHCP entirely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Guest VLAN segmentation and client isolation contain untrusted devices away from corporate systems and fellow guests.
 
@@ -287,7 +287,7 @@
 - D) Remove authentication completely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Combining mandatory PMF, WIDS detection, and certificate-based enterprise authentication counters both disconnects and impersonation.
 
@@ -300,7 +300,7 @@
 - D) Switch exclusively to channel `3`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Per-device certificates under `802.1X`/`EAP-TLS` enable instant individual revocation after staff turnover and defeat shared-PSK risk.
 
@@ -313,7 +313,7 @@
 - D) Disabled access points
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OWE protects open hotspot traffic against passive eavesdropping with zero user password friction.
 
@@ -326,20 +326,20 @@
 - D) Load balancer — share its PSK
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unauthorized LAN-connected APs bypass perimeter controls; wired NAC (`802.1X`) plus wireless sweeps detect and block them.
 
 </details>
 
-**Q25.** A small office places three `2.4 GHz` access points next to each other on channels `1`, `2`, and `3`, causing heavy interference. Which channel plan fixes co-channel overlap?
+**Q25.** A small office places three `2.4 GHz` access points next to each other on channels `1`, `2`, and `3`, causing heavy interference. Which channel plan fixes adjacent-channel interference?
 - A) Assign non-overlapping channels **`1`, `6`, and `11`** (or migrate clients to `5/6 GHz`)
 - B) Put all three APs on channel `4`
 - C) Disable all encryption
 - D) Enable WPS
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Spacing neighboring `2.4 GHz` APs across `1`, `6`, and `11` minimizes overlapping interference.
 
@@ -356,7 +356,7 @@
 - D) Both mean identical legitimate controllers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Physical LAN attachment defines a Rogue AP; deceptive SSID impersonation over RF defines an Evil Twin.
 
@@ -369,7 +369,7 @@
 - D) Both share identical handshake math
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** WPA3 replaces the offline-crackable PSK exchange with interactive forward-secret SAE authentication.
 
@@ -382,7 +382,7 @@
 - D) Both require wired Ethernet
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Normal client association uses managed mode; passive raw capture requires monitor mode.
 
@@ -395,7 +395,7 @@
 - D) Bluesnarfing works only on Ethernet switches
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Impact ascends from unsolicited spam (Bluejacking) to data theft (Bluesnarfing) to remote control (Bluebugging).
 
@@ -408,7 +408,7 @@
 - D) Hidden SSIDs activate `802.11w` PMF automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SSID suppression only obscures broadcast labels momentarily and never replaces real cryptographic authentication and encryption.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

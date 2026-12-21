@@ -15,7 +15,7 @@
 - D) Replace patch management and secure configuration baselines
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Vulnerability Assessments focus on broad, repeatable identification and ranking of known flaws without active exploitation. Penetration Testing validates real-world business impact through authorized, controlled chaining of weaknesses.
 
@@ -28,7 +28,7 @@
 - D) Compliance, auditing, and retention
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Risk reflects the likelihood and impact of a threat exercising a vulnerability against an asset of value. Controls aim to reduce one or more of these factors to an acceptable level.
 
@@ -41,7 +41,7 @@
 - D) Deleting raw scan logs after ticket creation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Pre-assessment establishes governance boundaries—scope, written permission, asset importance, and timing windows—before active collection begins. Skipping preparation risks service disruption and missed critical systems.
 
@@ -54,7 +54,7 @@
 - D) To convert every weakness into a zero-day advisory
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Closing tickets without verification assumes remediation succeeded completely and caused no regressions. Rescanning confirms the flaw is resolved in the live environment.
 
@@ -67,7 +67,7 @@
 - D) Undisclosed zero-day flaw
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Misconfigurations stem from insecure deployment settings, excessive permissions, or disabled defaults rather than missing vendor code patches. Automated posture checks and hardening baselines address this category.
 
@@ -80,7 +80,7 @@
 - D) Requires disabling encryption on every endpoint
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Authenticated scans query local package managers and settings directly using least-privilege credentials, cutting network noise and reducing guesswork. Unauthenticated scans rely on external banners and miss internal state.
 
@@ -93,7 +93,7 @@
 - D) External perimeter disruption testing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive monitoring analyzes mirrored traffic or telemetry without injecting probes onto delicate devices. It preserves operational safety on legacy OT and safety-critical systems.
 
@@ -106,7 +106,7 @@
 - D) Agents replace Identity and Access Management (IAM) controls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Endpoint agents assess posture locally regardless of Virtual Private Network (VPN) connectivity or office location. This fills blind spots created by remote work and ephemeral workloads.
 
@@ -119,7 +119,7 @@
 - D) Manual banner checklist
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Inference-based engines evaluate responses during runtime to prune irrelevant checks and focus on detected technologies. Tree-based engines execute static, predetermined branches.
 
@@ -132,7 +132,7 @@
 - D) CWE applies solely to wireless protocols
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CVE assigns a unique identifier to one specific disclosed flaw in a product. CWE groups recurring root coding and design weakness patterns across products.
 
@@ -145,7 +145,7 @@
 - D) Encrypting local credential stores on endpoints
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CPE creates a machine-readable naming convention for operating systems, applications, and hardware. Scanners and databases rely on it to match assets accurately against known advisories.
 
@@ -158,7 +158,7 @@
 - D) Hosting internal organization asset inventories
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The NVD enriches raw vulnerability records with standardized severity evaluations, version mappings, and reference links. Security teams consume this enriched context for triage automation.
 
@@ -171,7 +171,7 @@
 - D) A vendor-deprecated product exempt from remediation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The CISA KEV catalog tracks flaws with verified real-world exploitation evidence. Appearance there elevates remediation urgency regardless of raw severity labels alone.
 
@@ -184,7 +184,7 @@
 - D) Total number of open network ports on a target host
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** EPSS applies statistical modeling to estimate near-term exploitation likelihood over a 30-day window. Combining likelihood with severity and exposure improves patch prioritization.
 
@@ -197,7 +197,7 @@
 - D) Structural
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CVSS v4.0 renames the former Temporal group to Threat to emphasize real-world exploitation maturity and context. This better aligns scoring language with modern risk triage.
 
@@ -210,7 +210,7 @@
 - D) They replace Base metrics entirely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Supplemental metrics capture operational attributes such as safety impact and recovery considerations for human decision-making. They do not change the calculated numeric CVSS score.
 
@@ -223,7 +223,7 @@
 - D) `9.0–10.0`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CVSS classifies scores from `9.0` to `10.0` as Critical, reflecting severe potential impact across confidentiality, integrity, and availability. Lower bands distinguish High, Medium, Low, and None.
 
@@ -236,7 +236,7 @@
 - D) It automatically quarantines healthy servers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** A False Negative creates a silent blind spot where real exposure appears clean in reports. Defenders lose visibility and leave exploitable weaknesses unpatched.
 
@@ -249,7 +249,7 @@
 - D) Neither supports scheduled scanning
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Nessus organizes checks using proprietary NASL plugins, while OpenVAS / Greenbone distributes NVT feeds. Both support enterprise host and network assessments.
 
@@ -262,7 +262,7 @@
 - D) Wireless signal meter
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Trivy targets modern cloud-native artifacts including container images, source repositories, and IaC configurations. Integrating it earlier catches flaws before deployment.
 
@@ -279,7 +279,7 @@
 - D) True Negative; switch entirely to external perimeter scans
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Backported fixes keep legacy banner text intact while patching underlying flaws, triggering False Positives on unauthenticated scans. Credentialed scanning inspects true installed package states to eliminate guesswork.
 
@@ -292,7 +292,7 @@
 - D) Delay both until the next annual penetration test
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Technical severity alone ignores exposure and active threat activity. An Internet-facing flaw under confirmed active exploitation poses far more immediate risk than an isolated critical flaw.
 
@@ -305,7 +305,7 @@
 - D) Running unauthenticated port sweeps across every subnet hourly
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Sensitive medical and OT environments require non-intrusive passive visibility to prevent downtime. Controlled validation should occur only during approved maintenance windows.
 
@@ -318,7 +318,7 @@
 - D) Manual spreadsheets updated annually
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** No single deployment mode fits every asset type in hybrid enterprises. Pairing endpoint agents with agentless network scanning closes coverage gaps across roaming and unmanaged devices.
 
@@ -331,7 +331,7 @@
 - D) Replaced by periodic physical badge audits
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Embedding container and IaC checks inside CI/CD pipelines shifts security verification left. Defects are remediated automatically prior to production exposure.
 
@@ -348,7 +348,7 @@
 - D) VA requires zero authorization; PT requires zero scoping
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** VA delivers broad automated hygiene inventories, whereas PT tests how weaknesses chain together to threaten business objectives. Mature programs schedule VA frequently and PT periodically.
 
@@ -361,7 +361,7 @@
 - D) All three are interchangeable synonyms for software patches
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Each standard fills a distinct layer: identifying the flaw (CVE), naming the root mistake (CWE), and describing the affected technology version (CPE). Together they enable interoperable tracking.
 
@@ -374,7 +374,7 @@
 - D) All three measure identical attributes using different scales
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Effective prioritization blends severity (CVSS), near-term probability (EPSS), and verified active abuse (KEV). Relying on any single signal causes either alert fatigue or missed threats.
 
@@ -387,7 +387,7 @@
 - D) Inference-based scanners never generate network packets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Rigid tree-based workflows follow fixed logic paths, whereas inference-based workflows dynamically adapt based on live findings. Dynamic adjustment saves time and reduces unnecessary probes.
 
@@ -400,7 +400,7 @@
 - D) Neither affects analyst workload or organizational exposure
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** False Positives waste triage effort on nonexistent issues, whereas False Negatives silently overlook real flaws. Defense-in-depth and credentialed checks help minimize both error types.
 
@@ -410,7 +410,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

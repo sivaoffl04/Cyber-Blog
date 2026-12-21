@@ -38,7 +38,7 @@
 - D) Wireless, Satellite, and Firmware images
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Structured footprinting organizes gathered exposure facts across people/business context, external network boundaries, and host/application technologies. Grouping discoveries into these three pillars produces an actionable baseline for scoping later assessment phases.
 
@@ -51,7 +51,7 @@
 - D) Calling the target's IT helpdesk to confirm ticketing portal names
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive reconnaissance relies solely on third-party caches, registries, and previously indexed data so zero packets reach target logs. Direct DNS lookups, live web requests, and human calls interact with target assets and cross into active footprinting.
 
@@ -64,7 +64,7 @@
 - D) `allintitle:pdf example.com`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Search operators combine domain scoping, file-type filtering, and exclusion rules to narrow public exposure audits safely. Separating URL-path filters from legacy link or similarity operators ensures precise query intent.
 
@@ -77,7 +77,7 @@
 - D) They bypass login authentication on private corporate intranets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Meta search engines query multiple upstream indexes together while limiting direct correlation between the requester and each individual provider. They remain passive discovery aids rather than active network or authentication tools.
 
@@ -90,7 +90,7 @@
 - D) They disable firewall logging across cloud load balancers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Certificate Transparency logs and internet-wide certificate indexes expose hostnames embedded in SAN fields without touching live target servers. Defenders monitor those same public logs to spot shadow subdomains or unexpected certificate issuance early.
 
@@ -103,7 +103,7 @@
 - D) `cache:198.51.100.0/24`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Banner-indexing engines provide dedicated filters for CIDR ranges, organizations, ports, and products to scope passive exposure lookups accurately. General web-search operators do not filter pre-collected IP banner datasets.
 
@@ -116,7 +116,7 @@
 - D) Private intranet dashboards and router console captures
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Public hiring descriptions and mandatory financial filings routinely disclose technologies, vendors, mergers, and security tooling indirectly. Reviewing public organizational disclosures requires no interaction with technical systems.
 
@@ -129,7 +129,7 @@
 - D) Certificate Transparency log
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Web taxonomy distinguishes publicly indexed pages, login- or paywall-gated content, and encrypted overlay networks. Most gated corporate and academic resources reside in the deep web rather than dark-web overlays.
 
@@ -142,7 +142,7 @@
 - D) To overwrite remote web server configurations
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Offline mirroring archives public web assets once so structural review happens locally with minimal repeated traffic to production systems. It assists static exposure review rather than server encryption or configuration changes.
 
@@ -155,7 +155,7 @@
 - D) `STIX` and `TAXII`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Document metadata reveals authoring identities, toolchains, internal directories, and geolocation tags left inside public files. Dedicated metadata parsers inspect embedded tags locally or across published document sets.
 
@@ -168,7 +168,7 @@
 - D) From the `Subject:` field downward only
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Each relay prepends routing context above prior entries, making bottom-to-top inspection mandatory for delivery-path reconstruction. Trust boundaries matter because entries generated below an internal trusted relay may be spoofed.
 
@@ -181,7 +181,7 @@
 - D) `?all`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Email authorization frameworks define policy qualifiers ranging from permissive monitoring to strict rejection of unapproved sending infrastructure. Hard-fail declarations signal receivers to treat non-listed sources as unauthorized.
 
@@ -194,7 +194,7 @@
 - D) By routing outbound mail through WHOIS proxy servers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cryptographic mail signing protects header and body integrity in transit and ties messages to a domain-published public key. Separating signing from IP-allowlisting enables verification even across forwarded paths.
 
@@ -207,7 +207,7 @@
 - D) `p=strict`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Alignment frameworks allow gradual rollout from observation-only reporting to quarantine and outright rejection of failing messages. Monitoring policies supply visibility but do not block spoofed mail on their own.
 
@@ -220,7 +220,7 @@
 - D) Internal database table schemas
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Remote image resources generate outbound HTTP fetches whenever clients render them automatically, disclosing network and client timing metadata. Blocking automatic external image loading mitigates passive read-receipt tracking.
 
@@ -233,7 +233,7 @@
 - D) UDP port 123; Network Time Protocol synchronization
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Registry lookups operate over dedicated text-query protocols and face privacy redactions enforced by registrars and privacy regulations. Assessors account for masked fields while noting expiry status and authoritative nameserver ownership.
 
@@ -246,7 +246,7 @@
 - D) Latin America and Caribbean Network Information Centre (LACNIC)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Global address allocation flows from IANA down to five geographically assigned Regional Internet Registries. Matching regions correctly ensures accurate attribution of external IP blocks and Autonomous System ownership.
 
@@ -259,7 +259,7 @@
 - D) Service (`SRV`)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DNS separates forward hostname resolution, reverse IP-to-name mapping, mail routing, service location, and alias records. Distinguishing each record type prevents misinterpreting lookup results during network mapping.
 
@@ -272,7 +272,7 @@
 - D) UDP port 161 with an `MX` query
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Standard short DNS queries favor connectionless UDP, whereas zone synchronization and oversized responses rely on TCP. Unrestricted zone transfers expose full internal zone inventories to external observers.
 
@@ -285,7 +285,7 @@
 - D) The router returns an ICMP Echo Reply representing the final destination
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hop-by-hop path discovery relies on routers decrementing packet lifetime counters and emitting expiry notifications when counters hit zero. That predictable error response reveals intermediate routing hops along the delivery path.
 
@@ -302,7 +302,7 @@
 - D) Run active dictionary-based subdomain checks against `203.0.113.5`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Zero-contact scoping allows only third-party repositories, archived snapshots, and public filings that generate no traffic to client hosts. Authoritative lookups, live crawling, or human contact violate strictly passive rules.
 
@@ -315,7 +315,7 @@
 - D) Replace `TXT` records with `PTR` records across the public zone
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Effective DNS hygiene restricts zone transfers strictly to approved secondary servers while isolating private internal records from public views. Blocking normal UDP DNS or using crawler hint files fails to close zone-exposure risks.
 
@@ -328,7 +328,7 @@
 - D) Delete public DKIM keys so mail servers skip signature verification
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Accurate email forensics reconstructs hops chronologically upward from the earliest trusted relay while pairing SPF/DKIM alignment with enforcing DMARC policies. Observation-only policies or weak allowlists leave lookalike spoofing active.
 
@@ -341,7 +341,7 @@
 - D) `pathping` on port 43, paired with SMTP relays
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** When firewalls discard ICMP or high-port UDP path probes, TCP-based tracing mimics permitted web traffic to map reachable hops. Autonomous System routing records confirm aggregate CIDR boundaries and upstream carrier relationships.
 
@@ -354,7 +354,7 @@
 - D) Treat public GitHub secret leaks as acceptable because repository traffic is encrypted
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Automated OSINT correlation accelerates synthesis yet risks hallucinated infrastructure and accidental leakage of engagement details. Primary-registry verification and strict data boundaries keep scoping accurate and confidential.
 
@@ -371,7 +371,7 @@
 - D) `sitemap.xml` encrypts static HTML pages before browsers render them
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Crawler-directive files express indexing preferences purely on an honor basis and enforce zero authentication controls. Sensitive routes require real server-side authorization rather than obscurity inside public hint files.
 
@@ -384,7 +384,7 @@
 - D) All three controls serve purely as search-engine indexing files
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DNS protection layers solve distinct problems: view separation controls visibility, encrypted transports protect query privacy, and cryptographic signing verifies authenticity. Treating those controls as interchangeable creates architectural gaps.
 
@@ -397,7 +397,7 @@
 - D) All three records exist exclusively for internal RFC 1918 networks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Domain records enforce distinct governance roles across certificate issuance authorization, policy/verification strings, and hostname aliasing. Deploying the right record prevents unauthorized certificates and spoofed mail cleanly.
 
@@ -410,7 +410,7 @@
 - D) Windows `tracert` increments TTL at every hop, whereas Linux `traceroute` skips intermediate routers entirely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Operating-system traceroute implementations differ in default transport protocol and expected destination error or reply codes. Recognizing those defaults clarifies why firewalls treat Windows and Linux path probes differently.
 
@@ -423,7 +423,7 @@
 - D) `theHarvester` replaces BGP routers across Autonomous Systems
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reconnaissance tool suites divide into passive-first source aggregators, relationship-graphing platforms driven by modular transforms, and active DNS auditing utilities. Choosing the matching tool class ensures compliance with agreed passive or active engagement scope.
 
@@ -433,7 +433,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

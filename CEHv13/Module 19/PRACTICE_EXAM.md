@@ -23,7 +23,7 @@
 - D) End-user web browsers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cloud providers always secure underlying physical facilities, hardware, and virtualization layers (*security OF the cloud*).
 
@@ -36,7 +36,7 @@
 - D) Internet cafés
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Regardless of service model, customers retain accountability for their data, IAM policies, and access controls.
 
@@ -49,7 +49,7 @@
 - D) Replacing physical hard drives
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IaaS shifts operating-system patching, host firewalls, and application security onto the customer.
 
@@ -62,7 +62,7 @@
 - D) Slow office printers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Simple configuration errors—public buckets, open ports, wide IAM rights—drive the majority of cloud incidents.
 
@@ -75,7 +75,7 @@
 - D) `DNS`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CSPM continuously compares control-plane settings against security baselines to detect drift quickly.
 
@@ -88,7 +88,7 @@
 - D) `TFTP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CWPP instruments and defends active runtime workloads across VMs, containers, and serverless functions.
 
@@ -101,7 +101,7 @@
 - D) `ARP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CIEM highlights unused or overly permissive identities to restore least-privilege governance.
 
@@ -114,7 +114,7 @@
 - D) `ICMP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CNAPP consolidates posture, runtime workload defense, and entitlement governance into a unified view.
 
@@ -127,7 +127,7 @@
 - D) `BIOS`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CASB extends visibility, Shadow IT discovery, and data policies across cloud SaaS apps.
 
@@ -140,7 +140,7 @@
 - D) Blocks HTTPS downloads
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Privileged containers and mounted Docker sockets weaken kernel isolation and allow host takeover.
 
@@ -153,7 +153,7 @@
 - D) Open guest Wi-Fi
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Kubernetes `NetworkPolicies` restrict east-west traffic between pods instead of leaving clusters flat.
 
@@ -166,7 +166,7 @@
 - D) `WEP` / `TKIP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Admission controllers like OPA/Kyverno block non-compliant manifests before pods ever schedule.
 
@@ -179,7 +179,7 @@
 - D) `dig`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Trivy scans container layers and Infrastructure-as-Code templates early in CI/CD pipelines.
 
@@ -192,7 +192,7 @@
 - D) Exposes tokens publicly
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OIDC federation trades long-lived static keys for ephemeral, scoped identity tokens.
 
@@ -205,7 +205,7 @@
 - D) Office PBX server
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Link-local metadata endpoints carry temporary role credentials; protecting them blocks SSRF escalation.
 
@@ -218,7 +218,7 @@
 - D) `SNMPv1` scripts
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ScoutSuite and Prowler automate read-only multi-cloud posture checks against security benchmarks.
 
@@ -231,7 +231,7 @@
 - D) Stronger MFA enforcement
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unprotected storage buckets expose sensitive archives globally; Block Public Access prevents accidental exposure.
 
@@ -244,7 +244,7 @@
 - D) `etcd` manages office Wi-Fi channels
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `etcd` holds cluster state and Kubernetes Secrets, making encryption and isolation critical.
 
@@ -257,7 +257,7 @@
 - D) Unmanaged switch
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hybrid cloud bridges private/on-prem control with elastic public cloud services.
 
@@ -270,7 +270,7 @@
 - D) Client-side CSS styling
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Control-plane audit logging creates traceability for IAM, network, and storage changes.
 
@@ -287,7 +287,7 @@
 - D) Sharing root credentials with contractors
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Account-level public-access blocks, CSPM drift alerts, and KMS encryption layer preventive and detective controls.
 
@@ -300,7 +300,7 @@
 - D) Turn off `NetworkPolicies`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Restricted Pod Security Standards enforced via admission control plus rootless images prevent future privileged pods.
 
@@ -313,7 +313,7 @@
 - D) Disable secret scanning
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Short-lived OIDC federation eliminates exposed long-term secrets inside repository settings.
 
@@ -326,7 +326,7 @@
 - D) Turning off TLS inspection
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CASB + DLP + SSO brings sanctioned control and visibility over unsanctioned Shadow IT file uploads.
 
@@ -339,7 +339,7 @@
 - D) Expose the function without auth
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Trimming wildcard permissions down to exact required table access limits blast radius dramatically.
 
@@ -356,7 +356,7 @@
 - D) All three carry identical customer obligations
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Management responsibility shifts progressively from customer toward provider moving IaaS → PaaS → SaaS.
 
@@ -369,7 +369,7 @@
 - D) Both are DNS record types
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Configuration posture separates CSPM from active runtime defense handled by CWPP.
 
@@ -382,7 +382,7 @@
 - D) CNAPP disables cloud logging
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CNAPP merges CSPM, CWPP, and CIEM capabilities rather than treating them as disconnected silos.
 
@@ -395,7 +395,7 @@
 - D) Both forbid encryption
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Blending private/on-prem systems with public cloud characterizes hybrid architectures.
 
@@ -408,7 +408,7 @@
 - D) Both behave identically against SSRF
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Session-oriented `PUT` tokens and hop limits make IMDSv2 resistant to simple GET-based SSRF requests.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

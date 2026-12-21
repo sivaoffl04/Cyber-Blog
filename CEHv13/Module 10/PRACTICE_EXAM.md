@@ -17,7 +17,7 @@
 - D) Non-repudiation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Denial-of-Service primarily degrades Availability, blocking legitimate access to services.
 
@@ -30,7 +30,7 @@
 - D) Insider data deletion
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reflected amplification relies on source IP spoofing so reflectors direct replies at the victim.
 
@@ -43,7 +43,7 @@
 - D) Static Domain Name System (DNS) alias
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Decentralized peer-to-peer C2 removes single central servers that defenders could take down.
 
@@ -56,7 +56,7 @@
 - D) Social Engineering
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Volumetric saturation overwhelms upstream link capacity, measured in bits per second.
 
@@ -69,7 +69,7 @@
 - D) DNS zone transfer cache
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Incomplete TCP handshakes consume server backlog entries and Transmission Control Block memory.
 
@@ -82,7 +82,7 @@
 - D) By routing traffic over User Datagram Protocol (UDP)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SYN Cookies encode handshake state cryptographically in sequence numbers without early allocation.
 
@@ -95,7 +95,7 @@
 - D) Teardrop
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Smurf uses spoofed ICMP echo broadcasts to amplify replies toward a targeted address.
 
@@ -108,7 +108,7 @@
 - D) It requires no network broadcast address
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Fraggle mirrors Smurf broadcast amplification using UDP packets instead of ICMP.
 
@@ -121,7 +121,7 @@
 - D) Smurf
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Ping of Death exceeded the 65,535-byte IPv4 reassembly limit on unpatched legacy stacks.
 
@@ -134,7 +134,7 @@
 - D) Memcached Amplification
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Teardrop abuses overlapping IP fragment offsets to confuse packet reassembly routines.
 
@@ -147,7 +147,7 @@
 - D) Teardrop
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Land crafts matching source and destination IP/port values to loop legacy TCP stacks.
 
@@ -160,7 +160,7 @@
 - D) Chargen Reflection
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Slowloris holds worker slots open via slow, incomplete HTTP request headers at low bandwidth.
 
@@ -173,7 +173,7 @@
 - D) SYN Flood
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** RUDY trickles slow HTTP POST request bodies to tie up application threads continuously.
 
@@ -186,7 +186,7 @@
 - D) ARP cache size
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Application-layer request floods tax CPU and database capacity, measured in requests per second.
 
@@ -199,7 +199,7 @@
 - D) ICMP Echo
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Exposed UDP Memcached services (`11211`) generate extreme reflection amplification ratios.
 
@@ -212,7 +212,7 @@
 - D) `status-short`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy NTP `monlist` (`UDP 123`) returns recent client lists with heavy amplification risk.
 
@@ -225,7 +225,7 @@
 - D) DNS (`443`) with BGP blackholing; SSDP (`80`) with file hashing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Common UDP reflectors include DNS (`53`), NTP (`123`), SSDP (`1900`), Chargen (`19`), and Memcached (`11211`).
 
@@ -238,7 +238,7 @@
 - D) Both terms refer strictly to benign stress testing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Permanent DoS bricks hardware or firmware, whereas Ransom DoS threatens floods for extortion.
 
@@ -251,7 +251,7 @@
 - D) To replace endpoint antivirus scanning
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Anycast spreads incoming flood traffic across global scrubbing nodes before reaching origins.
 
@@ -264,7 +264,7 @@
 - D) Transport Layer Security (TLS) 1.0
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** BCP 38 / uRPF egress filtering drops spoofed source IP packets near customer networks.
 
@@ -281,7 +281,7 @@
 - D) Smurf; block UDP port `19`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Low-bandwidth thread exhaustion points to reverse-proxy header buffering and strict timeouts.
 
@@ -294,7 +294,7 @@
 - D) RUDY slow POST; expand the SYN backlog queue
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reflected UDP `11211` amplification requires blocking exposed reflectors and anti-spoofing filters.
 
@@ -307,7 +307,7 @@
 - D) Immediately blackhole `198.51.100.25` permanently
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Full half-open SYN queues benefit immediately from enabling stateless SYN Cookies.
 
@@ -320,7 +320,7 @@
 - D) Shut down all internal backups permanently
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Extortion threats warrant refusal alongside pre-staged ISP and cloud DDoS scrubbing readiness.
 
@@ -333,7 +333,7 @@
 - D) Running an internal phishing simulation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** BGP RTBH drops traffic to one attacked IP upstream to preserve shared transit infrastructure.
 
@@ -350,7 +350,7 @@
 - D) Smurf uses P2P bots; Fraggle requires DNS recursion
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Protocol type separates Smurf (ICMP broadcast) from Fraggle (UDP broadcast).
 
@@ -363,7 +363,7 @@
 - D) All three rely solely on uncached HTTP GET bursts
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Packet size, fragment overlap, and self-IP addressing distinguish Ping of Death, Teardrop, and Land.
 
@@ -376,7 +376,7 @@
 - D) All three are stopped strictly by SYN Cookies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Partial headers, slow bodies, and high-rate bursts separate Slowloris, RUDY, and HTTP floods.
 
@@ -389,7 +389,7 @@
 - D) None involve network availability
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Source count and reflection distinguish single-source DoS, multi-source DDoS, and reflected DRDoS.
 
@@ -402,7 +402,7 @@
 - D) All three perform identical packet rewriting on web servers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** RTBH drops traffic completely, Anycast scrubs clean traffic, and sinkholes divert flows for study.
 
@@ -412,7 +412,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

@@ -17,7 +17,7 @@ Why does a legacy **Layer-1 hub** allow trivial passive sniffing of unicast fram
 - D) Hubs operate at Layer 3 and rewrite Internet Protocol (IP) headers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Layer-1 hubs share a single collision domain and repeat frames out every port, whereas Layer-2 switches learn MAC locations and isolate unicast traffic to destination ports.
 
@@ -32,7 +32,7 @@ Which statement accurately summarizes **collision domains** and **broadcast doma
 - D) A switch blocks all Layer-2 broadcast frames by default
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Switches break up collision domains per port while preserving one broadcast domain per VLAN; routers terminate Layer-2 broadcasts and establish separate broadcast domains per interface.
 
@@ -47,7 +47,7 @@ What changes when a wired **Network Interface Card (NIC)** is placed into **prom
 - D) It upgrades a 1 gigabit port to full-duplex optical aggregation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Promiscuous mode removes hardware destination-MAC filtering on a wired NIC so all frames reaching that port are delivered to the host operating system for capture or inspection.
 
@@ -62,7 +62,7 @@ Which characteristic distinguishes **passive sniffing** from **active sniffing**
 - D) Passive sniffing requires compromising Domain Name System (DNS) root servers first
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive capture merely observes existing traffic on hubs, mirrors, or taps, while active sniffing injects protocol frames to alter switch forwarding or host caches.
 
@@ -77,7 +77,7 @@ When comparing a dedicated **hardware sniffer** with a general-purpose **softwar
 - D) It bypasses endpoint encryption protocols automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Purpose-built hardware capture appliances avoid host OS scheduling bottlenecks, maintaining high line-rate capture fidelity with fewer dropped frames on busy core links.
 
@@ -92,7 +92,7 @@ Which legacy remote-access and web protocols expose credentials directly in **cl
 - D) HTTP automatically encrypts form fields without requiring certificates
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy protocols such as Telnet and HTTP transmit credentials and payloads in readable plaintext; encrypted equivalents (SSHv2 and HTTPS/TLS 1.3) protect confidentiality in transit.
 
@@ -107,7 +107,7 @@ A network audit discovers unencrypted **Simple Network Management Protocol versi
 - D) Layer-2 MAC filtering with default read/write community strings
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Migrating legacy plaintext management, file, mail, and directory protocols to TLS- or SSH-protected versions (SNMPv3 `authPriv`, SFTP/FTPS, POP3S, LDAPS) closes passive sniffing exposure.
 
@@ -122,7 +122,7 @@ What typically happens to an unhardened Ethernet switch when **MAC flooding** ex
 - D) It encrypts subsequent Ethernet frames with temporary session keys
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Exhausting a switch's fixed CAM table commonly forces fail-open behavior, broadcasting unicast traffic out all VLAN ports like a hub until capacity recovers.
 
@@ -137,7 +137,7 @@ Which switch-port feature directly counters **MAC flooding** by capping how many
 - D) Quality of Service (QoS) policing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Port Security enforces per-port learned MAC thresholds and violation actions (restrict, protect, or shutdown) to prevent CAM-table saturation from rogue flooding.
 
@@ -152,7 +152,7 @@ What is the correct four-step order of the **Dynamic Host Configuration Protocol
 - D) Discover → Request → Offer → Acknowledge
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IPv4 DHCP lease acquisition follows the four-message DORA exchange: client Discover, server Offer, client Request, and server Acknowledge.
 
@@ -167,7 +167,7 @@ What is the primary operational impact of a **DHCP starvation** event targeting 
 - D) It updates switch firmware to block promiscuous mode
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DHCP starvation rapidly consumes the server's lease pool with varied requests, denying valid IP configuration to legitimate endpoints joining the subnet.
 
@@ -182,7 +182,7 @@ When a **rogue DHCP server** answers client requests ahead of the legitimate ser
 - D) By forcing endpoints into wireless monitor mode
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Rogue DHCP servers distribute unauthorized configuration options—especially default gateway and DNS server addresses—to steer client flows toward attacker infrastructure.
 
@@ -197,7 +197,7 @@ Why is classic **Address Resolution Protocol (ARP)** vulnerable to **ARP poisoni
 - D) ARP packets cannot traverse Layer-2 switches without router decryption
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Because classic ARP lacks state tracking or cryptographic authentication, endpoints may accept unsolicited updates that rewrite IP-to-MAC mappings inside local caches.
 
@@ -212,7 +212,7 @@ Which prerequisite feature must be enabled and populated before **Dynamic ARP In
 - D) Wireless Wired Equivalent Privacy (WEP)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Dynamic ARP Inspection validates ARP packets on untrusted ports against the DHCP Snooping Binding Database (or static ARP ACLs), making DHCP Snooping a foundational prerequisite.
 
@@ -227,7 +227,7 @@ What does **IP Source Guard (IPSG)** enforce on untrusted switch access ports us
 - D) It replaces SSHv2 keys automatically on a weekly schedule
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IP Source Guard filters frames on untrusted access ports against learned snooping bindings so attached hosts cannot spoof arbitrary source IP addresses.
 
@@ -242,7 +242,7 @@ Which control cryptographically validates DNS resource records so recursive reso
 - D) Spanning Tree Root Guard
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DNSSEC adds cryptographic signatures to DNS records, enabling validating resolvers to detect forged or poisoned responses regardless of transport path.
 
@@ -257,7 +257,7 @@ Why should enterprise administrators disable **Link-Local Multicast Name Resolut
 - D) They prevent switches from aging out inactive CAM entries
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** When unicast DNS fails, legacy link-local fallbacks (LLMNR and NBT-NS) broadcast queries locally where unauthorized hosts can reply with spoofed mappings unless disabled.
 
@@ -272,7 +272,7 @@ What is a key limitation of **Switch Port Analyzer (SPAN) / port mirroring** com
 - D) Passive optical TAPs routinely transmit injected frames onto the monitored link
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SPAN shares switch processing capacity and can drop mirrored frames under bidirectional saturation or strip physical errors, whereas passive optical TAPs avoid switch load entirely.
 
@@ -287,7 +287,7 @@ How does a **Berkeley Packet Filter (BPF) capture filter** differ from a **Wires
 - D) Capture filters support only application-layer HTTP body regex expressions
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** BPF capture filters discard unmatched traffic before writing to disk or buffer, while display filters only filter views over packets that have already been recorded.
 
@@ -302,7 +302,7 @@ How does the classic **ping method** help defenders check whether a host on an a
 - D) Disabling DHCP Snooping on the uplink trunk temporarily
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Pairing a suspect's real IP with a bogus destination MAC tests whether the NIC ignores hardware MAC filtering—a side effect typical of promiscuous capture stacks.
 
@@ -321,7 +321,7 @@ A SOC team must feed a 10 gigabits per second (Gbps) full-duplex core link into 
 - D) Endpoint software capture on a single workstation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive optical TAPs split light cleanly at full-duplex line rate with zero switch CPU impact, preserve malformed frames, and function physically as one-way data diodes.
 
@@ -336,7 +336,7 @@ On VLAN 10, several workstations suddenly lose access to internal servers after 
 - D) Increasing CAM table aging timers to 24 hours
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DHCP Snooping separates trusted uplink ports facing legitimate servers from untrusted user ports, dropping unauthorized server replies at the access edge.
 
@@ -351,7 +351,7 @@ After a burst of thousands of randomized source MAC frames hits an unhardened ac
 - D) Rogue NTP server; disable ICMP replies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Sudden VLAN-wide unicast visibility combined with high latency points to CAM exhaustion; Port Security caps per-port MAC learning to prevent recurrence.
 
@@ -366,7 +366,7 @@ During authorized post-incident packet review of `198.51.100.0/24`, an analyst w
 - D) Replacing all Zeek structured logs with unencrypted FTP transfers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Combining lightweight BPF collection (`tcpdump`), structured field extraction (`tshark`), and Zeek connection/protocol logs supports scalable, read-only defensive triage.
 
@@ -381,7 +381,7 @@ Because over 85% of enterprise sessions now use **TLS 1.3**, passive packet insp
 - D) By turning off certificate validation on corporate firewalls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** When payloads are encrypted by TLS 1.3, AI-assisted NDR shifts detection to metadata—flow baselines, handshake fingerprints (JA3/JA4), and DNS anomalies—without breaking encryption.
 
@@ -400,7 +400,7 @@ How does wired **promiscuous mode** differ from wireless **802.11 monitor mode**
 - D) Promiscuous mode blocks all broadcast and multicast Ethernet frames
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Wired promiscuous mode accepts all frames arriving on an Ethernet link, whereas 802.11 monitor mode passively records raw wireless frames across radio channels without associating.
 
@@ -415,7 +415,7 @@ Which contrast accurately differentiates **DHCP starvation** from a **rogue DHCP
 - D) A rogue DHCP server only consumes switch CPU memory without replying to clients
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Starvation aims at pool exhaustion (availability), while rogue DHCP servers steer routing or DNS resolution (confidentiality/integrity via MitM positioning).
 
@@ -430,7 +430,7 @@ Compare **on-path DNS spoofing** with **off-path DNS cache poisoning**. Which st
 - D) DNSSEC prevents on-path ARP flooding directly at Layer 2
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** On-path spoofing leverages an existing interception point to race replies to clients, whereas off-path cache poisoning manipulates recursive resolvers remotely.
 
@@ -445,7 +445,7 @@ Which comparison correctly matches **Wireshark**, **`tcpdump`**, **`tshark`**, a
 - D) `tshark` cannot read `.pcap` files saved by `tcpdump`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Wireshark provides interactive GUI dissection, `tcpdump` offers minimal CLI capture, `tshark` scripts Wireshark dissectors, and Zeek transforms packets into structured security logs.
 
@@ -460,7 +460,7 @@ Match each defensive control—**Port Security**, **DHCP Snooping**, **DAI**, an
 - D) DHCP Snooping → encrypted traffic fingerprinting; Port Security → HTTP cookie replay
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Layered defense pairs Port Security (MAC flooding), DHCP Snooping (rogue/starvation), DAI (ARP poisoning via snooping DB), and DNSSEC (tampered DNS answers).
 
@@ -470,7 +470,7 @@ Match each defensive control—**Port Security**, **DHCP Snooping**, **DAI**, an
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

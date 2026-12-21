@@ -17,7 +17,7 @@
 - D) Consistency
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Authority framing leverages executive titles to pressure clerks into bypassing verification workflows.
 
@@ -30,7 +30,7 @@
 - D) Authority
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Scarcity and urgency compress decision time so targets act before checking message authenticity.
 
@@ -43,7 +43,7 @@
 - D) Authority
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reciprocity exploits the natural instinct to return favors with information or physical access.
 
@@ -56,7 +56,7 @@
 - D) Social Proof
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Social proof pressures newcomers by claiming peers already complied with an unverified request.
 
@@ -69,7 +69,7 @@
 - D) Scarcity and Reciprocity
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Liking and small initial commitments build rapport that escalates toward sensitive disclosures.
 
@@ -82,7 +82,7 @@
 - D) Post-Incident Recovery
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The research phase aggregates public clues to craft believable, context-aware pretexts.
 
@@ -95,7 +95,7 @@
 - D) Baiting
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Whaling narrows spear phishing specifically onto high-value C-suite executive accounts.
 
@@ -108,7 +108,7 @@
 - D) Quid Pro Quo
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Clone phishing duplicates legitimate past threads while swapping safe attachments or links.
 
@@ -121,7 +121,7 @@
 - D) Diversion Theft
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Business Email Compromise impersonates trusted finance relationships to reroute payments.
 
@@ -134,7 +134,7 @@
 - D) It requires administrative rights on the corporate mail relay
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** QR codes move malicious links off desktop text filters onto less-monitored mobile browsers.
 
@@ -147,7 +147,7 @@
 - D) Dumpster Diving
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Quid pro quo offers staged assistance or rewards in exchange for credentials or access.
 
@@ -160,7 +160,7 @@
 - D) Honey Trap
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Baiting leaves tempting physical or digital lures for curiosity rather than offering direct help.
 
@@ -173,7 +173,7 @@
 - D) Diversion Theft
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Watering hole compromises target trusted third-party sites frequented by a specific audience.
 
@@ -186,7 +186,7 @@
 - D) Diversion Theft
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Diversion theft misdirects legitimate physical shipments through fraudulent delivery instructions.
 
@@ -199,7 +199,7 @@
 - D) Whether the door uses magnetic or mechanical locks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Employee awareness and consent separate tailgating (unaware) from piggybacking (polite help).
 
@@ -212,7 +212,7 @@
 - D) Physical Trespasser
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Compromised insiders arise when external attackers hijack an otherwise legitimate user identity.
 
@@ -225,7 +225,7 @@
 - D) By encrypting Domain Name System (DNS) records automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Large Language Models remove grammar errors and scale tailored, native-language lures.
 
@@ -238,7 +238,7 @@
 - D) `p=reject`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Strict DMARC rejection policy directs receivers to drop unaligned, spoofed domain messages.
 
@@ -251,7 +251,7 @@
 - D) It hides the sender's email header from mail servers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** FIDO2/WebAuthn binds cryptographic signatures to legitimate origins, neutralizing lookalike proxies.
 
@@ -264,7 +264,7 @@
 - D) Removing security awareness simulations entirely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Zero-blame reporting encourages fast disclosure, shrinking incident dwell time across teams.
 
@@ -281,7 +281,7 @@
 - D) Forward the caller's phone number to human resources for archival
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Live voice/video clones demand independent out-of-band callback verification and dual approval.
 
@@ -294,7 +294,7 @@
 - D) Eavesdropping; lobby CCTV monitoring alone
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Interlocking mantraps, badge checks, and awareness defeat courtesy-driven piggybacking.
 
@@ -307,7 +307,7 @@
 - D) Longer password rotation intervals and clean-desk audits
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Aligned SPF, DKIM, and strict DMARC policy stop spoofed external sender relays.
 
@@ -320,7 +320,7 @@
 - D) Disabling mobile Wi-Fi while leaving personal cellular access unrestricted
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Mobile QR threats require link sandboxing, MFA, and cautious user verification outside email.
 
@@ -333,7 +333,7 @@
 - D) Pretexting attack; revoke internal badge access indefinitely
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Negligent mistakes call for DLP nudges, confirmation prompts, and non-punitive reporting.
 
@@ -350,7 +350,7 @@
 - D) Tailgating targets digital portals, whereas piggybacking targets email relays
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Consent distinguishes piggybacking (wittingly letting someone in) from tailgating (unaware).
 
@@ -363,7 +363,7 @@
 - D) Spear = legitimate vendor update; Whaling = hardware theft; Clone = insider sabotage
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Target scope and message reuse separate spear phishing, whaling, and clone phishing.
 
@@ -376,7 +376,7 @@
 - D) Vishing = shoulder surfing; Smishing = eavesdropping; Quishing = dumpster diving
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Delivery medium distinguishes voice (vishing), SMS (smishing), and QR codes (quishing).
 
@@ -389,7 +389,7 @@
 - D) SPF checks user passwords; DKIM filters QR codes; DMARC generates Endpoint Detection and Response (EDR) alerts
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SPF checks sender IPs, DKIM verifies message integrity, and DMARC enforces header alignment.
 
@@ -402,7 +402,7 @@
 - D) All three describe identical intentional behavior with different legal names
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Intent and control distinguish malicious, negligent, and externally compromised insider accounts.
 
@@ -412,7 +412,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

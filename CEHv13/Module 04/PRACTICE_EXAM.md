@@ -17,7 +17,7 @@
 - D) Layer 7 (Application)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Scanning assesses reachability and transport-layer port availability, whereas enumeration opens active sessions with listening application services. Moving up the stack extracts structured configuration, account, and directory details while leaving heavier logs.
 
@@ -30,7 +30,7 @@
 - D) TCP `135`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NetBIOS over TCP/IP splits name resolution, connectionless datagrams, and session-oriented transport across three consecutive legacy ports (`137`, `138`, `139`). Modern direct-hosted SMB bypasses that framing on TCP `445`.
 
@@ -43,7 +43,7 @@
 - D) `<20>` Unique
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** A NetBIOS name pads host or domain text to 15 bytes and reserves the 16th byte for a role identifier. Mapping each suffix distinguishes basic workstation registration from active sharing or directory controller services.
 
@@ -56,7 +56,7 @@
 - D) `<1E>` Group
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NetBIOS separates unique per-host roles from shared group tags to advertise browser and controller elections across LAN segments. Domain-wide coordination roles remain distinct from subnet-local election winners.
 
@@ -69,7 +69,7 @@
 - D) `PRINT$`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Windows creates hidden administrative shares for system access alongside an Inter-Process Communication (`IPC`) channel used by remote procedure calls. Legacy or permissive policies allow unauthenticated binding to that pipe channel, whereas drive shares require administrative credentials.
 
@@ -82,7 +82,7 @@
 - D) Domain Name System (`DNS`) zone transfers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MSRPC relies on a central endpoint directory that lets clients discover dynamically assigned high ports for registered interface Universally Unique Identifiers (`UUID`). Filtering this mapper at perimeter boundaries prevents external discovery of internal RPC services.
 
@@ -95,7 +95,7 @@
 - D) `1000`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Every Windows Security Identifier (`SID`) ends with a Relative Identifier separating well-known built-in principals (`500–519`) from administrator-created objects (`1000+`). Knowing fixed built-in numbers allows targeted principal validation when bulk listing is blocked.
 
@@ -108,7 +108,7 @@
 - D) TCP `161` and UDP `162`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SNMP separates manager-initiated polling from device-initiated event notifications on adjacent UDP ports. Restricting access with network ACLs to authorized management stations limits exposure across both flows.
 
@@ -121,7 +121,7 @@
 - D) `readOnlyv2c`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SNMPv3 introduced the User-based Security Model (`USM`) with tiered protections covering authentication, integrity, and confidentiality. Only the highest tier adds symmetric encryption (such as Advanced Encryption Standard, `AES`) alongside HMAC verification.
 
@@ -134,7 +134,7 @@
 - D) `1.3.6.1.2.1.25`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MIB trees organize device telemetry under standardized hierarchical numeric OIDs so management tools query consistent branches. Higher-level system metadata resides separately from host-resource branches enumerating processes and software.
 
@@ -147,7 +147,7 @@
 - D) `3269`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Active Directory distinguishes single-domain directory endpoints from forest-wide Global Catalog endpoints, offering plaintext and TLS-wrapped variants for each. Unencrypted ports risk credential and metadata eavesdropping without signing or TLS.
 
@@ -160,7 +160,7 @@
 - D) TCP `179`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Time synchronization uses lightweight connectionless datagrams aligned to hierarchical Stratum levels so clocks converge across enterprise infrastructure. Accurate timekeeping underpins Kerberos tickets, certificates, and audit-log correlation.
 
@@ -173,7 +173,7 @@
 - D) Internal SNMP Read-Write community strings
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy monitoring commands returned historical client lists inside oversized UDP responses, creating both internal inventory leakage and amplification risk. Modern servers disable legacy monitoring commands in favor of restricted status queries.
 
@@ -186,7 +186,7 @@
 - D) `2049`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Classic Unix RPC services register dynamic port assignments with a well-known mapper daemon on port `111` so clients know where to connect. Consolidated modern protocols reduce dependency on dynamically advertised ports.
 
@@ -199,7 +199,7 @@
 - D) It blocks legitimate backup clients from reading files
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NFS trusts client-supplied numeric user identifiers unless explicitly remapped on the server side. Enabling root squashing maps remote UID `0` to an unprivileged account to preserve server boundary isolation.
 
@@ -212,7 +212,7 @@
 - D) `DATA`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SMTP exposes legacy verification verbs designed for mail troubleshooting that inadvertently reveal mailbox existence and group memberships. Hardened Mail Transfer Agents (`MTA`) disable these commands and return neutral responses.
 
@@ -225,7 +225,7 @@
 - D) TCP `25`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Standard short DNS lookups use connectionless UDP for low latency, while full zone transfers and large responses switch to reliable TCP framing. Restricting transfer permissions to authenticated secondary servers protects internal naming maps.
 
@@ -238,7 +238,7 @@
 - D) `AA=0` only
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Non-recursive queries instruct a resolver to answer solely from its existing cache rather than performing upstream lookups. Comparing cached responses against misses reveals whether internal clients recently accessed specific domains.
 
@@ -251,7 +251,7 @@
 - D) Transport Mode
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IKE Phase 1 offers both identity-protecting multi-message negotiation and a condensed variant that exposes peer identifiers and key hashes before tunnel encryption exists. Certificate-based IKEv2 avoids weak pre-shared key exposure.
 
@@ -264,7 +264,7 @@
 - D) `161` and `162`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** VoIP separates call-setup signaling from high-port media streams (Real-time Transport Protocol, `RTP`, and Secure RTP, `SRTP`). Plaintext signaling leaks device banners and extension layouts, so TLS-protected signaling (`SIPS`) protects confidentiality and integrity.
 
@@ -281,7 +281,7 @@
 - D) Local workgroup name only, disabled sharing, and NFS mount point
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Each NetBIOS table entry reveals a specific host, domain, or user capability encoded by its 16th byte. Combining controller, sharing, and messenger tags allows rapid profiling without authenticating to the system.
 
@@ -294,7 +294,7 @@
 - D) SNMPv3 lacks support for message integrity verification
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Integrity checks confirm message authenticity and prevent tampering, yet they do not hide readable configuration strings on the wire. Full confidentiality requires enabling the privacy encryption component (`AES`).
 
@@ -307,7 +307,7 @@
 - D) `RSET`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Even after administrative troubleshooting commands are disabled, normal mail delivery negotiations evaluate recipient validity unless uniform responses or tarpitting are configured. Consistent status codes reduce differential user enumeration.
 
@@ -320,7 +320,7 @@
 - D) Exposure of VoIP SIP extensions over UDP `5060`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Authenticated zone transfers block bulk dumping, yet unhashed DNSSEC denial-of-existence records chain names alphabetically to prove absence. Hashed successor records mitigate systematic walking of zone contents.
 
@@ -333,7 +333,7 @@
 - D) Replace NFS with unauthenticated legacy `rsh` (`514`)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NFS hardening combines least-privilege host allow-lists, identity squashing, and modern consolidated encrypted transports. Eliminating legacy wildcard exports and portmapper exposure shrinks both lateral and privilege-escalation risk.
 
@@ -350,7 +350,7 @@
 - D) Both uniquely represent the Kerberos `KRBTGT` account
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Windows browsing maintains separate records for domain-wide master coordination and local broadcast-segment leadership. Distinguishing those suffixes prevents misidentifying a subnet workstation as a domain controller.
 
@@ -363,7 +363,7 @@
 - D) `636` restricts binds to anonymous sessions; `3269` disables authentication
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Standard directory queries resolve complete attributes inside one domain partition, whereas the Global Catalog replicates a partial read-only attribute index spanning the entire forest. Both offer implicit TLS listener ports to protect directory traffic.
 
@@ -376,7 +376,7 @@
 - D) `502` is Domain Controllers; `512` is built-in Administrator
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Well-known Active Directory RIDs assign distinct fixed numbers to key infrastructure service accounts and privileged security groups. Recognizing those identifiers helps auditors interpret access-control and account-lookup outputs.
 
@@ -389,7 +389,7 @@
 - D) There is no directional difference between ports `161` and `162`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Management polling flows from the monitoring server toward agents, whereas trap notifications invert direction to report state changes asynchronously. Separating ports cleanly simplifies unidirectional firewall filtering and alert ingestion.
 
@@ -402,7 +402,7 @@
 - D) BGP enumeration uses UDP `137` broadcast packets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** External routing analysis maps Autonomous System relationships and advertised address space before perimeter testing begins. Internal protocol interrogation operates post-reachability against host services to enumerate accounts and shares.
 
@@ -412,7 +412,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

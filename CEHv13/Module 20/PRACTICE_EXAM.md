@@ -23,7 +23,7 @@
 - D) Base64 encoding key
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Asymmetric confidentiality uses the recipient's public key so only the matching private key can decrypt.
 
@@ -36,7 +36,7 @@
 - D) No key at all
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Digital signatures bind content to the sender's private key, enabling public verification and non-repudiation.
 
@@ -49,7 +49,7 @@
 - D) Caesar shift
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** AES provides strong, standardized symmetric block encryption across `128/192/256`-bit key sizes.
 
@@ -62,7 +62,7 @@
 - D) AEAD
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ECB encrypts matching blocks identically, leaking structural patterns across ciphertext.
 
@@ -75,7 +75,7 @@
 - D) Unsalted MD5
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** GCM supplies AEAD—simultaneous encryption and authentication tag integrity.
 
@@ -88,7 +88,7 @@
 - D) `64`-bit RSA
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Elliptic curve efficiency yields roughly equivalent security from much shorter keys (`256`-bit ECC ≈ `3072`-bit RSA).
 
@@ -101,7 +101,7 @@
 - D) AES-256 and ChaCha20
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MD5 and SHA-1 suffer known collision attacks and are deprecated for cryptographic assurance.
 
@@ -114,7 +114,7 @@
 - D) Base64
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Slow, memory-hard KDFs like Argon2id paired with random salts curb GPU cracking and rainbow tables.
 
@@ -127,7 +127,7 @@
 - D) DNS TXT comments
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** HMAC mixes a secret key into hashing so unauthorized parties cannot forge valid tags.
 
@@ -140,7 +140,7 @@
 - D) Hybrid removes certificates
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hybrid TLS pairs asymmetric key agreement with fast symmetric bulk encryption.
 
@@ -153,7 +153,7 @@
 - D) Browsers skip HTTPS checks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Ephemeral session keys ensure future long-term key compromise leaves prior recordings unreadable.
 
@@ -166,7 +166,7 @@
 - D) Disabled revocation checking
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OCSP Stapling caches CA-signed validity proofs at the server, cutting latency and client-tracking leakage.
 
@@ -179,7 +179,7 @@
 - D) Office router
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Keeping Root CAs offline guards the trust anchor behind strict physical and operational controls.
 
@@ -192,7 +192,7 @@
 - D) `ARP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ESP encrypts payloads for VPN confidentiality; AH only authenticates headers and data.
 
@@ -205,7 +205,7 @@
 - D) Plaintext mode
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Tunnel mode wraps the entire original IP packet for secure gateway-to-gateway VPN routing.
 
@@ -218,7 +218,7 @@
 - D) Both are Wi-Fi standards
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Decentralized Web of Trust defines PGP/GPG, whereas hierarchical CAs underpin S/MIME.
 
@@ -231,7 +231,7 @@
 - D) Slowloris
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Birthday paradox math halves collision bit security relative to raw hash output length.
 
@@ -244,7 +244,7 @@
 - D) Only works over UDP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Meet-in-the-Middle attacks reduce Double-DES far below naïve doubled key length expectations.
 
@@ -257,7 +257,7 @@
 - D) WEP and TKIP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NIST standardized ML-KEM and ML-DSA to defend key exchange and signatures against quantum adversaries.
 
@@ -270,7 +270,7 @@
 - D) DHCP relay
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Grover's quadratic search speedup motivates `256`-bit symmetric keys, while Shor's targets RSA/ECC.
 
@@ -287,7 +287,7 @@
 - D) Base64-encode the output
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Randomized authenticated modes (`AES-256-GCM`) eliminate repeating ciphertext block patterns completely.
 
@@ -300,7 +300,7 @@
 - D) Switch to unsalted SHA-1
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Migrating to salted Argon2id dramatically increases cracking cost and invalidates precomputed tables.
 
@@ -313,7 +313,7 @@
 - D) Wi-Fi channels overlap
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** AH leaves traffic readable in transit; confidentiality requires ESP in Tunnel mode.
 
@@ -326,7 +326,7 @@
 - D) Use self-signed Root CAs everywhere
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Server-stapled OCSP responses eliminate live browser-to-CA calls while preserving revocation checks.
 
@@ -339,7 +339,7 @@
 - D) Rely on Caesar ciphers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Long-horizon sensitive data benefits from `AES-256`, crypto agility, and NIST PQC planning.
 
@@ -356,7 +356,7 @@
 - D) All three are identical
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reversibility and key requirement separate encryption (keyed), hashing (one-way), and encoding (unkeyed representation).
 
@@ -369,7 +369,7 @@
 - D) Both use identical single keys
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Speed favors symmetric ciphers for bulk data; key-pair separation empowers asymmetric exchange and signatures.
 
@@ -382,7 +382,7 @@
 - D) All three stop ARP spoofing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Distribution method separates downloaded lists (CRL), live queries (OCSP), and server-attached proofs (Stapling).
 
@@ -395,7 +395,7 @@
 - D) Neither impacts cryptography
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Asymmetric factoring/curve math faces full compromise under Shor's; symmetric ciphers only halve margin under Grover's.
 
@@ -408,7 +408,7 @@
 - D) Both disable authentication
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Encryption distinguishes ESP from authentication-only AH inside IPsec suites.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

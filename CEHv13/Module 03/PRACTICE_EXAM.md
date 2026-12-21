@@ -17,7 +17,7 @@
 - D) ICMP Timestamp Ping (`-PP`)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** On a local broadcast domain, Layer 2 discovery resolves Media Access Control (`MAC`) addresses directly without relying on routable Layer 3 probes. Host firewalls commonly filter ICMP Echo and unsolicited transport probes while permitting local address resolution.
 
@@ -30,7 +30,7 @@
 - D) Randomizes the order of scanned ports across subnets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Scanners distinguish host-discovery controls from port-scanning controls so unreachable-looking hosts filtering ping probes can still be evaluated. Skipping discovery forces the engine to assume targets are live rather than aborting after unanswered liveness checks.
 
@@ -43,7 +43,7 @@
 - D) No flags set (`0x00`)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Inverse TCP scans construct non-standard control-flag combinations that violate normal handshake expectations in byte 13 of the TCP header. Named scan patterns correspond to specific bitmasks rather than asserting every available control bit.
 
@@ -56,7 +56,7 @@
 - D) `PSH` to flush buffered application data
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Half-open scanning stops short of completing the TCP 3-way handshake once a server confirms reachability on an open port. Terminating before the final handshake step avoids passing an established session upward to the listening application.
 
@@ -69,7 +69,7 @@
 - D) It is immune to detection by stateful firewalls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Raw packet crafting bypasses standard kernel socket abstractions and therefore requires elevated OS privileges. Unprivileged execution falls back to the OS networking stack's standard connection system call, which completes full handshakes and leaves application logs.
 
@@ -82,7 +82,7 @@
 - D) Replies with `ICMP` Type 3, Code 3
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** RFC 793 defines asymmetric handling for unexpected TCP segments lacking `SYN`, `RST`, or `ACK`. Compliant open ports discard the anomalous segment silently, whereas closed ports signal refusal back to the sender.
 
@@ -95,7 +95,7 @@
 - D) `filtered`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Side-channel scans that infer target behavior indirectly from a third-party counter cannot separate dropped probes from silent refusals. That ambiguity produces a dedicated combined state unique to indirect IP ID observation.
 
@@ -108,7 +108,7 @@
 - D) Silent timeout
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** UDP is connectionless and lacks TCP's `RST` signaling, so reachability inference relies on network-layer error reporting. A transport-layer refusal appears as an ICMP unreachable message specifying the port, while administrative drops return different codes.
 
@@ -121,7 +121,7 @@
 - D) Measure the exact hop count to a remote subnet
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unsolicited acknowledgment segments probe how intermediary devices enforce session state rather than whether an application is listening. Stateful filters drop packets lacking tracked session context, whereas stateless paths allow them through to trigger stack resets.
 
@@ -134,7 +134,7 @@
 - D) Support for Stream Control Transmission Protocol (`SCTP`) and dynamic port forwarding
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Indirect scanning depends on observing single-packet counter increments between baseline and follow-up probes. Randomized identifiers (as recommended in RFC 7739) or concurrent background traffic obscure the correlation needed to infer remote port state.
 
@@ -147,7 +147,7 @@
 - D) `unfiltered`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Each outbound packet emitted by a globally incrementing host advances its IPv4 identifier by one. Observing two increments reflects an extra unsolicited response provoked by the target alongside the scanner's own verification probe.
 
@@ -160,7 +160,7 @@
 - D) Dynamic Time to Live (`TTL`) decrementing at Layer 2
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** RFC 1812 limits how frequently routers and operating systems emit ICMP error notifications to avoid bandwidth and CPU exhaustion. When scanners wait on throttled negative responses, full UDP sweeps slow drastically compared to TCP sweeps.
 
@@ -173,7 +173,7 @@
 - D) `-T4` (Aggressive)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Timing templates adjust inter-probe delay, parallelism, and timeout ceilings across a spectrum from slow evasion to rapid link saturation. The middle preset dynamically adapts pace to observed round-trip latency as the default baseline.
 
@@ -186,7 +186,7 @@
 - D) The scanner is operating over a local proxy chain
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Transport checksums verify header, payload, and pseudo-header integrity across endpoints, causing real OS kernels to discard corrupted segments silently. Any returned reply indicates an inline device interacting with packets before validating integrity checks.
 
@@ -199,7 +199,7 @@
 - D) The value must match the target TCP Window Size
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The IPv4 header encodes fragment offset in units of 8-byte blocks rather than individual bytes. Fragment-splitting parameters therefore require alignment to 8-byte boundaries to construct valid fragmented datagrams.
 
@@ -212,7 +212,7 @@
 - D) `-sM`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SCTP replaces TCP's 3-way handshake with a 4-way cookie-protected initiation sequence (`INIT`, `INIT-ACK`, `COOKIE-ECHO`, `COOKIE-ACK`). Scanning flags mirror TCP equivalents by probing either the initial setup message or the later cookie phase.
 
@@ -225,7 +225,7 @@
 - D) `255`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Each Layer 3 router hop decrements the IPv4 TTL field by one to prevent routing loops. Comparing observed TTL values against standard OS starting defaults helps estimate both OS family and approximate hop distance.
 
@@ -238,7 +238,7 @@
 - D) Requires raw socket spoofing through an idle Zombie host
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Fingerprinting distinguishes active probing from passive observation of ambient network metadata. Analyzing captured handshake characteristics avoids injecting probe traffic and reduces immediate visibility to target alerting.
 
@@ -251,7 +251,7 @@
 - D) RFC 1918 (Private Address Allocation)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Egress filtering validates that outbound packets carry source IP addresses legitimately assigned to the originating network segment. Blocking spoofed source addresses prevents both decoy obfuscation and blind third-party bouncing.
 
@@ -264,7 +264,7 @@
 - D) ARP pings (`-PR`) are automatically tunneled to remote subnets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Application-level HTTP and SOCKS proxies forward stream sockets rather than arbitrary raw Layer 2, Layer 3, or Layer 4 packets. Consequently, scans requiring raw packet injection or link-layer broadcasts fail to traverse standard proxy hops.
 
@@ -281,7 +281,7 @@
 - D) The scanner lacks administrative privileges for raw sockets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Certain operating systems deviate from RFC 793 by resetting anomalous TCP segments regardless of port state. Consistent closed readings on known-active services indicate stack non-compliance rather than absence of listeners.
 
@@ -294,7 +294,7 @@
 - D) `open|filtered`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** A single increment on a sequential identifier shows the intermediary answered only the analyst's own check probe. Because silent firewall drops and target resets both suppress extra intermediary packets, the resulting state remains ambiguous.
 
@@ -307,7 +307,7 @@
 - D) Windows host approximately 55 hops away
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Estimating hop distance involves subtracting the observed TTL from the next higher canonical OS default (`64`, `128`, or `255`). Middleboxes, NAT devices, or custom kernel parameters can alter starting values, so supplementary indicators improve confidence.
 
@@ -320,7 +320,7 @@
 - D) All three ports are open behind a load balancer
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Acknowledgment probes reveal filtering boundaries without distinguishing listening applications from inactive ports. Dropped probes point to stateful or policy blocking, whereas returning resets only confirm uninterrupted reachability to the host stack.
 
@@ -333,7 +333,7 @@
 - D) Replacing firewall ACLs with looser IP source routing rules
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Stateless ACL rules that trust fixed source ports can be bypassed by any sender setting the matching source port field. Stateful inspection ties return traffic to verified outbound session records rather than isolated header fields.
 
@@ -350,7 +350,7 @@
 - D) `-sM` relies on `INIT` chunks, whereas `-sF` relies on `ABORT` chunks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Inverse TCP scan variants share the goal of eliciting asymmetric responses from RFC 793-compliant stacks while differing in the exact control bits asserted. Checking the specific bitmask differentiates single-flag probes from combined teardown-style probes.
 
@@ -363,7 +363,7 @@
 - D) There is no operational difference; both always generate authentication logs
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Service fingerprinting balances fidelity against observability by either querying endpoints directly or consulting pre-collected repositories and passive captures. Direct interaction yields current version data while generating connection telemetry.
 
@@ -376,7 +376,7 @@
 - D) `-sA` reports `closed|filtered`, while `-sW` reports only `unfiltered`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Although two scan types may share identical outbound probe flags, they differ in which header field of the reply is parsed for classification. Historical OS buffer-handling quirks once exposed additional state clues inside reset headers.
 
@@ -389,7 +389,7 @@
 - D) `LSR` applies only to UDP; `SSR` applies only to ICMP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IPv4 source routing options govern whether intermediate forwarding devices may choose alternate paths between designated waypoints. Modern routers disable source routing by default to prevent path manipulation and filtering bypasses.
 
@@ -402,7 +402,7 @@
 - D) Both codes always indicate `unfiltered`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ICMP Type 3 divides unreachable conditions into specific numeric codes reflecting either missing endpoints or administrative policy enforcement. Scanners map missing-port errors differently from policy denials to separate host refusal from packet filtering.
 
@@ -412,7 +412,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

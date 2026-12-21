@@ -23,7 +23,7 @@
 - D) A04: Insecure Design
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IDOR represents missing server-side access enforcement on direct identifiers, placing it squarely under Broken Access Control.
 
@@ -36,7 +36,7 @@
 - D) MAC address spoofing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** API ecosystems categorize missing per-object authorization checks as BOLA, the API counterpart of classic IDOR.
 
@@ -49,7 +49,7 @@
 - D) Local File Inclusion
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Persistence distinguishes Stored XSS—untrusted content saved server-side affects every browser rendering that view later.
 
@@ -62,7 +62,7 @@
 - D) An attacker opens a physical USB port
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DOM-based XSS originates entirely in client-side script sinks consuming untrusted sources without requiring server-side reflection.
 
@@ -75,7 +75,7 @@
 - D) Moving web servers to port `8080`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Encoding untrusted data for its exact output context neutralizes script interpretation, while CSP adds defense-in-depth containment.
 
@@ -88,7 +88,7 @@
 - D) Turning off browser caching
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unpredictable per-session/request synchronizer tokens combined with `SameSite` cookies block silent cross-site form forgery.
 
@@ -101,7 +101,7 @@
 - D) MAC Flooding
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SSRF pivots off server-side HTTP fetch logic to reach internal or link-local endpoints invisible from the public Internet.
 
@@ -114,7 +114,7 @@
 - D) Setting wide wildcard permissions
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IMDSv2 enforces session-oriented token acquisition via custom headers and hop limits, neutralizing simple forwarded GET requests.
 
@@ -127,7 +127,7 @@
 - D) Cluster Bomb
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Sniper iterates one payload set sequentially across individual positions, keeping all other markers untouched.
 
@@ -140,7 +140,7 @@
 - D) Cluster Bomb
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cluster Bomb expands every combination across separate payload lists, producing multiplicative test coverage.
 
@@ -153,7 +153,7 @@
 - D) Cluster Bomb
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Battering Ram duplicates one single payload across all marked positions simultaneously within each request.
 
@@ -166,7 +166,7 @@
 - D) `Accept-Language`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Frame-ancestors and `X-Frame-Options` prevent hostile third-party pages from embedding sensitive interfaces transparently.
 
@@ -179,7 +179,7 @@
 - D) `Referer`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Disabling MIME sniffing forces browsers to honor declared `Content-Type` headers rather than re-interpreting files as executable scripts.
 
@@ -192,7 +192,7 @@
 - D) Weakening AES key sizes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Disabling external entity resolution and DTD processing removes XXE file-read and internal request risks at the parser level.
 
@@ -205,7 +205,7 @@
 - D) Invalid DNS MX preference numbers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Deserializing untrusted structures lets attackers invoke unexpected object behaviors; avoid unsafe native serializers and validate strict schemas.
 
@@ -218,7 +218,7 @@
 - D) Wireless wardriving
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Static analysis inspects code paths before deployment, catching flaws early without executing the running application.
 
@@ -231,7 +231,7 @@
 - D) Manual log printing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** RASP operates inside the runtime environment to observe context and block malicious calls directly.
 
@@ -244,7 +244,7 @@
 - D) To expose internal directory listings
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Isolating uploads outside executable paths, renaming files randomly, and enforcing type allowlists prevent execution of user-supplied files.
 
@@ -257,7 +257,7 @@
 - D) Creating Wi-Fi guest passphrases
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SBOM visibility maps third-party dependencies so teams quickly detect newly disclosed vulnerabilities across builds.
 
@@ -270,7 +270,7 @@
 - D) Security through obscurity
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ABAC layers contextual attributes onto authorization decisions, enforcing finer least-privilege boundaries than static roles alone.
 
@@ -287,7 +287,7 @@
 - D) Disable HTTPS on checkout pages
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Authorization checks belong strictly on the server for every object lookup; obfuscated IDs never replace ownership verification.
 
@@ -300,7 +300,7 @@
 - D) Set `SameSite=None` on cookies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Combining network allowlists, redirect restrictions, link-local blocks, and IMDSv2 eliminates both direct and pivot SSRF paths.
 
@@ -313,7 +313,7 @@
 - D) Extending cookie lifetime to one year
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Defense in depth pairs output encoding to prevent script execution, CSP to limit sources, and `HttpOnly` to protect cookies.
 
@@ -326,7 +326,7 @@
 - D) Checking WHOIS records nightly
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Complementary SAST, DAST, and SBOM scans cover source code, live behavior, and supply-chain libraries across the SDLC.
 
@@ -339,7 +339,7 @@
 - D) Enable directory listing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Mapping opaque identifiers through a strict allowlist plus canonical path verification closes both local and remote inclusion bugs.
 
@@ -356,7 +356,7 @@
 - D) Both require identical database persistence
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Server-side persistence separates Stored XSS (multi-victim) from Reflected XSS (per-request echo).
 
@@ -369,7 +369,7 @@
 - D) Both execute strictly on client hardware without networks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CSRF abuses the user's browser trust boundary; SSRF abuses the backend server's internal network trust boundary.
 
@@ -382,7 +382,7 @@
 - D) Both require ICMP echo replies
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Inclusion target location separates local filesystem exposure (LFI) from external remote resource fetching (RFI).
 
@@ -395,7 +395,7 @@
 - D) Both run identical iteration counts
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Lockstep pairing defines Pitchfork; exhaustive Cartesian product testing defines Cluster Bomb.
 
@@ -408,7 +408,7 @@
 - D) Both are hardware switch features
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Code-level offline inspection characterizes SAST, whereas black-box runtime interaction characterizes DAST.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

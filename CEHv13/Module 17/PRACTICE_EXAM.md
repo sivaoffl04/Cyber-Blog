@@ -23,7 +23,7 @@
 - D) Running all apps inside one browser tab
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Android's Linux kernel assigns distinct UIDs per application so apps cannot read each other's private storage by default.
 
@@ -36,7 +36,7 @@
 - D) Public Wi-Fi Radio
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Apple's Secure Enclave Processor isolates cryptographic keys and biometrics inside dedicated tamper-resistant hardware.
 
@@ -49,7 +49,7 @@
 - D) Unencrypted logcat buffer
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Android Keystore/StrongBox protects cryptographic material outside regular app data files.
 
@@ -62,7 +62,7 @@
 - D) `index.css`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `AndroidManifest.xml` acts as the control descriptor listing permissions, components, intent filters, and export exposure.
 
@@ -75,7 +75,7 @@
 - D) Slower cellular speeds
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Exporting internal components needlessly allows unrelated apps on the same phone to interact with sensitive workflows.
 
@@ -88,7 +88,7 @@
 - D) App stores delete all strings automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reverse engineering recovers anything shipped inside client packages; privileged secrets belong strictly on backend servers.
 
@@ -101,7 +101,7 @@
 - D) Permanently deletes DNS records
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Privilege-boundary removal lets untrusted code bypass sandboxes, tamper with apps, and access protected stores.
 
@@ -114,7 +114,7 @@
 - D) Using plaintext HTTP port `80`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Certificate/public-key pinning verifies exact expected server identity beyond default system trust stores.
 
@@ -127,7 +127,7 @@
 - D) Offline encrypted backups
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unencrypted local files, logs, and caches expose secrets to backups, compromised devices, or root inspection.
 
@@ -140,7 +140,7 @@
 - D) `showmount`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ADB serves as the standard diagnostic bridge for Android device/emulator inspection in authorized testing.
 
@@ -153,7 +153,7 @@
 - D) `whois`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MobSF automates initial static and dynamic review workflows across Android and iOS builds.
 
@@ -166,7 +166,7 @@
 - D) `smtp-user-enum`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** JADX-GUI reconstructs readable source views from Android DEX bytecode for static auditing.
 
@@ -179,7 +179,7 @@
 - D) Replace backend databases
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Runtime instrumentation validates how apps defend against pinning bypasses and client-side tampering during authorized reviews.
 
@@ -192,7 +192,7 @@
 - D) Public DNS resolvers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MDM/UEM centralizes policy enforcement, compliance verification, patching, and remote wipe across fleets.
 
@@ -205,7 +205,7 @@
 - D) Both are identical hardware routers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** App-level management keeps BYOD personal privacy intact while still protecting containerized business data.
 
@@ -218,7 +218,7 @@
 - D) Legacy WEP keys
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Platform attestation confirms device integrity and genuine app binaries to backend APIs.
 
@@ -231,7 +231,7 @@
 - D) Lower cellular latency
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unchecked `WebView` bridges expose native functionality to untrusted web scripts loaded inside the container.
 
@@ -244,7 +244,7 @@
 - D) Prevents screen rotation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Weakened TLS validation enables silent interception of logins and tokens on public or shared networks.
 
@@ -257,7 +257,7 @@
 - D) `.bat`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** iOS applications ship as signed `.ipa` archives housing Mach-O binaries and `Info.plist` configuration.
 
@@ -270,7 +270,7 @@
 - D) Disables device encryption
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Selective wipe clears corporate containers cleanly upon offboarding without touching employees' personal content.
 
@@ -287,7 +287,7 @@
 - D) Lower the app font size
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Encoding offers no secrecy; moving privileged credentials server-side eliminates client-side key leakage permanently.
 
@@ -300,7 +300,7 @@
 - D) Store passwords in `logcat`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Release builds must enforce full certificate validation without QA bypasses, optionally adding rotation-safe pinning.
 
@@ -313,7 +313,7 @@
 - D) Sharing the email password internally
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Containerized MAM plus selective wipe resolves lost-BYOD risk while respecting personal privacy.
 
@@ -326,7 +326,7 @@
 - D) Add comments warning attackers not to read logs
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hardware-backed encrypted storage and log hygiene eliminate local plaintext exposure of session tokens.
 
@@ -339,7 +339,7 @@
 - D) Disable device passcodes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Marking internal providers non-exported (or requiring signature-level permissions) closes cross-app data leakage.
 
@@ -356,7 +356,7 @@
 - D) Neither affects app sandboxing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Both dismantle OS isolation guarantees on their respective Android and iOS platforms.
 
@@ -369,7 +369,7 @@
 - D) Both disable mobile encryption
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Scope differentiates full-device MDM control from app-containerized MAM governance.
 
@@ -382,7 +382,7 @@
 - D) Both are identical processes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Offline package inspection defines static review; observing live execution defines dynamic testing.
 
@@ -395,7 +395,7 @@
 - D) Both offer identical tamper resistance
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hardware-isolated key storage protects secrets far more strongly than plaintext preference XML files.
 
@@ -408,7 +408,7 @@
 - D) Both leave corporate email intact
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Device ownership determines wipe scope: company-owned hardware uses full wipe; BYOD uses selective wipe.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 

@@ -56,7 +56,7 @@ What is occurring on port `Gi1/0/22`, and which prerequisite must already be act
 - D) HTTP cookie expiration — enable `HttpOnly`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Dynamic ARP Inspection validates Layer 2 bindings against the trusted database built by DHCP Snooping.
 
@@ -78,7 +78,7 @@ Which interpretation is most accurate?
 - D) `203.0.113.19` must be ignored because headers are read top to bottom only
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Failing SPF and DMARC alignment on an unauthorized relay signals probable sender spoofing.
 
@@ -97,7 +97,7 @@ Which protocol risk and primary remediation apply?
 - D) Session fixation — lengthen cookie lifetime
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Cleartext FTP exposes credentials on the wire; replace it with encrypted SFTP or FTPS.
 
@@ -110,7 +110,7 @@ Which protocol risk and primary remediation apply?
 - D) Enabling Telnet
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Port Security caps learned MAC addresses per port to prevent CAM overflow and fail-open flooding.
 
@@ -123,7 +123,7 @@ Which protocol risk and primary remediation apply?
 - D) Enabling ICMP redirects
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DHCP Snooping trusts only real DHCP uplinks, blocking rogue server offers on user ports.
 
@@ -136,7 +136,7 @@ Which protocol risk and primary remediation apply?
 - D) `tcp.flags.fin == 1`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Duplicate ARP display filters isolate conflicting IP-to-MAC claims on local segments quickly.
 
@@ -149,7 +149,7 @@ Which protocol risk and primary remediation apply?
 - D) Enabling SNMPv1 polling
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive optical or copper TAPs copy full line-rate frames without taxing switch CPU resources.
 
@@ -162,7 +162,7 @@ Which protocol risk and primary remediation apply?
 - D) Reviewing email font styling
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Out-of-band callbacks via trusted directories plus dual approval counter AI voice/video clones.
 
@@ -175,7 +175,7 @@ Which protocol risk and primary remediation apply?
 - D) Dumpster diving
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unwitting employee assistance holding open restricted doors defines piggybacking.
 
@@ -188,7 +188,7 @@ Which protocol risk and primary remediation apply?
 - D) Diversion theft
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** QR codes shift malicious URLs out of desktop email scanners onto mobile cameras (quishing).
 
@@ -201,7 +201,7 @@ Which protocol risk and primary remediation apply?
 - D) Shoulder surfing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Clone phishing duplicates legitimate past threads while replacing links or attachments.
 
@@ -214,7 +214,7 @@ Which protocol risk and primary remediation apply?
 - D) `AAAA`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DMARC publishes alignment policy (`none`, `quarantine`, `reject`) and reporting instructions in DNS.
 
@@ -227,7 +227,7 @@ Which protocol risk and primary remediation apply?
 - D) Reused four-digit PINs
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Origin-bound FIDO2/WebAuthn hardware keys resist phishing proxies and credential replay.
 
@@ -246,7 +246,7 @@ Which attack pattern and ISP-level anti-spoofing standard match this traffic?
 - D) Passive Wi-Fi monitoring — enable `802.11w`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** UDP DNS/NTP/Memcached spikes indicate reflected amplification mitigated upstream by BCP 38/uRPF.
 
@@ -259,7 +259,7 @@ Which attack pattern and ISP-level anti-spoofing standard match this traffic?
 - D) Ping of Death
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Slow incomplete HTTP headers exhaust worker slots at tiny bandwidth (Slowloris).
 
@@ -272,7 +272,7 @@ Which attack pattern and ISP-level anti-spoofing standard match this traffic?
 - D) Removing reverse DNS
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Stateless SYN Cookies protect half-open backlog queues without early memory allocation.
 
@@ -285,7 +285,7 @@ Which attack pattern and ISP-level anti-spoofing standard match this traffic?
 - D) Teardrop attack
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Fraggle uses spoofed UDP broadcast traffic rather than ICMP echo (Smurf).
 
@@ -298,7 +298,7 @@ Which attack pattern and ISP-level anti-spoofing standard match this traffic?
 - D) DHCP starvation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Land crafts matching source and destination IP/port fields to loop legacy stacks.
 
@@ -311,7 +311,7 @@ Which attack pattern and ISP-level anti-spoofing standard match this traffic?
 - D) Enabling `monlist` on NTP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** BGP RTBH drops traffic aimed at one victim IP upstream to protect shared transit links.
 
@@ -324,7 +324,7 @@ Which attack pattern and ISP-level anti-spoofing standard match this traffic?
 - D) Local flat hosts file
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Peer-to-peer botnet C2 removes single central servers to hinder takedown efforts.
 
@@ -343,7 +343,7 @@ What specific protection does **`HttpOnly`** add here that **`Secure`** alone do
 - D) Enables session reuse across plaintext HTTP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `HttpOnly` hides session cookies from client-side JavaScript (`document.cookie`) access.
 
@@ -356,7 +356,7 @@ What specific protection does **`HttpOnly`** add here that **`Secure`** alone do
 - D) Weak Wi-Fi — migrate to WPA3
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Session fixation is resolved by issuing a fresh CSPRNG identifier right after authentication.
 
@@ -369,7 +369,7 @@ What specific protection does **`HttpOnly`** add here that **`Secure`** alone do
 - D) Disable IdP sign-in audit logs
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Immediate server-side session and refresh-token revocation closes stolen bearer-cookie misuse.
 
@@ -382,7 +382,7 @@ What specific protection does **`HttpOnly`** add here that **`Secure`** alone do
 - D) Strict `iss`/`aud` verification
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unsigned `alg: none` acceptance or weak HMAC secrets let forged JWT claims pass validation.
 
@@ -395,7 +395,7 @@ What specific protection does **`HttpOnly`** add here that **`Secure`** alone do
 - D) MAC address spoofing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Man-in-the-Browser tampers inside the endpoint browser after TLS decryption completes.
 
@@ -408,7 +408,7 @@ What specific protection does **`HttpOnly`** add here that **`Secure`** alone do
 - D) Read-only DNS resolver
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Inline IPS placement enables real-time dropping, whereas passive NIDS only alerts.
 
@@ -425,7 +425,7 @@ Which classic perimeter topology is depicted?
 - D) Single public workstation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Two screening layers buffering public services define a Screened Subnet (DMZ) topology.
 
@@ -438,7 +438,7 @@ Which classic perimeter topology is depicted?
 - D) True Negative (`TN`) — clean baseline
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** A silent missed intrusion is a False Negative—leaving real threats undetected.
 
@@ -451,7 +451,7 @@ Which classic perimeter topology is depicted?
 - D) Ignoring fragmented frames unconditionally
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Stateful reassembly and protocol normalization align sensor inspection with destination parsing.
 
@@ -464,7 +464,7 @@ Which classic perimeter topology is depicted?
 - D) Disables all outbound firewall rules
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Low-interaction decoys emulate minimal services safely with reduced escape risk.
 
@@ -489,7 +489,7 @@ What does `445/tcp filtered` specifically mean?
 - D) The host is definitely powered off
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 031</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `filtered` indicates silent probe drops or blocks leaving port state undetermined.
 
@@ -502,7 +502,7 @@ What does `445/tcp filtered` specifically mean?
 - D) `22` `unfiltered`, `23` `filtered`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 032</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Under RFC 793, FIN probes yield no reply (`open|filtered`) on open ports and `RST` on closed ports.
 
@@ -515,7 +515,7 @@ What does `445/tcp filtered` specifically mean?
 - D) Windows replies with ICMP Echo Reply to FIN packets
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 033</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Default Windows stacks reply `RST` to unexpected FIN/NULL/XMAS flags regardless of state.
 
@@ -528,7 +528,7 @@ What does `445/tcp filtered` specifically mean?
 - D) `-sn` (Ping sweep only)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 034</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** TCP ACK scans test firewall statefulness (`filtered` vs. `unfiltered`), not listening services.
 
@@ -541,7 +541,7 @@ What does `445/tcp filtered` specifically mean?
 - D) `unfiltered`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 035</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** The `closed|filtered` state is unique to Idle/Zombie scanning (`-sI`).
 
@@ -558,7 +558,7 @@ Assuming a normal path of `< 15` router hops, which OS family is `203.0.113.20` 
 - D) Solaris SPARC (default initial TTL `254`)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 036</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** An observed TTL of `57` sits just under Linux/Unix's default initial TTL of `64`.
 
@@ -571,7 +571,7 @@ Assuming a normal path of `< 15` router hops, which OS family is `203.0.113.20` 
 - D) `-T2` (Polite)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 037</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `-T4` accelerates reliable LAN scans without the packet-loss risk of `-T5`.
 
@@ -584,7 +584,7 @@ Assuming a normal path of `< 15` router hops, which OS family is `203.0.113.20` 
 - D) `-sT` operates strictly over Layer 2 ARP
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 038</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** TCP Connect (`-sT`) completes full three-way handshakes, creating clearer logs.
 
@@ -597,7 +597,7 @@ Assuming a normal path of `< 15` router hops, which OS family is `203.0.113.20` 
 - D) SMTP `VRFY` interrogation
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 039</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Certificate Transparency logs discover issued subdomains passively without hitting targets.
 
@@ -615,7 +615,7 @@ What does the **`CAA`** record enforce?
 - D) Disables SPF email filtering
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 040</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DNS `CAA` records restrict which Certificate Authorities may issue TLS certificates.
 
@@ -628,7 +628,7 @@ What does the **`CAA`** record enforce?
 - D) `SOA`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 041</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `PTR` records perform reverse lookups mapping IP addresses back to hostnames.
 
@@ -641,7 +641,7 @@ What does the **`CAA`** record enforce?
 - D) `link:example.org inurl:pdf`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 042</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `site:` and `filetype:` narrow search-engine discovery cleanly to domain-scoped PDFs.
 
@@ -660,7 +660,7 @@ Which ICMP message do intermediate hops return when a probe's TTL reaches `0`?
 - D) TCP `SYN-ACK`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 043</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Routers decrementing TTL to zero emit ICMP Type 11 (`Time Exceeded`) replies.
 
@@ -673,7 +673,7 @@ Which ICMP message do intermediate hops return when a probe's TTL reaches `0`?
 - D) UDP `67` via DHCP relays
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 044</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** WHOIS queries (`TCP 43`) consult Regional Internet Registries for IP blocks and ASNs.
 
@@ -686,7 +686,7 @@ Which ICMP message do intermediate hops return when a probe's TTL reaches `0`?
 - D) Browsers refuse to open pages listed there
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 045</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `robots.txt` is publicly readable and discloses paths rather than enforcing access control.
 
@@ -704,7 +704,7 @@ What is the exact remediation?
 - D) Disable switch SSH management
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 046</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy SNMPv1/v2c community strings lack security; upgrade to SNMPv3 `authPriv` with ACLs.
 
@@ -717,7 +717,7 @@ What is the exact remediation?
 - D) UDP `137` — enable NetBIOS broadcasts
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 047</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DNS zone transfers (`AXFR`) run over `TCP 53`; restrict secondaries and enforce TSIG.
 
@@ -730,7 +730,7 @@ What is the exact remediation?
 - D) Switch to NetBIOS over TCP `139` only
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 048</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Disabling SMBv1, null sessions, and perimeter `445` plus enforcing signing hardens SMB.
 
@@ -743,7 +743,7 @@ What is the exact remediation?
 - D) `LDAP` global catalog search
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 049</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy NTP `monlist` leaks client lists and creates high amplification risk.
 
@@ -756,7 +756,7 @@ What is the exact remediation?
 - D) `SHOWMOUNT` and `RPCINFO`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 050</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** SMTP `VRFY`, `EXPN`, and verbose `RCPT TO` responses enable user enumeration.
 
@@ -774,7 +774,7 @@ What risk exists and how is it fixed?
 - D) Nothing is exposed unless HTTPS runs too
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 051</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Wildcard NFS exports grant broad mount access; scope by IP and enforce `root_squash`.
 
@@ -798,7 +798,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Banner exposure is always more critical than outdated libraries
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 052</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Credentialed scans inspect local package levels directly, cutting unauthenticated false negatives.
 
@@ -811,7 +811,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Supplemental billing tags
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 053</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CVSS Base metrics stay constant across time and organizational context.
 
@@ -824,7 +824,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Patching only Low-severity issues first
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 054</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Combining CVSS, EPSS probability, CISA KEV status, and asset criticality prioritizes real risk.
 
@@ -837,7 +837,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) `DHCP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 055</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CWE classifies underlying weakness families; CVE numbers individual product flaws.
 
@@ -850,7 +850,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Both mean identical passive log backups
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 056</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** VA ranks broad weaknesses without exploiting them; PT validates exploit paths under scope.
 
@@ -863,7 +863,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) `7.0 – 8.9`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 057</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CVSS Critical severity spans `9.0` through `10.0`.
 
@@ -876,7 +876,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Patching -> Escalating Privileges -> Gaining Access -> DNS Setup
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 058</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** System hacking progresses from Gaining Access through Privilege Escalation, Persistence, and Log Clearing.
 
@@ -889,7 +889,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Physical tailgating
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 059</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Trying one common password across many accounts under lockout limits is password spraying.
 
@@ -902,7 +902,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) SYN flooding
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 060</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Replaying breached credential pairs from unrelated leaks defines credential stuffing.
 
@@ -915,7 +915,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Salts remove the need for HTTPS
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 061</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Per-user random salts force unique hashes per account, defeating precomputed rainbow tables.
 
@@ -928,7 +928,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Local default guest account
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 062</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** gMSAs rotate long complex passwords automatically to mitigate offline Kerberoasting.
 
@@ -941,7 +941,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Open directory listing and disabled firewalls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 063</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Stack canaries, DEP/NX, and ASLR layer defenses against classic memory corruption.
 
@@ -954,7 +954,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) DNS caching
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 064</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Gaining higher privilege roles on the same system constitutes vertical escalation.
 
@@ -967,7 +967,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Replaces software updates
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 065</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Off-host WORM SIEM storage preserves audit integrity even if endpoints are cleared.
 
@@ -980,7 +980,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) All three mean identical browser extensions
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 066</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Autonomous network self-propagation without host files separates worms from viruses and Trojans.
 
@@ -993,7 +993,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Fuzzing — confirms DNS misconfiguration
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 067</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Offline binary inspection defines static analysis; entropy near `8.0` signals packing/encryption.
 
@@ -1006,7 +1006,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Both are harmless system utilities
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 068</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Metamorphic malware rewrites code structure; polymorphic wraps intact logic with changing stubs.
 
@@ -1019,7 +1019,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Uses plaintext HTTP `GET` headers exclusively
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 069</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** In-memory execution via legitimate OS binaries (`LOLBins`) leaves minimal disk hashes.
 
@@ -1032,7 +1032,7 @@ Why did the second scan uncover seven additional severe findings?
 - D) Renaming the backup folder without changing permissions
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 070</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `3-2-1-1-0` backups add immutable/offline recovery copies verified with zero restore errors.
 
@@ -1057,7 +1057,7 @@ Which OWASP Top 10 / API Top 10 defect is confirmed?
 - D) Wireless channel collision
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 071</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reading another user's object ID reveals missing server-side ownership checks (IDOR/BOLA).
 
@@ -1076,7 +1076,7 @@ What hygiene risk exists?
 - D) Cookies cannot load with Apache
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 072</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Minimal headers limit casual fingerprinting, while timely patching removes real software flaws.
 
@@ -1089,7 +1089,7 @@ What hygiene risk exists?
 - D) Both mean identical success
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 073</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `401` indicates missing/invalid authentication; `403` denies an authenticated user permission.
 
@@ -1102,7 +1102,7 @@ What hygiene risk exists?
 - D) MAC spoofing — enable Port Security
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 074</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Mismatched `CL`/`TE` framing creates request smuggling; end-to-end HTTP/2 eliminates ambiguity.
 
@@ -1115,7 +1115,7 @@ What hygiene risk exists?
 - D) Improved error handling
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 075</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Exposed `.git/` folders and `.bak` files leak source history and readable secrets.
 
@@ -1128,7 +1128,7 @@ What hygiene risk exists?
 - D) Replaces Web Application Firewalls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 076</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Disabling unused WebDAV write methods and `TRACE` trims unnecessary web server surface.
 
@@ -1141,7 +1141,7 @@ What hygiene risk exists?
 - D) SSRF
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 077</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Persisting untrusted scripts server-side affects every future visitor (Stored XSS).
 
@@ -1154,7 +1154,7 @@ What hygiene risk exists?
 - D) Removing `SameSite` attributes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 078</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Context-aware output encoding plus strict CSP and `HttpOnly` counter XSS systematically.
 
@@ -1167,7 +1167,7 @@ What hygiene risk exists?
 - D) ARP spoofing — enable DHCP Snooping
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 079</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unpredictable anti-CSRF tokens paired with `SameSite` cookies halt cross-site forged forms.
 
@@ -1187,7 +1187,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) Brute force — lengthen Wi-Fi keys
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 080</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Internal link-local fetching indicates SSRF; outbound allowlists and IMDSv2 close credential access.
 
@@ -1200,7 +1200,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) `Content-Length`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 081</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `X-Frame-Options: DENY` or CSP `frame-ancestors 'none'` blocks Clickjacking overlays.
 
@@ -1213,7 +1213,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) `Retry-After`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 082</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `X-Content-Type-Options: nosniff` prevents browsers from misinterpreting uploaded content types.
 
@@ -1226,7 +1226,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) Pitchfork
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 083</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Multiplicative testing across separate username and password lists defines Cluster Bomb.
 
@@ -1239,7 +1239,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) Offline BIOS inspection
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 084</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** DAST evaluates live running web endpoints externally without reading source code.
 
@@ -1252,7 +1252,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) Clickjacking
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 085</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Consistent latency shifts with no visible errors point to time-based blind inference.
 
@@ -1265,7 +1265,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) Changing the DB port from `3306` to `3307`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 086</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Prepared statements bind data separately from SQL syntax, eliminating concatenation root causes.
 
@@ -1278,7 +1278,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) Grant the web DB user `root`/`sa` privileges
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 087</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Dynamic SQL identifiers cannot be bound as literals; map them through immutable allowlists.
 
@@ -1291,7 +1291,7 @@ What flaw is being tested, and which AWS feature directly neutralizes simple GET
 - D) Allow anonymous public access
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 088</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Restricting outbound DB egress blocks secondary out-of-band callback channels.
 
@@ -1315,7 +1315,7 @@ What security issue is present and how is it fixed?
 - D) Nothing matters inside `AndroidManifest.xml`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 089</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Marking internal providers non-exported (or permission-guarded) stops cross-app exposure.
 
@@ -1328,7 +1328,7 @@ What security issue is present and how is it fixed?
 - D) Ethernet trunk port
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 090</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Apple's Secure Enclave Processor isolates cryptographic keys and biometrics in hardware.
 
@@ -1341,7 +1341,7 @@ What security issue is present and how is it fixed?
 - D) App stores automatically encrypt everything in `strings.xml`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 091</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Packaged client secrets remain recoverable via decompilation; keep privileged keys server-side.
 
@@ -1354,7 +1354,7 @@ What security issue is present and how is it fixed?
 - D) Sharing admin credentials
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 092</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Containerized MAM with selective wipe protects work data while respecting personal BYOD privacy.
 
@@ -1367,7 +1367,7 @@ What security issue is present and how is it fixed?
 - D) Legacy WEP keys
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 093</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Play Integrity and App Attest confirm genuine, untampered mobile app and device state.
 
@@ -1380,7 +1380,7 @@ What security issue is present and how is it fixed?
 - D) Static code comments
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 094</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Android Keystore/StrongBox provides hardware-isolated key storage over plaintext XML files.
 
@@ -1393,7 +1393,7 @@ What security issue is present and how is it fixed?
 - D) `DNP3`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 095</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** MQTT defaults to plaintext `TCP 1883` and TLS-protected `MQTTS` on `TCP 8883`.
 
@@ -1406,7 +1406,7 @@ What security issue is present and how is it fixed?
 - D) `nbtstat`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 096</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Binwalk extracts embedded filesystems and firmware layers for authorized review.
 
@@ -1419,7 +1419,7 @@ What security issue is present and how is it fixed?
 - D) `DNSSEC` and `DMARC`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 097</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Production IoT boards should lock down UART and JTAG/SWD debug interfaces.
 
@@ -1432,7 +1432,7 @@ What security issue is present and how is it fixed?
 - D) Basic PLC logic (`Level 1`)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 098</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Purdue Level 3.5 IDMZ buffers enterprise IT from site operations without direct links.
 
@@ -1445,7 +1445,7 @@ What security issue is present and how is it fixed?
 - D) `BACnet` vs. `TFTP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 099</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Legacy Modbus TCP (`502`) lacks native security; OPC UA (`4840`) builds security in.
 
@@ -1458,7 +1458,7 @@ What security issue is present and how is it fixed?
 - D) Data diodes allow full two-way internet browsing
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 100</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OT favors availability/safety via passive monitoring and hardware-enforced one-way data diodes.
 
@@ -1475,7 +1475,7 @@ What security issue is present and how is it fixed?
 - D) Publish the internal IP on a public forum
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 101</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Out-of-scope discoveries require stopping immediately and obtaining written sponsor direction.
 
@@ -1488,7 +1488,7 @@ What security issue is present and how is it fixed?
 - D) Compression
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 102</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Non-repudiation ties digital signatures to identity so senders cannot falsely deny signing.
 
@@ -1501,7 +1501,7 @@ What security issue is present and how is it fixed?
 - D) Encryption
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 103</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Checking permitted areas after identity verification falls under Authorization.
 
@@ -1514,7 +1514,7 @@ What security issue is present and how is it fixed?
 - D) Shadow IT team
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 104</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Purple Teaming merges Red emulation and Blue detection into a continuous feedback loop.
 
@@ -1527,7 +1527,7 @@ What security issue is present and how is it fixed?
 - D) `$100,000`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 105</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `SLE = $100,000 × 0.25 = $25,000`; `ALE = $25,000 × 2 = $50,000`.
 
@@ -1540,7 +1540,7 @@ What security issue is present and how is it fixed?
 - D) Obfuscate
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 106</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NIST CSF 2.0 added **Govern** as the overarching pillar guiding risk strategy and roles.
 
@@ -1553,7 +1553,7 @@ What security issue is present and how is it fixed?
 - D) `ARP` and `ICMP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 107</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** STIX structures threat intelligence content while TAXII transports feeds across platforms.
 
@@ -1581,7 +1581,7 @@ What critical defect appears, and which cloud security category specializes in u
 - D) Overlapping Wi-Fi channel — change to channel `11`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 108</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Wildcard admin IAM roles breach least privilege; CIEM surfaces excessive entitlements.
 
@@ -1606,7 +1606,7 @@ What severe risk does this manifest introduce?
 - D) Automatic S3 encryption
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 109</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Privileged pods and mounted Docker sockets permit node escapes; block via admission policies.
 
@@ -1619,7 +1619,7 @@ What severe risk does this manifest introduce?
 - D) Neither patches operating systems
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 110</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Customers always own data and IAM, plus guest OS patching under IaaS (provider-owned in SaaS).
 
@@ -1632,7 +1632,7 @@ What severe risk does this manifest introduce?
 - D) `NTP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 111</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** CNAPP consolidates CSPM, CWPP, and CIEM into one unified cloud security platform.
 
@@ -1645,7 +1645,7 @@ What severe risk does this manifest introduce?
 - D) Removes IAM audit logging
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 112</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OIDC federation replaces long-lived static CI/CD keys with ephemeral scoped tokens.
 
@@ -1658,7 +1658,7 @@ What severe risk does this manifest introduce?
 - D) `etcd` handles office printers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 113</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** `etcd` holds cluster state and Kubernetes Secrets, demanding encryption and strict isolation.
 
@@ -1682,7 +1682,7 @@ What security properties does this output confirm?
 - D) Broken `MD5` certificate signature
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 114</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** TLS 1.3 with `AES-256-GCM`, PFS, valid chain, and stapled OCSP reflects modern transport posture.
 
@@ -1695,7 +1695,7 @@ What security properties does this output confirm?
 - D) Encrypt with SHA-256; sign with AES-ECB
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 115</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Confidentiality uses the recipient's public key; signatures use the sender's private key.
 
@@ -1708,7 +1708,7 @@ What security properties does this output confirm?
 - D) ECB deletes original files automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 116</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** ECB encrypts matching plaintext blocks identically, revealing structural ciphertext patterns.
 
@@ -1721,7 +1721,7 @@ What security properties does this output confirm?
 - D) Fast `Base64` encoding
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 117</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Slow, memory-hard salted KDFs like Argon2id raise cracking cost and defeat rainbow tables.
 
@@ -1740,7 +1740,7 @@ What critical flaw exists in this VPN tunnel?
 - D) `SHA-256` disables TCP ports
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 118</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** IPsec `AH` authenticates without encrypting; switch to `ESP` for confidential VPN tunnels.
 
@@ -1753,7 +1753,7 @@ What critical flaw exists in this VPN tunnel?
 - D) `WEP` and `TKIP`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 119</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NIST PQC (`ML-KEM`/`ML-DSA`) addresses Shor's threat; `AES-256` counters Grover's speedup.
 
@@ -1776,7 +1776,7 @@ What threat is active, and which two controls neutralize it?
 - D) SQL injection — add prepared statements
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 120</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Rogue clone SSIDs with deauth bursts require mandatory `802.11w` PMF and WIDS/WIPS.
 
@@ -1789,7 +1789,7 @@ What threat is active, and which two controls neutralize it?
 - D) Unencrypted captive portal
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 121</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** WPA3-Personal uses interactive forward-secret SAE to block offline dictionary cracking.
 
@@ -1802,7 +1802,7 @@ What threat is active, and which two controls neutralize it?
 - D) Shared PSKs cannot run on `5 GHz`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 122</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Per-device `EAP-TLS` certificates support individual revocation and avoid shared-PSK risk.
 
@@ -1815,7 +1815,7 @@ What threat is active, and which two controls neutralize it?
 - D) `2`, `5`, and `9`
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 123</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Channels `1`, `6`, and `11` minimize overlap across the `2.4 GHz` Wi-Fi spectrum.
 
@@ -1828,7 +1828,7 @@ What threat is active, and which two controls neutralize it?
 - D) Disabled wireless radios
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 124</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** OWE encrypts open hotspot links opportunistically without requiring shared passphrases.
 
@@ -1841,7 +1841,7 @@ What threat is active, and which two controls neutralize it?
 - D) All three are harmless message pushes
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 125</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Bluetooth impact escalates from Bluejacking (spam) to Bluesnarfing (theft) to Bluebugging (control).
 
@@ -1851,7 +1851,7 @@ What threat is active, and which two controls neutralize it?
 
 ## End-of-Exam Conceptual Review (All 9 Domains)
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q125`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q125`) to inspect its concise underlying security mechanism.
 
 ---
 

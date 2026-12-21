@@ -23,7 +23,7 @@
 - D) Exclusively on client keyboards
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 001</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive NIDS sensors operate out-of-band on mirrored copies (`SPAN`/`TAP`) so monitoring does not interrupt or block production traffic.
 
@@ -36,7 +36,7 @@
 - D) DNS resolver cache
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 002</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Inline placement allows an IPS to inspect and drop malicious traffic before it reaches the protected endpoint.
 
@@ -49,7 +49,7 @@
 - D) Disabled alerting
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 003</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Anomaly engines compare live behavior against established baselines, surfacing unknown deviations that lack pre-existing signatures.
 
@@ -62,7 +62,7 @@
 - D) Automatically decrypts all end-to-end encrypted apps
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 004</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Signature matching provides reliable, low-noise identification of previously documented patterns, though it relies on regular updates.
 
@@ -75,7 +75,7 @@
 - D) Disabled perimeter ACL
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 005</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Screened subnet (DMZ) designs place public-facing services in a buffered zone separated from both the Internet and internal LAN.
 
@@ -88,7 +88,7 @@
 - D) Cannot read IP addresses
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 006</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Stateful firewalls maintain connection context tables so return traffic is validated against legitimate initiated sessions.
 
@@ -101,7 +101,7 @@
 - D) Forwarding uninspected traffic to every port
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 007</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** NGFWs combine traditional stateful filtering with Layer 7 application visibility, user policies, and integrated intrusion prevention.
 
@@ -114,7 +114,7 @@
 - D) Load balancer only
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 008</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Circuit-level gateways verify session handshake validity at the transport boundary without deep application payload parsing.
 
@@ -127,7 +127,7 @@
 - D) Provide free public Wi-Fi access
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 009</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Production honeypots attract zero legitimate business traffic, turning any interaction into a high-signal early warning indicator.
 
@@ -140,7 +140,7 @@
 - D) Bare-metal database cluster
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 010</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Low-interaction decoys emulate limited service responses, minimizing operational exposure and escape risk.
 
@@ -153,7 +153,7 @@
 - D) A honeynet works only over Bluetooth
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 011</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** A honeynet groups multiple interconnected decoys to imitate an enterprise segment for richer behavioral observation.
 
@@ -166,7 +166,7 @@
 - D) TCP window scale
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 012</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Canarytokens plant lightweight tripwires across files, credentials, or URLs to alert defenders immediately when accessed.
 
@@ -179,7 +179,7 @@
 - D) Compressing backup archives
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 013</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Insertion abuses interpretation differences between a sensor and target so extra ignored packets corrupt the sensor's view of the stream.
 
@@ -192,7 +192,7 @@
 - D) Disabling firewall egress checks
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 014</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Reassembling fragments and normalizing protocol syntax ensures sensors evaluate the exact stream the destination host processes.
 
@@ -205,7 +205,7 @@
 - D) Firewalls always drop IPv6 automatically
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 015</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Dual-stack environments require matching security controls across both IPv4 and IPv6 to prevent unmonitored bypass paths.
 
@@ -218,7 +218,7 @@
 - D) To replace endpoint patching
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 016</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Restricting outbound destinations reduces covert tunneling, unexpected callbacks, and unauthorized data transfer channels.
 
@@ -231,7 +231,7 @@
 - D) WAFs disable cookies globally
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 017</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** WAFs catch common malformed HTTP patterns effectively, while application authorization and business-logic rules require secure code.
 
@@ -244,7 +244,7 @@
 - D) False Negative (FN)
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 018</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** False negatives leave active intrusions completely silent, delaying detection and containment.
 
@@ -257,7 +257,7 @@
 - D) Valid DNSSEC signatures
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 019</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Realistic enterprise environments carry organic traffic and varied data; overly uniform banners or blocked replies can reveal decoys.
 
@@ -270,7 +270,7 @@
 - D) Office Wi-Fi signal strength
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 020</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Stateful protocol analyzers validate message ordering and conformance against formal protocol specifications.
 
@@ -287,7 +287,7 @@
 - D) Disable switch forwarding
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 021</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Hardware TAPs copy full line-rate traffic passively without competing for switch CPU resources or dropping packets under load.
 
@@ -300,7 +300,7 @@
 - D) Disable firewall logging to save disk space
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 022</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Strict network isolation and outbound blocks ensure high-interaction decoys cannot become launchpads against real systems.
 
@@ -313,7 +313,7 @@
 - D) Printer driver glitch — enable Telnet
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 023</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Unexpected high-entropy outbound DNS from non-resolver hosts can signal tunneling; egress controls and NDR telemetry contain the risk.
 
@@ -326,7 +326,7 @@
 - D) Route traffic around all monitoring permanently
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 024</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Staging IPS signatures in detection mode lets teams baseline legitimate flows and eliminate disruptive false positives safely.
 
@@ -339,7 +339,7 @@
 - D) Expose RDP over IPv6
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 025</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Security posture must apply equally to active address families; align IPv6 policy with IPv4 or disable unused IPv6 cleanly.
 
@@ -356,7 +356,7 @@
 - D) Both are identical terms for DNS servers
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 026</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Passive alerting characterizes IDS deployments, whereas inline enforcement distinguishes IPS appliances.
 
@@ -369,7 +369,7 @@
 - D) Both behave identically in accuracy and noise
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 027</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Signatures recognize known patterns precisely; anomaly detection highlights unfamiliar behavior with higher noise trade-offs.
 
@@ -382,7 +382,7 @@
 - D) A network firewall inspects only mobile apps
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 028</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** WAFs specialize in HTTP/HTTPS application syntax, complementing broader Layer 3/4 network firewall controls.
 
@@ -395,7 +395,7 @@
 - D) Both have identical escape risk
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 029</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** Emulation breadth trades safety against visibility: low-interaction lowers risk; high-interaction yields richer telemetry with strict containment needs.
 
@@ -408,7 +408,7 @@
 - D) FN only occurs on firewalls
 
 <details>
-<summary><b>🔍 View Answer Key &amp; Concept Review for Question 030</b></summary>
+<summary><b>🔍 View Answer</b></summary>
 
 **Concept Review:** False positives create extra triage work on safe traffic, whereas false negatives allow real threats to remain undetected.
 
@@ -418,7 +418,7 @@
 
 ## Complete Answer Key and Detailed Explanations
 
-> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer Key & Concept Review for Question XXX`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
+> **Inline Reviews Enabled:** Click the collapsible **`🔍 View Answer`** toggle directly beneath each question above (`Q1`–`Q30`) to inspect its concise underlying security mechanism.
 
 ---
 
