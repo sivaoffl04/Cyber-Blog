@@ -4,7 +4,7 @@
 
 ### Deep Research Report: Architecture • RF & Telemetry Protocols • Cyber-Physical Sensors • Firmware Archaeology • Counter-UAS • Defense-in-Depth
 
-[![Category](https://img.shields.io/badge/Category-Security%20Research-0f172a?style=for-the-badge&logo=github)](../README.md)
+[![Category](https://img.shields.io/badge/Category-Security%20Research-0f172a?style=for-the-badge&logo=github)](../../README.md)
 [![Track](https://img.shields.io/badge/Track-Fundamentals%20to%20Professional-0078D4?style=for-the-badge&logo=target)](#part-ix-learning-roadmap-fundamental-to-professional)
 [![Focus](https://img.shields.io/badge/Focus-Defensive%20%26%20Authorized%20Labs-10b981?style=for-the-badge&logo=shield)](#how-professionals-test-lawfully-zero-risk-lab-rules)
 [![CISA](https://img.shields.io/badge/Advisory-ICSA--26--090--02-red?style=for-the-badge&logo=securityscorecard)](#4-notable-real-world-research-incidents--cves-2011-2026)
@@ -474,6 +474,6 @@ flowchart TD
 
 <div align="center">
 
-[🔝 Back to Top](#fundamentals-of-drone-hacking--uav-security-beginner-to-professional) · [⬅️ Drone Hacking Module](./README.md) · [🔬 Research Hub](../README.md) · [🏠 Cyber-Blog Root](../../README.md)
+[🔝 Back to Top](#fundamentals-of-drone-hacking--uav-security-beginner-to-professional) · [⬅️ Drone Hacking Module](../README.md) · [🔬 Research Hub](../../README.md) · [🏠 Cyber-Blog Root](../../../README.md)
 
 </div>

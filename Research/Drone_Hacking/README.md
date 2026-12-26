@@ -4,13 +4,13 @@
 
 ### From Fundamentals to Professional Vulnerability Research & Counter-UAS Engineering
 
-[![Level](https://img.shields.io/badge/Level-Fundamentals%20to%20Professional-0078D4?style=for-the-badge&logo=target)](./Fundamentals_of_Drone_Hacking_and_UAV_Security.md)
-[![Focus](https://img.shields.io/badge/Focus-UAS%20%7C%20RF%20%7C%20Firmware%20%7C%20C--UAS-orange?style=for-the-badge&logo=shield)](./Fundamentals_of_Drone_Hacking_and_UAV_Security.md)
-[![Advisories](https://img.shields.io/badge/CISA-ICSA--26--090--02-red?style=for-the-badge&logo=securityscorecard)](./Fundamentals_of_Drone_Hacking_and_UAV_Security.md#4-notable-real-world-research-incidents--cves-2011-2026)
-[![Standards](https://img.shields.io/badge/Standards-DO--326A%20%7C%20ASTM%20F3411%20%7C%20DGCA-10b981?style=for-the-badge&logo=checkmarx)](./Fundamentals_of_Drone_Hacking_and_UAV_Security.md#global-cybersecurity--airworthiness-standards-matrix)
+[![Level](https://img.shields.io/badge/Level-Fundamentals%20to%20Professional-0078D4?style=for-the-badge&logo=target)](./Fundamentals/Fundamentals_of_Drone_Hacking_and_UAV_Security.md)
+[![Focus](https://img.shields.io/badge/Focus-UAS%20%7C%20RF%20%7C%20Firmware%20%7C%20C--UAS-orange?style=for-the-badge&logo=shield)](./Fundamentals/Fundamentals_of_Drone_Hacking_and_UAV_Security.md)
+[![Advisories](https://img.shields.io/badge/CISA-ICSA--26--090--02-red?style=for-the-badge&logo=securityscorecard)](./Fundamentals/Fundamentals_of_Drone_Hacking_and_UAV_Security.md#4-notable-real-world-research-incidents--cves-2011-2026)
+[![Standards](https://img.shields.io/badge/Standards-DO--326A%20%7C%20ASTM%20F3411%20%7C%20DGCA-10b981?style=for-the-badge&logo=checkmarx)](./Fundamentals/Fundamentals_of_Drone_Hacking_and_UAV_Security.md#global-cybersecurity--airworthiness-standards-matrix)
 
 <p align="center">
-  <a href="./Fundamentals_of_Drone_Hacking_and_UAV_Security.md"><b>📖 Read: Fundamentals of Drone Hacking &amp; UAV Security (Full Deep Research Report)</b></a>
+  <a href="./Fundamentals/Fundamentals_of_Drone_Hacking_and_UAV_Security.md"><b>📖 Read: Fundamentals of Drone Hacking &amp; UAV Security (Full Deep Research Report)</b></a>
 </p>
 
 </div>
@@ -26,7 +26,7 @@
 
 | Document | Description | Coverage |
 | :--- | :--- | :--- |
-| [**Fundamentals of Drone Hacking & UAV Security**](./Fundamentals_of_Drone_Hacking_and_UAV_Security.md) | Complete end-to-end deep research report spanning UAS architecture, protocol anatomy, cyber-physical sensor attacks, embedded firmware archaeology, fuzzing frameworks, 2011–2026 incidents & CVEs, Counter-UAS (C-UAS), defense-in-depth hardening, global regulations, and a 4-stage learning roadmap. | **Part I – Part IX + 15 Primary References** |
+| [**Fundamentals of Drone Hacking & UAV Security**](./Fundamentals/Fundamentals_of_Drone_Hacking_and_UAV_Security.md) | Complete end-to-end deep research report spanning UAS architecture, protocol anatomy, cyber-physical sensor attacks, embedded firmware archaeology, fuzzing frameworks, 2011–2026 incidents & CVEs, Counter-UAS (C-UAS), defense-in-depth hardening, global regulations, and a 4-stage learning roadmap. | **Part I – Part IX + 15 Primary References** |
 
 ---
 
