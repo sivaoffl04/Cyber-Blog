@@ -16,7 +16,7 @@
   <b>A comprehensive, production-grade cybersecurity knowledge base, hands-on lab walkthroughs, tool masterclasses, DevSecOps hardening guides, and detection engineering playbooks.</b>
 </p>
 
-[📚 Tool Masterclasses](#tool-masterclasses) • [🎓 CEH v13 Masterclass](./CEHv13/README.md) • [🔎 OSINT Masterclass](#open-source-intelligence-osint--threat-reconnaissance) • [🔒 GitHub Security & DevSecOps](#github-security--devsecops-masterclass) • [🎯 Hands-on Lab Solutions](#hands-on-lab-walkthroughs-ine--attackdefense) • [🍪 Case Studies](./Case%20Study/README.md) • [👥 Security Teams](#security-team-operations) • [🛡️ SOC & Incident Response](#soc-detection-engineering--incident-response) • [📱 Mobile Pentesting](#android-application-penetration-testing) • [🤝 Contribute](./CONTRIBUTING.md)
+[📚 Tool Masterclasses](#tool-masterclasses) • [🎓 CEH v13 Masterclass](./CEHv13/README.md) • [🔬 Security Research](./Research/README.md) • [🔎 OSINT Masterclass](#open-source-intelligence-osint--threat-reconnaissance) • [🔒 GitHub Security & DevSecOps](#github-security--devsecops-masterclass) • [🎯 Hands-on Lab Solutions](#hands-on-lab-walkthroughs-ine--attackdefense) • [🍪 Case Studies](./Case%20Study/README.md) • [👥 Security Teams](#security-team-operations) • [🛡️ SOC & Incident Response](#soc-detection-engineering--incident-response) • [📱 Mobile Pentesting](#android-application-penetration-testing) • [🤝 Contribute](./CONTRIBUTING.md)
 
 </div>
 
@@ -48,7 +48,9 @@ flowchart TD
     Hub --> Mobile["📱 Mobile Security\n(Android_pentest/)"]
     Hub --> Labs["🎯 Hands-on Labs\n(INE lab/)"]
     Hub --> CEH["🎓 CEH v13 Master Track\n(CEHv13/)"]
+    Hub --> Research["🔬 Security Research\n(Research/)"]
 
+    Research --> R1["Drone Hacking & UAV Security\n(Fundamentals → Pro)"]
     CaseStudies --> CS1["Genesis Market: Operation Cookie Monster"]
     CaseStudies --> CSS["Case Study Solutions & Reports\n(Case Study Solutions/)"]
     CEH --> CEHExam["Exam Pattern & 50 Practice Qs\n(Blueprint v5.0 / 312-50)"]
@@ -110,6 +112,7 @@ flowchart TD
     style Mobile fill:#1e293b,stroke:#f59e0b,color:#fff
     style Labs fill:#1e293b,stroke:#ef4444,color:#fff
     style CEH fill:#1e293b,stroke:#0078D4,stroke-width:2px,color:#fff
+    style Research fill:#1e293b,stroke:#14b8a6,stroke-width:2px,color:#fff
 ```
 
 ---
@@ -126,6 +129,7 @@ flowchart TD
 | 🎓 **CEH v13** | **Modules 19–20: Cloud & Cryptography** | IAM, Buckets, Docker/K8s, AES/RSA/ECC, Hashing, PKI & TLS 1.3 | Phase 4 | [M19](./CEHv13/Module%2019/README.md) · [M20](./CEHv13/Module%2020/README.md) |
 | 🍪 **Case Study** | **Genesis Market: Operation Cookie Monster** | Identity-as-a-Service, Infostealers (RedLine/Vidar), Session Cookie Hijacking, EA Breach, Splunk, Python Triage | Advanced | [Explore](./Case%20Study/Genesis%20Market/README.md) |
 | 🔬 **Solutions** | **Case Study Solutions & Forensic Reports** | Genesis Market, MGM Resorts, STUXNET Root-Cause & Remediation Blueprints | Advanced | [Explore](./Case%20Study%20Solutions/README.md) |
+| 🔬 **Research** | **Fundamentals of Drone Hacking & UAV Security** | UAS Architecture, MAVLink 2 Signing, ELRS, Remote ID, Sensor Security, Fuzzing, 2025–2026 CVEs, C-UAS & Defense | Fundamentals → Pro | [Explore](./Research/Drone_Hacking/README.md) · [Report](./Research/Drone_Hacking/Fundamentals_of_Drone_Hacking_and_UAV_Security.md) |
 | 🔒 **Git & GitHub** | **How to Use Git & GitHub Securely** | Essential Commands, Git 4-Zones, Ed25519 SSH, `gh` CLI, Signed Commits | All Levels | [Explore](./GitHub_Security/How_to_Use_GitHub_Securely_Complete_Guide.md) |
 | 🔒 **DevSecOps** | **GitHub Security & Hardening Masterclass** | Breach Case Studies (Uber/Toyota), Secret Scanning, Gitleaks, OIDC, Actions | All Levels | [Explore](./GitHub_Security/GitHub_Security_and_Hardening_Masterclass.md) |
 | 🔎 **OSINT** | **Open Source Intelligence & Threat Reconnaissance** | Complete 20-Domain Framework: Shodan, Censys, Subfinder, Holehe, GEOINT, Dark Web, Crypto | Professional | [Explore](./OSINT/Over%20all%20OSINT/README.md) |
