@@ -153,7 +153,7 @@ flowchart TD
 | **Remote Identification** | 2.4 GHz / 5 GHz ISM | ASTM F3411 (Wi-Fi Beacon, Wi-Fi NAN, BLE Legacy, BLE 5 Long Range), DJI DroneID | Broadcast unencrypted in the clear by design/regulation; authentication rarely enforced. |
 | **Navigation (GNSS)** | L1 (~1575.42 MHz), L2, L5 | GPS, GLONASS, Galileo, BeiDou | Civilian signals are unencrypted and low-power (very vulnerable to jamming/spoofing). |
 | **Tethered Control** | Single-mode micro-optical fiber | Fiber-optic FPV drones (10–20+ km spools) | Zero RF emissions on C2/video; immune to RF detection and jamming. |
-| **Internal Buses** | Electrical wired serial/bus | UART, SPI, I2C, SBUS, CRSF, PWM/DShot, CAN (DroneCAN/Cyphal) | Rarely encrypted or authenticated on consumer/hobbyist craft; Cyphal adds signing/PKI support. |
+| **Internal Buses** | Electrical wired serial/bus | UART, SPI, I2C, SBUS, CRSF, PWM/DShot, CAN (DroneCAN/Cyphal) | Rarely encrypted or authenticated on consumer/hobbyist craft; neither DroneCAN nor OpenCyphal v1.0 adds native core signing/encryption (physical isolation or app/network wrappers are required). |
 
 ---
 
@@ -183,16 +183,16 @@ Professional drone security assessments evaluate nine distinct layers to prevent
 
 #### MAVLink 2 Frame & 13-Byte Signature Trailer
 - **Start marker:** `0xFD` (MAVLink 2) vs. `0xFE` (MAVLink 1).
-- **Incompatibility flags (`incompat_flags`):** Bit `0x01` marks the frame as **signed**. Compliant parsers must reject frames containing unrecognized incompatibility flags.
-- **13-byte signature appended after CRC** when signing is enabled:
+- **Incompatibility flags (`incompat_flags`):** Bit `0x01` (`MAVLINK_IFLAG_SIGNED`) marks the frame as **signed**. Compliant parsers must reject frames containing unrecognized incompatibility flags.
+- **13-byte signature appended after CRC-16/MCRF4XX** when signing is enabled:
   - `link_id` (**1 byte / 8 bits**): Identifies the communication channel to prevent cross-channel replay attacks.
-  - `timestamp` (**6 bytes / 48 bits**): Monotonic counter in **10-microsecond units** since January 1, 2015 GMT.
-  - `signature` (**6 bytes / 48 bits**): First 48 bits (6 bytes) of a **SHA-256** digest computed over the shared 32-byte `secret_key` concatenated with the packet header, payload, CRC, `link_id`, and `timestamp`.
+  - `timestamp` (**6 bytes / 48 bits**): Monotonic counter in **10-microsecond units** since January 1, 2015, 00:00:00 GMT.
+  - `signature` (**6 bytes / 48 bits**): First 48 bits (6 bytes) of a **SHA-256** digest (`sha256_48`): `sha256_48(secret_key || header || payload || CRC || link_id || timestamp)`, where `secret_key` is 32 bytes and `header` starts at the `0xFD` magic byte.
 
 ```text
 +------+-----+----------+--------+-----+-------+--------+-------+-------+---------+---------+-----------+--------+
 | 0xFD | len | incompat | compat | seq | sysid | compid | msgid | payld |   CRC   | link_id | timestamp |  sig   |
-|  1B  | 1B  |  (0x01)  |   1B   | 1B  |  1B   |   1B   |  3B   | 0-255 |   2B    |   1B    |    6B     |   6B   |
+|  1B  | 1B  | 1B(0x01) |   1B   | 1B  |  1B   |   1B   |  3B   | 0-255 |   2B    |   1B    |    6B     |   6B   |
 +------+-----+----------+--------+-----+-------+--------+-------+-------+---------+---------+-----------+--------+
                                                                                   \________ 13-byte Trailer _____/
 ```
@@ -217,10 +217,10 @@ sequenceDiagram
 
 #### Operational Caveats & Security Limitations of MAVLink 2 Signing
 1. **Authentication, not confidentiality:** Telemetry (GPS, battery, mission waypoints, parameter dumps) still travels in **plaintext** unless wrapped in link-layer encryption (AES telemetry radio, VPN/WireGuard over IP, TLS, etc.).
-2. **Clock-sync fragility:** Strict monotonic timestamps with drift windows (commonly ~1 minute) can drop legitimate traffic when an RTC lacks GPS/NTP sync.
+2. **Clock-sync fragility:** Strict monotonic timestamps apply per `(sysid, compid, link_id)` stream. For a stream with no prior history, receivers reject packets whose timestamp is more than **6,000,000 units (60 seconds / 1 minute)** behind local time, which can drop legitimate traffic when an RTC lacks GPS/NTP sync.
 3. **Multi-link `link_id` collisions:** Multiple concurrent GCS links (e.g., USB + telemetry radio + Wi-Fi) must coordinate distinct `link_id` values or risk racing timestamps and dropping valid streams.
 4. **Initial key provisioning (`SETUP_SIGNING`):** The 32-byte shared secret must be provisioned over a trusted physical channel (USB). Transmitting it over an unsecured radio nullifies the trust model.
-5. **Truncated 48-bit tag:** Designed to conserve low-rate serial bandwidth; suitable against online forgery given rate limits and replay windows, not a substitute for full-strength transport crypto on IP links.
+5. **Truncated 48-bit tag & prefix-keyed hash:** Designed to conserve low-rate serial bandwidth; suitable against online forgery given rate limits and replay windows, not a substitute for full-strength transport crypto (e.g., HMAC/AEAD inside TLS or WireGuard) on IP links.
 
 ---
 
@@ -230,8 +230,8 @@ Hobbyist and FPV RC links optimize for **millisecond-level latency** and **link 
 
 | Protocol | Open Source? | Modulation / Band | Encryption / Auth | Documented Security Profile |
 | :--- | :--- | :--- | :--- | :--- |
-| **ExpressLRS (ELRS)** | Yes | LoRa / FLRC + FHSS (900 MHz / 2.4 GHz) | None (MD5 hash of binding phrase → 6-byte UID seeds FHSS & CRC) | **NCC Group (2022) advisory:** Because UID bytes tie directly to FHSS hopping and CRC initialization in tiny (~8-byte) OTA frames, targeted analysis can derive UID properties to cause collisions/hijack if the legitimate TX powers down or drops out of range. Developers explicitly classify the binding phrase as an *anti-collision* feature, not cryptographic security. |
-| **TBS Crossfire** | No | Proprietary FHSS (sub-GHz) | Proprietary link encryption | Obscures traffic against casual sniffing/injection; closed-source limits public third-party cryptographic review. |
+| **ExpressLRS (ELRS)** | Yes | LoRa / FLRC + FHSS (900 MHz / 2.4 GHz) | None (MD5 hash of binding phrase → 6-byte UID seeds FHSS & CRC) | **NCC Group (2022) advisory:** Sync packets broadcast the **last 3 bytes** of the 6-byte UID over the air. Because the **last 4 bytes seed FHSS** (exposing **75%** of the FHSS seed in a single sync packet) and the **final 2 bytes initialize the packet CRC**, an attacker can recover the remaining byte or crack weak dictionary binding phrases via MD5 to forge frames/hijack the link. Developers classify the binding phrase as *anti-collision*, not security, citing latency, recovery, export controls, and amateur-radio rules (e.g., FCC Part 97.113). |
+| **TBS Crossfire** | No | Proprietary FHSS/DSSS (sub-GHz) | Optional proprietary ("Mil-Spec") firmware encryption | Prioritizes long-range resilience, Model Match, and self-healing FHSS; optional link encryption obscures traffic against casual sniffing/injection, though closed-source limits public third-party cryptographic review. |
 | **FrSky ACCST (Legacy)** | No | FHSS (2.4 GHz) | Weak / static IDs | Historically exposed binding/telemetry spoofing flaws ("telemetry hack" and static-ID issues). |
 | **FrSky ACCESS** | No | FHSS (2.4 GHz) | **AES-128** + physical registration handshake | Substantial upgrade over ACCST; blocks passive static-ID replay and naive rogue binding. |
 | **Spektrum DSMX** | No | DSSS + FHSS (2.4 GHz) | GUID bind handshake (no payload encryption) | Engineered to survive crowded ISM interference rather than resist deliberate adversarial crypto attacks. |
@@ -266,7 +266,7 @@ Regulatory tracking frameworks expose a fundamental tension between **airspace a
 
 | Stack Component | Vulnerability Pattern | Hardened Counterpart |
 | :--- | :--- | :--- |
-| **DroneCAN / UAVCAN v0** | Standard CAN bus provides zero encryption or origin authentication. A compromised peripheral or physical bus tap can inject spoofed GPS/compass/battery frames or rogue ESC commands. | **OpenCyphal (formerly UAVCAN v1):** Introduces strict data typing, PKI-backed node authentication, and transport-layer MACs/signatures (plus physical tamper controls). |
+| **DroneCAN / UAVCAN v0 & OpenCyphal v1.0** | Neither DroneCAN nor **OpenCyphal v1.0** is security-aware at the core protocol level; both assume a trusted physical bus (*"physical access is root access"*) with **no native packet encryption, transport-layer message signing, or built-in PKI**. A compromised peripheral or physical bus tap can inject spoofed GPS/compass/battery frames or rogue ESC commands. | **System-level controls:** Enforce physical bus isolation/tamper controls, strict DSDL typing and deterministic scheduling in OpenCyphal, compile-time/bootloader firmware signing (e.g., pairing signatures with `certificate_of_authenticity` in `uavcan.node.GetInfo`), and network-layer wrappers (IPsec/WireGuard) when running Cyphal/UDP over Ethernet. |
 | **ROS 2 / DDS** | Out-of-the-box DDS performs open, unencrypted participant discovery on the local network; any peer on the same DDS domain can enumerate topics/services/actions and publish spoofed odometry or control messages. Vendor DDS implementations have also suffered parser DoS/RCE CVEs. | **SROS2 (Secure ROS 2):** Enforces DDS-Security PKI authentication, XML-based governance/access-control policies (per-node pub/sub allowlists), and payload encryption. Isolate companion-to-FC bridges (e.g., Micro-XRCE-DDS) on dedicated segmented interfaces. |
 
 ---
@@ -334,14 +334,15 @@ Traditional coverage-guided fuzzers (e.g., AFL) detect *memory crashes* (segfaul
 | **2011–2012** | **RQ-170 Capture Claim & UT Austin GPS Spoofing Demo** | Military / Civilian UAVs | Iran claimed GNSS spoofing captured a US RQ-170 Sentinel; Dr. Todd Humphreys' UT Austin team demonstrated peer-reviewed civilian GPS spoofing of a UAV at a DHS range in June 2012. |
 | **2013** | **SkyJack** (Samy Kamkar) | Parrot AR.Drone | Autonomous Wi-Fi deauthentication & association takeover proof-of-concept creating a chain of hijacked consumer drones. |
 | **2015** | **Maldrone** (Rahul Sasi) | ARM-Linux drones (Parrot AR.Drone) | Early persistent drone backdoor hooking autopilot/sensor drivers with a reverse TCP C2 channel. |
-| **2022** | **NCC Group ELRS Advisory** | ExpressLRS | Documented structural exposure of MD5-derived binding UID via FHSS/CRC correlation; prompted clear guidance that binding phrases are anti-collision, not crypto. |
-| **2023** | **DroneID & DUML Study** (RUB-SysSec / CISPA, NDSS 2023) | DJI Mini 2, Mavic Air 2, Mavic 2 Pro/Zoom | Exposed unencrypted OFDM DroneID broadcasts (aircraft + pilot GPS) + 16 firmware bugs (14 remote). Patched via vendor disclosure. |
-| **2023–2024** | **Nozomi Networks Labs & Synacktiv Analyses** | DJI Mavic 3, DJI GO 4 / Pilot, Enterprise fleets | Reverse-engineered Wi-Fi QuickTransfer, update mechanisms, mobile apps, forced-update logic, and data storage—demonstrating end-to-end app-to-firmware archaeology. |
-| **2025** | **`CVE-2025-15150`** | PX4 Autopilot | Stack-based buffer overflow in `MavlinkLogHandler::state_listing` / `log_entry_from_id` handling malformed MAVLink log requests. |
-| **2026** | **`CVE-2026-1579` / CISA `ICSA-26-090-02`** (**CVSS 9.8**) | PX4 Autopilot (incl. v1.16.0 / SITL) | Highlighted critical risk of unauthenticated MAVLink by default: without signing enforced, peers with link access could invoke `SERIAL_CONTROL` to gain interactive shell access without credentials. |
-| **2026** | **`CVE-2026-32709`** | PX4 Autopilot (`< 1.17.0-rc2`) | Unauthenticated **MAVLink FTP path traversal** (on NuttX targets empty FTP root permitted `../../` traversal) enabling arbitrary filesystem read/write/delete/rename. Patched with canonicalization checks. |
-| **2026** | **`CVE-2026-32724`** | PX4 Autopilot (`MavlinkShell`) | Heap use-after-free caused by a race condition between MAVLink receiver (shell lifecycle) and telemetry sender threads. |
-| **2026** | **`CVE-2026-32743`** | PX4 Autopilot (`MavlinkLogHandler`) | Stack-based buffer overflow triggered by crafted log file paths or deeply nested directories over MAVLink, risking DoS/control loss. |
+| **2020** | **Synacktiv DJI App Analyses** | DJI GO 4 & DJI Pilot (Android) | Reverse-engineered consumer and enterprise Android apps, documenting heavy anti-analysis/obfuscation, third-party tracking SDKs (e.g., MobTech collecting device identifiers), and a forced-update mechanism bypassing Google Play. |
+| **2022** | **NCC Group ELRS Advisory** | ExpressLRS | Exposed how sync packets leak the last 3 bytes of the 6-byte MD5-derived UID (75% of the 4-byte FHSS seed) and CRC initialization; prompted clear guidance that binding phrases are anti-collision, not crypto. |
+| **2023** | **DroneID & DUML Study** (RUB-SysSec / CISPA, NDSS 2023) | DJI Mini 2, Mavic Air 2, Mavic 2 Pro/Zoom | Exposed unencrypted OFDM DroneID broadcasts (aircraft + pilot GPS, ~10 MHz / ~650 µs) + 16 firmware bugs (14 remote). Patched via vendor disclosure. |
+| **2023–2024** | **Nozomi Networks Labs DJI Research** | DJI Mavic 3 series (incl. Pro/Classic/Enterprise), Mini 3 Pro | Audited Mavic 3 QuickTransfer Wi-Fi/HTTP and SDK interfaces, disclosing weak WPA2 PSK generation (`CVE-2023-6951`), unauthenticated HTTP access (`CVE-2023-6949`), and SDK input-validation flaws (`CVE-2023-51452`). |
+| **2025** | **`CVE-2025-15150`** | PX4 Autopilot (up to `v1.16.0`) | Stack-based buffer overflow in `src/modules/mavlink/mavlink_log_handler.cpp` (`MavlinkLogHandler::state_listing` / `log_entry_from_id`) handling malformed MAVLink log requests. |
+| **2026** | **`CVE-2026-1579` / CISA `ICSA-26-090-02`** (**CVSS 9.8**, `CWE-306`) | PX4 Autopilot (up to `v1.16.0_SITL_latest_stable`) | Discovered by **CYVIATION**. Highlighted critical risk of unauthenticated MAVLink by default: without signing enforced, peers with link access could invoke `SERIAL_CONTROL` to gain interactive shell access without credentials. |
+| **2026** | **`CVE-2026-32709`** (`CWE-22`) | PX4 Autopilot (`< 1.17.0-rc2`) | Unauthenticated **MAVLink FTP path traversal** (empty FTP root on NuttX; bypassed/default-true write-path checks on POSIX) enabling arbitrary filesystem read/write/create/delete/rename. Patched with canonicalization checks. |
+| **2026** | **`CVE-2026-32724`** (`CWE-416`) | PX4 Autopilot (`< 1.17.0-rc1`) | Heap use-after-free in `MavlinkShell::available()` via `SERIAL_CONTROL` (ID 126), caused by a race condition between MAVLink receiver (shell lifecycle) and telemetry sender threads. |
+| **2026** | **`CVE-2026-32743`** | PX4 Autopilot (`<= 1.17.0-rc2`) | Stack-based buffer overflow in `MavlinkLogHandler`: unbounded `sscanf()` without a width specifier overflows the 60-byte `LogEntry.filepath` buffer (e.g., via deeply nested MAVLink FTP directories), risking DoS/loss of control. |
 
 ---
 
@@ -382,7 +383,7 @@ Understanding how defenders detect, track, and mitigate hostile drones is essent
 | **Transport & RF Links** | Wrap telemetry in **link-layer encryption** (AES-encrypted radios, WireGuard/IPsec VPN over IP/4G/5G); adopt authenticated RC protocols (e.g., AES-128) where threat model requires; use FHSS/diversity antennas for interference resilience. |
 | **Navigation & Sensors** | Enable multi-constellation/multi-band GNSS; implement **cross-modal EKF / factor-graph consistency checks** (IMU vs. baro vs. GNSS vs. VIO); add acoustic isolation for MEMS IMUs; enforce **closed-loop adversarial testing** during QA. |
 | **Companion Computer & ROS 2** | Enable **SROS2** (PKI auth, strict XML topic allowlists, DDS encryption); harden Linux (minimal image, disable password SSH, drop root privileges, firewall unused ports, pin/audit third-party ROS dependencies); isolate FC serial/Ethernet links. |
-| **Hardware & Firmware Supply Chain** | Enable **Secure Boot** with hardware root of trust and **anti-rollback counters**; lock JTAG/SWD debug ports and enable MCU readout protection (e.g., STM32 RDP Level 2) in production; sign OTA packages; encrypt external flash; maintain SBOM/HBOM; adopt **OpenCyphal** signing where avionics buses are mission-critical. |
+| **Hardware & Firmware Supply Chain** | Enable **Secure Boot** with hardware root of trust and **anti-rollback counters**; lock JTAG/SWD debug ports and enable MCU readout protection (e.g., STM32 RDP Level 2) in production; sign OTA packages; encrypt external flash; maintain SBOM/HBOM; isolate internal CAN/DroneCAN/OpenCyphal buses physically and wrap Cyphal/UDP links in IPsec/VPN (since OpenCyphal v1.0 has no native transport signing/encryption). |
 | **Mobile, GCS & Cloud/UTM** | Pin TLS certificates; zero hardcoded keys/tokens in APKs; disable dev/ADB/Wi-Fi debug modes in production; apply least-privilege RBAC and audit logging on fleet APIs; store flight logs encrypted at rest; align Remote ID with privacy-preserving/authenticated extensions (IETF DRIP). |
 
 ### Global Cybersecurity & Airworthiness Standards Matrix
@@ -393,7 +394,7 @@ Understanding how defenders detect, track, and mitigate hostile drones is essent
 | **ASTM F3411 / ASD-STAN prEN 4709-002** | ASTM / European Standardization | Broadcast & Network **Remote ID** specifications (with **IETF DRIP** adding cryptographic trust/PKI layers). |
 | **NDAA & DoD Blue UAS** | US Congress / US DoD | Supply-chain exclusion of covered foreign components and vetted, cyber-hardened government/defense UAS list. |
 | **EASA SORA & EU U-Space** | European Union (EASA) | Risk-based operational approval framework (**Specific Operations Risk Assessment**) integrating cybersecurity and unified EU trusted-drone initiatives. |
-| **DGCA Drone Rules 2021 / DigitalSky / NPNT** | India (DGCA / MoCA / QCI) | Type Certification, UIN registration, Remote Pilot Certificates, dynamic Green/Yellow/Red airspace zoning via **DigitalSky**, and the **No Permission, No Take-off (NPNT)** cryptographic flight-artifact concept. |
+| **DGCA Drone Rules 2021 / eGCA / DigitalSky / NPNT** | India (DGCA / MoCA / QCI) | **eGCA** handles UIN registration, Type Certification, and Remote Pilot Certificates (RPC); **DigitalSky** manages Green/Yellow/Red airspace zoning and **No Permission, No Take-off (NPNT)** flight authorizations (mandatory above the Nano ≤ 250g category for commercial/restricted operations). |
 
 ---
 
@@ -405,10 +406,10 @@ Understanding how defenders detect, track, and mitigate hostile drones is essent
 ### Regulatory Snapshot (As of Late 2026)
 - **United States (FCC, FAA, DOJ/DHS):**
   - **General prohibition:** Civil/private **RF jamming and GNSS spoofing** are strictly illegal under federal communications law; unauthorized cyber intrusion triggers the **CFAA**; endangering aircraft risks felony aviation charges and FAA enforcement (e.g., **FAA Order 2150.3C**).
-  - **SAFER SKIES Act (2025–2026):** Alongside DOJ/DHS Interim Final Rules (IFRs), introduced a structured **two-tier certification regime** allowing authorized **State, Local, Tribal, and Territorial (SLTT)** law enforcement and correctional agencies to deploy Tier 1 (detection/warning) and Tier 2 (active mitigation) C-UAS systems with federal training and targeted **FCC rule waivers**.
+  - **SAFER SKIES Act (enacted Dec 18, 2025, FY2026 NDAA, `Public Law 119-60`, `6 U.S.C. § 124n`):** Operationalized by the DOJ/DHS joint Interim Final Rule effective **July 1, 2026** (**6 CFR & 28 CFR Part 124**, `91 FR 41466`), establishing a **two-tier certification regime** for authorized **State, Local, Tribal, and Territorial (SLTT)** law enforcement and correctional agencies—Tier 1 (detection/warning, online training) and Tier 2 (active mitigation, resident FBI **NCUTC** training)—using vetted **Authorized Technologies List (ATL)** / **Authorized Systems List (ASL)** hardware and **July 2026 FCC** STA/waiver orders (statutory authority sunsets **December 31, 2031** unless extended).
   - **FCC Covered List (2025–2026 expansions):** Sweeping equipment authorization restrictions targeting foreign-produced drones and critical supply-chain components.
 - **European Union:** Active C-UAS effectors (jamming, cyber takeover) remain strictly restricted to sovereign/authorized state agencies under national telecom statutes (e.g., France's telecommunications code), while private actors are generally limited to passive detection. The European Commission is actively advancing unified C-UAS certification and "EU Trusted Drone" standards.
-- **India:** Civil drone operations, certification, and airspace access are governed by **DGCA Drone Rules 2021** and DigitalSky, while unauthorized RF interference and computer intrusion fall under national wireless telegraphy and cyber laws.
+- **India:** Civil drone operations, UIN/type/pilot certifications, and airspace access are governed by **DGCA Drone Rules 2021** via **eGCA** (registrations/certificates) and **DigitalSky** (interactive airspace maps & NPNT authorizations above Nano category), while unauthorized RF interference and computer intrusion fall under national wireless telegraphy and cyber laws.
 
 ### How Professionals Test Lawfully (Zero-Risk Lab Rules)
 1. **Software Simulation First:** Run all protocol fuzzing, MAVLink logic tests, and sensor-fusion experiments inside **SITL + Gazebo** on isolated loopback/Docker networks.
@@ -455,7 +456,7 @@ flowchart TD
 ## Primary References & Verified Sources
 
 1. **Schiller, N., Chlosta, M., Schloegel, M., Bars, N., Eisenhofer, T., Scharnowski, T., Domke, F., Schönherr, L., & Holz, T.** (2023). *Drone Security and the Mysterious Case of DJI's DroneID*. **NDSS Symposium 2023** (with open-source research repository `RUB-SysSec/DroneSecurity`).
-2. **CISA ICS Advisory `ICSA-26-090-02`** (March 31, 2026) — PX4 Autopilot unauthenticated MAVLink (`CVE-2026-1579`, CVSS 9.8).
+2. **CISA ICS Advisory `ICSA-26-090-02`** (March 31, 2026) — PX4 Autopilot unauthenticated MAVLink (`CVE-2026-1579`, CVSS 9.8, CWE-306; discovered by CYVIATION) and official PX4 MAVLink Security Hardening Guide (`docs.px4.io/main/en/mavlink/security_hardening`).
 3. **NVD / CVE Records (PX4 Autopilot, 2025–2026):** `CVE-2025-15150`, `CVE-2026-32709`, `CVE-2026-32724`, `CVE-2026-32743`.
 4. **MAVLink Official Specification:** *MAVLink 2 Packet Signing* (`0xFD`, `incompat_flags` `0x01`, 13-byte trailer, SHA-256 truncation, monotonic 10 µs timestamps since 2015-01-01 GMT).
 5. **Kim, H., Ozmen, M. O., Bianchi, A., Celik, Z. B., & Xu, D.** (2021). *PGFuzz: Policy-Guided Fuzzing for Robotic Vehicles*. **NDSS Symposium**.
@@ -467,8 +468,8 @@ flowchart TD
 11. **Cao, Y., Xiao, C., Cyr, B., Zhou, Y., Park, W., Rampazzi, S., Chen, Q. A., Fu, K., & Mao, Z. M.** (2019). *Adversarial Sensor Attack on LiDAR-based Perception in Autonomous Driving*. **ACM CCS 2019**.
 12. **NCC Group** (2022). *ExpressLRS Security / UID & FHSS Analysis Advisory*.
 13. **IETF DRIP Working Group** & **ASTM F3411** — *Remote ID and Tracking Security & Authentication Architecture*.
-14. **Nozomi Networks Labs & Synacktiv** — Published security research series on DJI Mavic 3 QuickTransfer, update chains, and DJI mobile companion applications.
-15. **Regulatory References:** US **SAFER SKIES Act** (2025–2026) & DOJ/DHS C-UAS IFRs, FCC Covered List updates (2025–2026), FAA Order 2150.3C, RTCA DO-326A / EUROCAE ED-202A, EASA SORA / U-Space, India **DGCA Drone Rules 2021** / DigitalSky / NPNT.
+14. **Synacktiv** (2020) — *DJI GO 4* and *DJI Pilot* Android reverse-engineering research series; **Nozomi Networks Labs** (2023–2024) — *DJI Mavic 3* QuickTransfer Wi-Fi/HTTP/SDK vulnerability disclosures (`CVE-2023-6951`, `CVE-2023-6949`, `CVE-2023-51452`).
+15. **Regulatory & Protocol References:** US **SAFER SKIES Act** (FY2026 NDAA, `Public Law 119-60`, `6 U.S.C. § 124n`), DOJ/DHS joint C-UAS IFR (`6 CFR` / `28 CFR Part 124`, `91 FR 41466`, effective July 1, 2026), FCC Covered List & July 2026 C-UAS orders, FAA Order 2150.3C, RTCA DO-326A / EUROCAE ED-202A, EASA SORA / U-Space, **OpenCyphal v1.0** Specification (`opencyphal.org`), and India **DGCA Drone Rules 2021** / **eGCA** / **DigitalSky** / **NPNT**.
 
 ---
 
